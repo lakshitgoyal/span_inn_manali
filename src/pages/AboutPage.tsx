@@ -1,10 +1,11 @@
-import { ArrowRight, Compass, MapPin, Mountain, Users } from 'lucide-react';
+import { Compass, MapPin, Mountain, Users } from 'lucide-react';
 import {
   ABOUT_US_HEADING,
   ABOUT_US_PARAGRAPHS,
   IMAGES,
   PageId,
 } from '../data/hotelData';
+import { CallToBookAction } from '../components/CallToBookAction';
 import { SafeImage } from '../components/SafeImage';
 
 interface AboutPageProps {
@@ -40,21 +41,14 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   <p key={index}>{paragraph}</p>
                 ))}
               </div>
-              <div className="pt-6 border-t border-slate-200 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('contact')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-pine-900 hover:bg-pine-800 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[44px]"
-                >
-                  <span>Enquire About a Stay</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
+              <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+                <CallToBookAction variant="pine" showPaymentNote />
                 <button
                   type="button"
                   onClick={() => onNavigate('rooms')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-pine-900 border border-slate-300 hover:bg-snow-100 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[44px]"
+                  className="px-4 py-2.5 text-sm font-medium text-pine-900 border border-slate-300 hover:bg-snow-100 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-center min-h-[42px]"
                 >
-                  <span>View Rooms &amp; Suites</span>
+                  View Room Types
                 </button>
               </div>
             </article>

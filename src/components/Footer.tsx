@@ -92,21 +92,24 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* Contact Details */}
           <div className="lg:col-span-5 space-y-4">
             <h3 className="font-serif text-base font-semibold text-white tracking-wide">
-              Contact &amp; Location
+              Call to Book &amp; Location
             </h3>
             <ul className="space-y-3.5 text-sm text-slate-300">
               <li className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-saffron-500 shrink-0 mt-0.5" aria-hidden="true" />
-                <span className="leading-relaxed">{CONTACT_INFO.address}</span>
+                <Phone className="w-4 h-4 text-saffron-500 shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <a
+                    href={CONTACT_INFO.phoneHref}
+                    className="font-medium text-white hover:text-saffron-100 transition-colors tabular-nums"
+                  >
+                    Call to Book: {CONTACT_INFO.phoneDisplay}
+                  </a>
+                  <p className="text-xs text-slate-400 mt-0.5">{CONTACT_INFO.paymentNote}.</p>
+                </div>
               </li>
               <li className="flex items-start gap-3">
-                <Phone className="w-4 h-4 text-saffron-500 shrink-0 mt-0.5" aria-hidden="true" />
-                <a
-                  href={CONTACT_INFO.phoneHref}
-                  className="hover:text-white transition-colors tabular-nums"
-                >
-                  {CONTACT_INFO.phoneDisplay}
-                </a>
+                <MapPin className="w-4 h-4 text-saffron-500 shrink-0 mt-0.5" aria-hidden="true" />
+                <span className="leading-relaxed">{CONTACT_INFO.address}</span>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="w-4 h-4 text-saffron-500 shrink-0 mt-0.5" aria-hidden="true" />

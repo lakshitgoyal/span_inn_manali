@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
@@ -7,23 +7,19 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  Send,
+  PhoneCall,
 } from 'lucide-react';
-import { CONTACT_INFO, ROOMS_DATA } from '../data/hotelData';
+import { CONTACT_INFO, PACKAGES_DATA, ROOM_TYPES_DATA } from '../data/hotelData';
 import { MapPlaceholder } from '../components/MapPlaceholder';
 
-interface ContactPageProps {
-  initialRoomPreference?: string;
-}
-
-interface EnquiryFormState {
+interface CallbackFormState {
   name: string;
   email: string;
   phone: string;
   checkIn: string;
   checkOut: string;
   guests: string;
-  roomPreference: string;
+  interest: string;
   message: string;
 }
 
@@ -36,26 +32,20 @@ interface FormErrors {
   guests?: string;
 }
 
-export function ContactPage({ initialRoomPreference = '' }: ContactPageProps) {
-  const [form, setForm] = useState<EnquiryFormState>({
+export function ContactPage() {
+  const [form, setForm] = useState<CallbackFormState>({
     name: '',
     email: '',
     phone: '',
     checkIn: '',
     checkOut: '',
     guests: '2',
-    roomPreference: initialRoomPreference,
+    interest: '',
     message: '',
   });
   const [errors, setErrors] = useState<FormErrors>({});
-  const [submittedEnquiry, setSubmittedEnquiry] = useState<EnquiryFormState | null>(null);
+  const [submittedRequest, setSubmittedRequest] = useState<CallbackFormState | null>(null);
   const [whatsappDemoVisible, setWhatsappDemoVisible] = useState(false);
-
-  useEffect(() => {
-    if (initialRoomPreference) {
-      setForm((prev) => ({ ...prev, roomPreference: initialRoomPreference }));
-    }
-  }, [initialRoomPreference]);
 
   const validate = (): FormErrors => {
     const nextErrors: FormErrors = {};
@@ -66,19 +56,16 @@ export function ContactPage({ initialRoomPreference = '' }: ContactPageProps) {
       nextErrors.email = 'Please enter a valid email address.';
     }
     if (!form.phone.trim() || form.phone.replace(/[^\d+]/g, '').length < 7) {
-      nextErrors.phone = 'Please enter a valid contact phone number.';
+      nextErrors.phone = 'Please enter a valid phone number so we can call you back.';
     }
-    if (!form.checkIn) {
-      nextErrors.checkIn = 'Please select your check-in date.';
-    }
-    if (!form.checkOut) {
-      nextErrors.checkOut = 'Please select your check-out date.';
-    } else if (form.checkIn && form.checkOut <= form.checkIn) {
+    if (form.checkIn && form.checkOut && form.checkOut <= form.checkIn) {
       nextErrors.checkOut = 'Check-out date must be after the check-in date.';
     }
-    const guestCount = Number(form.guests);
-    if (!form.guests || Number.isNaN(guestCount) || guestCount < 1 || guestCount > 30) {
-      nextErrors.guests = 'Please enter between 1 and 30 guests.';
+    if (form.guests) {
+      const guestCount = Number(form.guests);
+      if (Number.isNaN(guestCount) || guestCount < 1 || guestCount > 30) {
+        nextErrors.guests = 'Please enter between 1 and 30 guests.';
+      }
     }
     return nextErrors;
   };
@@ -91,22 +78,22 @@ export function ContactPage({ initialRoomPreference = '' }: ContactPageProps) {
       return;
     }
     setErrors({});
-    setSubmittedEnquiry({ ...form });
+    setSubmittedRequest({ ...form });
   };
 
-  const buildMailtoHref = (data: EnquiryFormState) => {
+  const buildMailtoHref = (data: CallbackFormState) => {
     const subject = encodeURIComponent(
-      `Stay Enquiry – Span Inn & Suites, Manali (${data.checkIn} to ${data.checkOut})`
+      `Callback Request – Span Inn & Suites, Manali (${data.name})`
     );
     const body = encodeURIComponent(
       [
         `Name: ${data.name}`,
-        `Email: ${data.email}`,
         `Phone: ${data.phone}`,
-        `Check-in: ${data.checkIn}`,
-        `Check-out: ${data.checkOut}`,
-        `Number of Guests: ${data.guests}`,
-        data.roomPreference ? `Room Preference: ${data.roomPreference}` : null,
+        `Email: ${data.email}`,
+        data.checkIn ? `Preferred Check-in: ${data.checkIn}` : null,
+        data.checkOut ? `Preferred Check-out: ${data.checkOut}` : null,
+        data.guests ? `Number of Guests: ${data.guests}` : null,
+        data.interest ? `Room / Package Interest: ${data.interest}` : null,
         data.message ? `Message:\n${data.message}` : null,
       ]
         .filter(Boolean)
@@ -121,129 +108,175 @@ export function ContactPage({ initialRoomPreference = '' }: ContactPageProps) {
       <section className="bg-pine-950 text-white py-14 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-sm font-medium text-saffron-100 mb-3">
-            Reservations &amp; Guest Assistance
+            Direct Phone Reservations · Span Inn &amp; Suites, Manali
           </p>
           <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-white max-w-2xl leading-tight">
-            Contact &amp; Booking
+            Contact &amp; Call to Book
           </h1>
           <p className="text-base text-slate-200 mt-4 max-w-2xl leading-relaxed">
-            Enquire about room availability, family stays, or nearby Kullu Valley adventures. Our
-            team will respond promptly to help plan your visit to Manali.
+            Bookings are made directly by phone call—we do not process online payments on this
+            website. Speak with our team to check availability and confirm your stay.{' '}
+            <strong className="font-semibold text-saffron-100">
+              {CONTACT_INFO.paymentNote}.
+            </strong>
           </p>
         </div>
       </section>
 
-      {/* Main Contact Details + Enquiry Form */}
+      {/* Main Call to Book Details + Optional Request a Callback Form */}
       <section className="py-12 sm:py-16 bg-snow-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* Contact Details Card */}
-            <aside className="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-6 sm:p-8 space-y-6">
-              <div>
-                <h2 className="font-serif text-2xl font-semibold text-pine-950">
-                  Reach Span Inn &amp; Suites
-                </h2>
-                <p className="text-xs text-slate-500 mt-1">
-                  [Contact details below use clearly labelled demo placeholders awaiting final
-                  client confirmation]
+            {/* Call to Book & Contact Details Card */}
+            <aside className="lg:col-span-5 space-y-6">
+              {/* Primary Phone Booking Box */}
+              <div className="bg-pine-900 text-white rounded-xl p-6 sm:p-7 space-y-4">
+                <p className="text-xs font-medium text-saffron-100">
+                  Primary Booking Method
                 </p>
+                <h2 className="font-serif text-2xl font-semibold text-white">
+                  Call to Book Your Stay
+                </h2>
+                <p className="text-sm text-slate-200 leading-relaxed">
+                  Ring our reception desk directly to check room availability, packages, and group
+                  rates. Our staff will confirm your booking personally.
+                </p>
+                <div className="pt-1 space-y-2">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a
+                      href={CONTACT_INFO.phoneHref}
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm sm:text-base font-medium text-white bg-saffron-600 hover:bg-saffron-700 rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
+                    >
+                      <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>Call to Book</span>
+                    </a>
+                    <a
+                      href={CONTACT_INFO.phoneHref}
+                      className="text-base font-semibold text-white hover:text-saffron-100 tabular-nums"
+                    >
+                      {CONTACT_INFO.phoneShort}
+                    </a>
+                  </div>
+                  <p className="text-xs font-medium text-saffron-100 pt-1">
+                    {CONTACT_INFO.paymentNote}.
+                  </p>
+                </div>
               </div>
 
-              <dl className="space-y-5 text-sm">
-                <div className="flex items-start gap-3.5">
-                  <MapPin
-                    className="w-5 h-5 text-saffron-600 shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <dt className="font-semibold text-slate-900">Address</dt>
-                    <dd className="text-slate-600 mt-1 leading-relaxed">{CONTACT_INFO.address}</dd>
-                  </div>
+              {/* Property Details Card */}
+              <div className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 space-y-6">
+                <div>
+                  <h2 className="font-serif text-2xl font-semibold text-pine-950">
+                    Hotel Contact Details
+                  </h2>
+                  <p className="text-xs text-slate-500 mt-1">
+                    [Contact details below use clearly labelled demo placeholders awaiting final
+                    client confirmation]
+                  </p>
                 </div>
 
-                <div className="flex items-start gap-3.5">
-                  <Phone
-                    className="w-5 h-5 text-saffron-600 shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <dt className="font-semibold text-slate-900">Phone</dt>
-                    <dd className="text-slate-600 mt-1 tabular-nums">
-                      <a
-                        href={CONTACT_INFO.phoneHref}
-                        className="hover:text-pine-900 underline-offset-2 hover:underline"
-                      >
-                        {CONTACT_INFO.phoneDisplay}
-                      </a>
-                    </dd>
+                <dl className="space-y-5 text-sm">
+                  <div className="flex items-start gap-3.5">
+                    <MapPin
+                      className="w-5 h-5 text-saffron-600 shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <dt className="font-semibold text-slate-900">Address</dt>
+                      <dd className="text-slate-600 mt-1 leading-relaxed">
+                        {CONTACT_INFO.address}
+                      </dd>
+                    </div>
                   </div>
-                </div>
 
-                <div className="flex items-start gap-3.5">
-                  <Mail
-                    className="w-5 h-5 text-saffron-600 shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <dt className="font-semibold text-slate-900">Email</dt>
-                    <dd className="text-slate-600 mt-1 break-all">
-                      <a
-                        href={`mailto:${CONTACT_INFO.emailRaw}`}
-                        className="hover:text-pine-900 underline-offset-2 hover:underline"
-                      >
-                        {CONTACT_INFO.emailDisplay}
-                      </a>
-                    </dd>
+                  <div className="flex items-start gap-3.5">
+                    <Phone
+                      className="w-5 h-5 text-saffron-600 shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <dt className="font-semibold text-slate-900">Phone</dt>
+                      <dd className="text-slate-600 mt-1 tabular-nums">
+                        <a
+                          href={CONTACT_INFO.phoneHref}
+                          className="hover:text-pine-900 underline-offset-2 hover:underline"
+                        >
+                          {CONTACT_INFO.phoneDisplay}
+                        </a>
+                      </dd>
+                    </div>
                   </div>
-                </div>
 
-                <div className="flex items-start gap-3.5">
-                  <Clock
-                    className="w-5 h-5 text-saffron-600 shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <dt className="font-semibold text-slate-900">Check-in &amp; Check-out</dt>
-                    <dd className="text-slate-600 mt-1 tabular-nums">
-                      {CONTACT_INFO.checkInOutDisplay}
-                    </dd>
+                  <div className="flex items-start gap-3.5">
+                    <Mail
+                      className="w-5 h-5 text-saffron-600 shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <dt className="font-semibold text-slate-900">Email</dt>
+                      <dd className="text-slate-600 mt-1 break-all">
+                        <a
+                          href={`mailto:${CONTACT_INFO.emailRaw}`}
+                          className="hover:text-pine-900 underline-offset-2 hover:underline"
+                        >
+                          {CONTACT_INFO.emailDisplay}
+                        </a>
+                      </dd>
+                    </div>
                   </div>
-                </div>
-              </dl>
 
-              {/* WhatsApp Demo Button */}
-              <div className="pt-5 border-t border-slate-200 space-y-3">
-                <button
-                  type="button"
-                  onClick={() => setWhatsappDemoVisible((prev) => !prev)}
-                  className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3 text-sm font-medium text-white bg-pine-800 hover:bg-pine-900 rounded-lg transition-colors cursor-pointer min-h-[44px]"
-                >
-                  <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>WhatsApp Enquiry {CONTACT_INFO.whatsappDisplay}</span>
-                </button>
-                {whatsappDemoVisible && (
-                  <div className="rounded-lg bg-pine-50 border border-pine-100 p-3.5 text-xs text-pine-950 leading-relaxed">
-                    <strong>WhatsApp placeholder:</strong> Direct WhatsApp chat will open once the
-                    client supplies their confirmed business number. In the meantime, please submit
-                    your dates using the enquiry form alongside.
+                  <div className="flex items-start gap-3.5">
+                    <Clock
+                      className="w-5 h-5 text-saffron-600 shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <dt className="font-semibold text-slate-900">Check-in &amp; Check-out</dt>
+                      <dd className="text-slate-600 mt-1 tabular-nums">
+                        {CONTACT_INFO.checkInOutDisplay}
+                      </dd>
+                    </div>
                   </div>
-                )}
+                </dl>
+
+                {/* WhatsApp Demo Button */}
+                <div className="pt-5 border-t border-slate-200 space-y-3">
+                  <button
+                    type="button"
+                    onClick={() => setWhatsappDemoVisible((prev) => !prev)}
+                    className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3 text-sm font-medium text-pine-950 border border-slate-300 bg-snow-50 hover:bg-snow-100 rounded-lg transition-colors cursor-pointer min-h-[44px]"
+                  >
+                    <MessageCircle className="w-4 h-4 shrink-0 text-pine-800" aria-hidden="true" />
+                    <span>WhatsApp {CONTACT_INFO.whatsappDisplay}</span>
+                  </button>
+                  {whatsappDemoVisible && (
+                    <div className="rounded-lg bg-pine-50 border border-pine-100 p-3.5 text-xs text-pine-950 leading-relaxed">
+                      <strong>WhatsApp placeholder:</strong> Direct WhatsApp chat will open once the
+                      client supplies their confirmed number. Bookings are confirmed by phone call
+                      and {CONTACT_INFO.paymentNote.toLowerCase()}.
+                    </div>
+                  )}
+                </div>
               </div>
             </aside>
 
-            {/* Stay Enquiry Form */}
+            {/* Optional Request a Callback Form */}
             <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-6 sm:p-8">
               <div className="mb-6">
+                <p className="text-xs font-medium text-pine-800 mb-1">
+                  Optional · Prefer us to ring you?
+                </p>
                 <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-pine-950">
-                  Send a Booking Enquiry
+                  Request a Callback
                 </h2>
-                <p className="text-sm text-slate-600 mt-1">
-                  Enquiries are prepared for {CONTACT_INFO.emailDisplay}. Fields marked with * are
-                  required.
+                <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                  Leave your phone number and preferred travel dates, and our team will call you
+                  back to assist with availability. Submissions are prepared for{' '}
+                  {CONTACT_INFO.emailDisplay}. {CONTACT_INFO.paymentNote}.
                 </p>
               </div>
 
-              {submittedEnquiry ? (
+              {submittedRequest ? (
                 <div
                   role="status"
                   aria-live="polite"
@@ -256,38 +289,31 @@ export function ContactPage({ initialRoomPreference = '' }: ContactPageProps) {
                     />
                     <div>
                       <h3 className="font-serif text-xl font-semibold text-pine-950">
-                        Enquiry Ready for Span Inn &amp; Suites, Manali
+                        Callback Request Prepared
                       </h3>
                       <p className="text-sm text-slate-700 mt-1 leading-relaxed">
-                        Thank you, <span className="font-semibold">{submittedEnquiry.name}</span>.
-                        Your stay request from{' '}
+                        Thank you, <span className="font-semibold">{submittedRequest.name}</span>.
+                        Your callback request on{' '}
                         <span className="font-semibold tabular-nums">
-                          {submittedEnquiry.checkIn}
+                          {submittedRequest.phone}
                         </span>{' '}
-                        to{' '}
-                        <span className="font-semibold tabular-nums">
-                          {submittedEnquiry.checkOut}
-                        </span>{' '}
-                        for{' '}
-                        <span className="font-semibold tabular-nums">
-                          {submittedEnquiry.guests}
-                        </span>{' '}
-                        {Number(submittedEnquiry.guests) === 1 ? 'guest' : 'guests'} has been
-                        captured for our placeholder inbox ({CONTACT_INFO.emailRaw}).
+                        has been formatted for our placeholder inbox ({CONTACT_INFO.emailRaw}).
+                        Remember, you can also call us directly on {CONTACT_INFO.phoneShort}—
+                        {CONTACT_INFO.paymentNote.toLowerCase()}.
                       </p>
                     </div>
                   </div>
 
-                  {submittedEnquiry.roomPreference && (
+                  {submittedRequest.interest && (
                     <p className="text-sm text-slate-700">
-                      <span className="font-semibold text-slate-900">Preferred room:</span>{' '}
-                      {submittedEnquiry.roomPreference}
+                      <span className="font-semibold text-slate-900">Selected interest:</span>{' '}
+                      {submittedRequest.interest}
                     </p>
                   )}
 
                   <div className="flex flex-wrap items-center gap-3 pt-2">
                     <a
-                      href={buildMailtoHref(submittedEnquiry)}
+                      href={buildMailtoHref(submittedRequest)}
                       className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-pine-900 hover:bg-pine-800 rounded-lg transition-colors min-h-[42px]"
                     >
                       <Mail className="w-4 h-4" aria-hidden="true" />
@@ -296,7 +322,7 @@ export function ContactPage({ initialRoomPreference = '' }: ContactPageProps) {
                     <button
                       type="button"
                       onClick={() => {
-                        setSubmittedEnquiry(null);
+                        setSubmittedRequest(null);
                         setForm({
                           name: '',
                           email: '',
@@ -304,13 +330,13 @@ export function ContactPage({ initialRoomPreference = '' }: ContactPageProps) {
                           checkIn: '',
                           checkOut: '',
                           guests: '2',
-                          roomPreference: '',
+                          interest: '',
                           message: '',
                         });
                       }}
                       className="px-4 py-2.5 text-sm font-medium text-pine-900 border border-slate-300 bg-white hover:bg-snow-100 rounded-lg transition-colors cursor-pointer min-h-[42px]"
                     >
-                      Send Another Enquiry
+                      Submit Another Request
                     </button>
                   </div>
                 </div>
@@ -319,13 +345,13 @@ export function ContactPage({ initialRoomPreference = '' }: ContactPageProps) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label
-                        htmlFor="enquiry-name"
+                        htmlFor="callback-name"
                         className="block text-sm font-medium text-slate-800 mb-1.5"
                       >
                         Full Name *
                       </label>
                       <input
-                        id="enquiry-name"
+                        id="callback-name"
                         type="text"
                         required
                         autoComplete="name"
@@ -344,40 +370,13 @@ export function ContactPage({ initialRoomPreference = '' }: ContactPageProps) {
 
                     <div>
                       <label
-                        htmlFor="enquiry-email"
-                        className="block text-sm font-medium text-slate-800 mb-1.5"
-                      >
-                        Email Address *
-                      </label>
-                      <input
-                        id="enquiry-email"
-                        type="email"
-                        required
-                        autoComplete="email"
-                        value={form.email}
-                        onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        placeholder="you@example.com"
-                        className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-pine-800 min-h-[44px]"
-                      />
-                      {errors.email && (
-                        <p className="mt-1.5 text-xs text-red-700 flex items-center gap-1">
-                          <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>{errors.email}</span>
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label
-                        htmlFor="enquiry-phone"
+                        htmlFor="callback-phone"
                         className="block text-sm font-medium text-slate-800 mb-1.5"
                       >
                         Phone Number *
                       </label>
                       <input
-                        id="enquiry-phone"
+                        id="callback-phone"
                         type="tel"
                         required
                         autoComplete="tel"
@@ -393,20 +392,46 @@ export function ContactPage({ initialRoomPreference = '' }: ContactPageProps) {
                         </p>
                       )}
                     </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label
+                        htmlFor="callback-email"
+                        className="block text-sm font-medium text-slate-800 mb-1.5"
+                      >
+                        Email Address *
+                      </label>
+                      <input
+                        id="callback-email"
+                        type="email"
+                        required
+                        autoComplete="email"
+                        value={form.email}
+                        onChange={(e) => setForm({ ...form, email: e.target.value })}
+                        placeholder="you@example.com"
+                        className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-pine-800 min-h-[44px]"
+                      />
+                      {errors.email && (
+                        <p className="mt-1.5 text-xs text-red-700 flex items-center gap-1">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>{errors.email}</span>
+                        </p>
+                      )}
+                    </div>
 
                     <div>
                       <label
-                        htmlFor="enquiry-guests"
+                        htmlFor="callback-guests"
                         className="block text-sm font-medium text-slate-800 mb-1.5"
                       >
-                        Number of Guests *
+                        Number of Guests (optional)
                       </label>
                       <input
-                        id="enquiry-guests"
+                        id="callback-guests"
                         type="number"
                         min={1}
                         max={30}
-                        required
                         value={form.guests}
                         onChange={(e) => setForm({ ...form, guests: e.target.value })}
                         className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 tabular-nums focus:border-pine-800 min-h-[44px]"
@@ -423,38 +448,30 @@ export function ContactPage({ initialRoomPreference = '' }: ContactPageProps) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label
-                        htmlFor="enquiry-checkin"
+                        htmlFor="callback-checkin"
                         className="block text-sm font-medium text-slate-800 mb-1.5"
                       >
-                        Check-in Date *
+                        Preferred Check-in (optional)
                       </label>
                       <input
-                        id="enquiry-checkin"
+                        id="callback-checkin"
                         type="date"
-                        required
                         value={form.checkIn}
                         onChange={(e) => setForm({ ...form, checkIn: e.target.value })}
                         className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 tabular-nums focus:border-pine-800 min-h-[44px]"
                       />
-                      {errors.checkIn && (
-                        <p className="mt-1.5 text-xs text-red-700 flex items-center gap-1">
-                          <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>{errors.checkIn}</span>
-                        </p>
-                      )}
                     </div>
 
                     <div>
                       <label
-                        htmlFor="enquiry-checkout"
+                        htmlFor="callback-checkout"
                         className="block text-sm font-medium text-slate-800 mb-1.5"
                       >
-                        Check-out Date *
+                        Preferred Check-out (optional)
                       </label>
                       <input
-                        id="enquiry-checkout"
+                        id="callback-checkout"
                         type="date"
-                        required
                         min={form.checkIn || undefined}
                         value={form.checkOut}
                         onChange={(e) => setForm({ ...form, checkOut: e.target.value })}
@@ -471,42 +488,48 @@ export function ContactPage({ initialRoomPreference = '' }: ContactPageProps) {
 
                   <div>
                     <label
-                      htmlFor="enquiry-room"
+                      htmlFor="callback-interest"
                       className="block text-sm font-medium text-slate-800 mb-1.5"
                     >
-                      Preferred Room or Suite (optional)
+                      Room Type or Package of Interest (optional)
                     </label>
                     <select
-                      id="enquiry-room"
-                      value={form.roomPreference}
-                      onChange={(e) => setForm({ ...form, roomPreference: e.target.value })}
+                      id="callback-interest"
+                      value={form.interest}
+                      onChange={(e) => setForm({ ...form, interest: e.target.value })}
                       className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-pine-800 min-h-[44px]"
                     >
-                      <option value="">No specific preference yet</option>
-                      {ROOMS_DATA.map((room) => (
-                        <option key={room.id} value={room.name}>
-                          {room.name} — {room.priceLabel}
-                        </option>
-                      ))}
-                      <option value="Group / Multiple Rooms Enquiry">
-                        Group / Multiple Rooms Enquiry
-                      </option>
+                      <option value="">General stay enquiry</option>
+                      <optgroup label="Room Types (to be confirmed by client)">
+                        {ROOM_TYPES_DATA.map((room) => (
+                          <option key={room.id} value={room.name}>
+                            {room.name} — {room.priceLabel}
+                          </option>
+                        ))}
+                      </optgroup>
+                      <optgroup label="Packages (demo)">
+                        {PACKAGES_DATA.map((pkg) => (
+                          <option key={pkg.id} value={pkg.name}>
+                            {pkg.name} — {pkg.priceLabel}
+                          </option>
+                        ))}
+                      </optgroup>
                     </select>
                   </div>
 
                   <div>
                     <label
-                      htmlFor="enquiry-message"
+                      htmlFor="callback-message"
                       className="block text-sm font-medium text-slate-800 mb-1.5"
                     >
-                      Message or Special Requests
+                      Message or Preferred Call Time (optional)
                     </label>
                     <textarea
-                      id="enquiry-message"
+                      id="callback-message"
                       rows={4}
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
-                      placeholder="Let us know if you are travelling with children, need airport/bus transfers, or would like guidance on Dobhi paragliding and rafting..."
+                      placeholder="Share a convenient time for us to call you back, or mention any family or travel requirements..."
                       className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-pine-800"
                     />
                   </div>
@@ -514,13 +537,13 @@ export function ContactPage({ initialRoomPreference = '' }: ContactPageProps) {
                   <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-saffron-600 hover:bg-saffron-700 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[44px]"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium text-white bg-pine-900 hover:bg-pine-800 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[44px]"
                     >
-                      <Send className="w-4 h-4" aria-hidden="true" />
-                      <span>Submit Booking Enquiry</span>
+                      <PhoneCall className="w-4 h-4" aria-hidden="true" />
+                      <span>Request a Callback</span>
                     </button>
                     <p className="text-xs text-slate-500">
-                      Demo submission goes to placeholder email: {CONTACT_INFO.emailRaw}
+                      Placeholder email: {CONTACT_INFO.emailRaw} · {CONTACT_INFO.paymentNote}
                     </p>
                   </div>
                 </form>

@@ -5,7 +5,7 @@ import { SafeImage } from '../components/SafeImage';
 
 type GalleryFilter = 'All' | GalleryItem['category'];
 
-const FILTER_OPTIONS: GalleryFilter[] = ['All', 'Landscapes', 'Rooms', 'Adventure', 'Facilities'];
+const FILTER_OPTIONS: GalleryFilter[] = ['All', 'Client Photos', 'Rooms', 'Adventure'];
 
 export function GalleryPage() {
   const [activeCategory, setActiveCategory] = useState<GalleryFilter>('All');
@@ -45,14 +45,14 @@ export function GalleryPage() {
       <section className="bg-pine-950 text-white py-14 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-sm font-medium text-saffron-100 mb-3">
-            Visual Preview · Kullu Valley &amp; Himalayas
+            Inside Span Inn &amp; Suites · Kullu Valley &amp; Himalayas
           </p>
           <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-white max-w-2xl leading-tight">
             Photo Gallery
           </h1>
           <p className="text-base text-slate-200 mt-4 max-w-2xl leading-relaxed">
-            Explore the Himalayan landscapes, mountain interiors, and Kullu Valley experiences
-            around Span Inn &amp; Suites, Manali.
+            Explore real photographs of our on-site gym and indoor table tennis room alongside
+            representative views of the Himalayan valley and adventures near Dobhi.
           </p>
         </div>
       </section>
@@ -62,8 +62,9 @@ export function GalleryPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-8 mb-10 border-b border-slate-200">
             <p className="text-sm text-slate-600 max-w-2xl">
-              [Placeholder gallery photography — official property, room, and playground photos will
-              be supplied by the client. Select any image to view in full screen.]
+              Featuring the client’s property photographs first (three supplied photos plus the
+              fourth slot ready for upload), followed by clearly labelled placeholder images for
+              remaining views. Select any photo to open the lightbox.
             </p>
 
             <div
@@ -91,7 +92,7 @@ export function GalleryPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {visibleItems.map((item, idx) => (
               <figure
                 key={item.id}
@@ -106,6 +107,7 @@ export function GalleryPage() {
                   <SafeImage
                     src={item.src}
                     alt={item.alt}
+                    placeholderLabel={item.isClientPhoto ? undefined : 'Placeholder'}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                   <span
@@ -116,11 +118,17 @@ export function GalleryPage() {
                   </span>
                 </button>
                 <figcaption className="p-5 flex-1 flex flex-col justify-between gap-1.5">
-                  <p className="text-xs font-medium text-pine-800">
-                    {item.category} · Placeholder image
-                  </p>
-                  <h2 className="font-serif text-lg font-semibold text-pine-950">{item.title}</h2>
-                  <p className="text-sm text-slate-600 leading-relaxed">{item.caption}</p>
+                  <div>
+                    <p className="text-xs font-medium text-pine-800">
+                      {item.isClientPhoto
+                        ? 'Property photo · Span Inn & Suites'
+                        : `${item.category} · Placeholder image`}
+                    </p>
+                    <h2 className="font-serif text-lg font-semibold text-pine-950 mt-1">
+                      {item.title}
+                    </h2>
+                    <p className="text-sm text-slate-600 leading-relaxed mt-1.5">{item.caption}</p>
+                  </div>
                 </figcaption>
               </figure>
             ))}
@@ -148,8 +156,8 @@ export function GalleryPage() {
                   {activePhoto.title}
                 </p>
                 <p className="text-xs text-slate-300 tabular-nums">
-                  {lightboxIndex + 1} of {visibleItems.length} · {activePhoto.category} · Placeholder
-                  photo
+                  {lightboxIndex + 1} of {visibleItems.length} ·{' '}
+                  {activePhoto.isClientPhoto ? 'Client property photo' : 'Placeholder image'}
                 </p>
               </div>
               <button

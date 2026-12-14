@@ -13,6 +13,7 @@ import { ContactPage } from './pages/ContactPage';
 import { FacilitiesPage } from './pages/FacilitiesPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { HomePage } from './pages/HomePage';
+import { PackagesPage } from './pages/PackagesPage';
 import { RoomsPage } from './pages/RoomsPage';
 
 const VALID_PAGES = new Set<PageId>(NAV_ITEMS.map((item) => item.id));
@@ -31,7 +32,6 @@ function setMetaTag(selector: string, attribute: 'content', value: string) {
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageId>(() => getPageFromHash());
-  const [selectedRoomForEnquiry, setSelectedRoomForEnquiry] = useState<string>('');
 
   // Sync browser back/forward hash navigation
   useEffect(() => {
@@ -62,14 +62,6 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const handleEnquireRoom = useCallback(
-    (roomName: string) => {
-      setSelectedRoomForEnquiry(roomName);
-      navigateTo('contact');
-    },
-    [navigateTo]
-  );
-
   return (
     <div className="min-h-screen flex flex-col bg-snow-50 text-slate-800">
       <a
@@ -84,13 +76,12 @@ export default function App() {
       <main id="main-content" className="flex-1">
         {currentPage === 'home' && <HomePage onNavigate={navigateTo} />}
         {currentPage === 'about' && <AboutPage onNavigate={navigateTo} />}
-        {currentPage === 'rooms' && <RoomsPage onEnquireRoom={handleEnquireRoom} />}
-        {currentPage === 'activities' && <ActivitiesPage onNavigate={navigateTo} />}
+        {currentPage === 'rooms' && <RoomsPage onNavigate={navigateTo} />}
+        {currentPage === 'packages' && <PackagesPage onNavigate={navigateTo} />}
+        {currentPage === 'activities' && <ActivitiesPage />}
         {currentPage === 'facilities' && <FacilitiesPage onNavigate={navigateTo} />}
         {currentPage === 'gallery' && <GalleryPage />}
-        {currentPage === 'contact' && (
-          <ContactPage initialRoomPreference={selectedRoomForEnquiry} />
-        )}
+        {currentPage === 'contact' && <ContactPage />}
       </main>
 
       <Footer onNavigate={navigateTo} />

@@ -2,6 +2,7 @@ export type PageId =
   | 'home'
   | 'about'
   | 'rooms'
+  | 'packages'
   | 'activities'
   | 'facilities'
   | 'gallery'
@@ -15,6 +16,12 @@ export interface PageSeoMeta {
 }
 
 export const IMAGES = {
+  // Real client photographs supplied by Span Inn & Suites, Manali
+  clientGymWide: '/assets/aistudio/GYM._30bb1c7a.jpg',
+  clientGymCardio: '/assets/aistudio/GYM_0b1a05f1.jpg',
+  clientTableTennis: '/assets/aistudio/Table_Tennis_Room_97862505.jpg',
+
+  // Representative placeholder images (to be replaced when client supplies final photos)
   hero: '/src/assets/images/hero_himalayan_manali_1797225264237.jpg',
   deluxeRoom: '/src/assets/images/room_deluxe_mountain_1797225264864.jpg',
   familySuite: '/src/assets/images/room_family_suite_1797225266989.jpg',
@@ -41,12 +48,20 @@ export const PAGE_SEO: Record<PageId, PageSeoMeta> = {
       'Discover our Himalayan hospitality approximately 17 miles from Manali town, designed for families, couples, adventure travellers, and business guests.',
   },
   rooms: {
-    title: 'Rooms & Suites | Span Inn & Suites Manali',
+    title: 'Room Types | Span Inn & Suites Manali',
     description:
-      'Explore spacious mountain-view rooms and family suites at Span Inn & Suites Manali, your comfortable Kullu–Manali highway hotel for Himalayan getaways.',
-    ogTitle: 'Rooms & Suites at Span Inn & Suites, Manali',
+      'Preview upcoming room categories at Span Inn & Suites Manali, your welcoming Kullu–Manali highway hotel. Call to book directly with our team.',
+    ogTitle: 'Room Types – Span Inn & Suites, Manali',
     ogDescription:
-      'Thoughtfully designed rooms and suites overlooking the Himalayan landscape in the Kullu Valley. Enquire for seasonal availability.',
+      'Spacious mountain accommodation on the Kullu–Manali National Highway. Call to book and receive payment details directly from the hotel.',
+  },
+  packages: {
+    title: 'Stay Packages | Span Inn & Suites Manali',
+    description:
+      'Explore stay packages at Span Inn & Suites Manali near Dobhi, Kullu Valley. Call to book directly with our reservations team.',
+    ogTitle: 'Packages – Span Inn & Suites, Manali',
+    ogDescription:
+      'Curated mountain getaway packages in the Kullu Valley. Call to book directly with Span Inn & Suites, Manali.',
   },
   activities: {
     title: 'Activities & Location | Paragliding Near Manali – Span Inn & Suites',
@@ -59,26 +74,26 @@ export const PAGE_SEO: Record<PageId, PageSeoMeta> = {
   facilities: {
     title: 'Facilities & Amenities | Span Inn & Suites Manali',
     description:
-      'Enjoy our on-site gym, recreational spaces, children’s playground, and welcoming hotel amenities at Span Inn & Suites Manali on the Kullu–Manali highway.',
+      'Enjoy our on-site gym, table tennis room, recreational spaces, children’s playground, and welcoming amenities at Span Inn & Suites Manali.',
     ogTitle: 'Facilities at Span Inn & Suites, Manali',
     ogDescription:
-      'Designed for every age group: stay active in our gym, unwind in recreational spaces, and let little ones enjoy the dedicated children’s playground.',
+      'Designed for every age group: stay active in our gym, enjoy table tennis and recreational spaces, and let little ones use our children’s playground.',
   },
   gallery: {
     title: 'Photo Gallery | Span Inn & Suites Manali',
     description:
-      'Preview Himalayan mountain views, spacious rooms, Dobhi paragliding, Beas River rafting, and hotel facilities at Span Inn & Suites Manali.',
-    ogTitle: 'Gallery – Span Inn & Suites, Manali',
+      'View real photos of our gym and table tennis room alongside Himalayan mountain views and Kullu Valley experiences at Span Inn & Suites Manali.',
+    ogTitle: 'Photo Gallery – Span Inn & Suites, Manali',
     ogDescription:
-      'Browse images of our mountain surroundings, rooms, recreational spaces, and Kullu Valley adventure experiences.',
+      'Browse photos of Span Inn & Suites, Manali, including our on-site gym, table tennis room, and surrounding Himalayan landscapes.',
   },
   contact: {
-    title: 'Contact & Booking | Span Inn & Suites Manali',
+    title: 'Contact & Call to Book | Span Inn & Suites Manali',
     description:
-      'Book your stay or enquire at Span Inn & Suites Manali, a Kullu–Manali highway hotel near Dobhi, Himachal Pradesh. Check availability and reach our team.',
-    ogTitle: 'Contact & Booking – Span Inn & Suites, Manali',
+      'Call to book your stay or request a callback from Span Inn & Suites Manali on the Kullu–Manali National Highway near Dobhi, Himachal Pradesh.',
+    ogTitle: 'Contact & Call to Book – Span Inn & Suites, Manali',
     ogDescription:
-      'Send a stay enquiry to Span Inn & Suites Manali on the Kullu–Manali National Highway near Dobhi, Kullu Valley.',
+      'Bookings are confirmed directly by phone call. Reach Span Inn & Suites Manali on the Kullu–Manali National Highway near Dobhi.',
   },
 };
 
@@ -86,6 +101,7 @@ export const NAV_ITEMS: { id: PageId; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About Us' },
   { id: 'rooms', label: 'Rooms' },
+  { id: 'packages', label: 'Packages' },
   { id: 'activities', label: 'Activities' },
   { id: 'facilities', label: 'Facilities' },
   { id: 'gallery', label: 'Gallery' },
@@ -106,100 +122,126 @@ export const ABOUT_US_PARAGRAPHS: string[] = [
   'At Span Inn & Suites, we bring together the beauty of the mountains, the thrill of adventure and the comfort of a memorable stay. We look forward to welcoming you to Manali!',
 ];
 
-export interface RoomItem {
+export const CONTACT_INFO = {
+  address:
+    '[Full address — placeholder, to be confirmed by client], Kullu–Manali National Highway, near Dobhi, Kullu Valley, Himachal Pradesh.',
+  phoneShort: '+91 00000 00000 (demo)',
+  phoneDisplay: '[Phone number — demo: +91 00000 00000]',
+  phoneHref: 'tel:+910000000000',
+  emailDisplay: '[Email — demo: info@spaninnmanali.example]',
+  emailRaw: 'info@spaninnmanali.example',
+  whatsappDisplay: '[Number — demo]',
+  checkInOutDisplay: '[Demo: Check-in 12:00 PM, Check-out 11:00 AM]',
+  paymentNote: 'Payment details are shared on call',
+};
+
+/**
+ * Flexible Room Types list — easy to add, remove, or rename once confirmed via Sandeep.
+ */
+export interface RoomTypeItem {
   id: string;
+  statusLabel: string;
   name: string;
-  category: 'couples' | 'families' | 'groups';
   priceLabel: string;
-  capacity: string;
-  bedding: string;
-  view: string;
-  description: string;
-  highlights: string[];
+  capacityPlaceholder: string;
+  descriptionPlaceholder: string;
   image: string;
   imageAlt: string;
 }
 
-export const ROOMS_DATA: RoomItem[] = [
+export const ROOM_TYPES_DATA: RoomTypeItem[] = [
   {
-    id: 'deluxe-mountain-view',
-    name: 'Deluxe Mountain View Room (demo)',
-    category: 'couples',
-    priceLabel: '₹4,500 per night (demo)',
-    capacity: 'Up to 2 adults (demo)',
-    bedding: '1 King bed (demo)',
-    view: 'Himalayan ridge & deodar pines (demo)',
-    description:
-      'A bright, thoughtfully appointed mountain room featuring warm timber finishes, wide valley-facing windows, and restful bedding—ideal for couples or solo travellers unwinding after a day in the Kullu Valley. [Demo description — placeholder]',
-    highlights: [
-      'Panoramic mountain window (demo)',
-      'Complimentary Wi-Fi (demo)',
-      'Tea & coffee maker (demo)',
-      'En-suite bathroom with hot water (demo)',
-    ],
+    id: 'room-type-a',
+    statusLabel: 'Room type to be confirmed by client',
+    name: 'Room Type A (demo)',
+    priceLabel: '₹[price] per night (demo)',
+    capacityPlaceholder: '[Capacity placeholder — e.g., 2 adults (demo)]',
+    descriptionPlaceholder:
+      '[Short room description placeholder — final room layout, bedding configuration, view, and inclusions to be confirmed by client.]',
     image: IMAGES.deluxeRoom,
     imageAlt:
-      'Placeholder photo of a bright Deluxe Mountain View Room with warm timber walls and snow-capped Himalayan views',
+      'Placeholder photo for Room Type A (demo) showing a sunlit mountain-view hotel bedroom',
   },
   {
-    id: 'family-suite',
-    name: 'Family Suite (demo)',
-    category: 'families',
-    priceLabel: '₹7,200 per night (demo)',
-    capacity: 'Up to 4 guests — 2 adults & 2 children (demo)',
-    bedding: '1 King bed + lounge sofa bed (demo)',
-    view: 'Private balcony overlooking Kullu Valley (demo)',
-    description:
-      'Generously proportioned suite with a separate cosy sitting area and mountain-facing balcony, giving families space to relax together after outdoor adventures and playground fun. [Demo description — placeholder]',
-    highlights: [
-      'Separate family seating lounge (demo)',
-      'Private valley balcony (demo)',
-      'Room heater & hot water (demo)',
-      'Extra bedding available on request (demo)',
-    ],
+    id: 'room-type-b',
+    statusLabel: 'Room type to be confirmed by client',
+    name: 'Room Type B (demo)',
+    priceLabel: '₹[price] per night (demo)',
+    capacityPlaceholder: '[Capacity placeholder — e.g., 2 adults + 1 child (demo)]',
+    descriptionPlaceholder:
+      '[Short room description placeholder — final room dimensions, balcony details, and features to be confirmed by client.]',
     image: IMAGES.familySuite,
     imageAlt:
-      'Placeholder photo of a spacious Family Suite with timber ceiling beams, lounge seating, and mountain balcony',
+      'Placeholder photo for Room Type B (demo) showing a spacious mountain-facing suite interior',
   },
   {
-    id: 'super-deluxe-balcony',
-    name: 'Super Deluxe Valley Balcony Room (demo)',
-    category: 'couples',
-    priceLabel: '₹5,600 per night (demo)',
-    capacity: 'Up to 2 adults + 1 child (demo)',
-    bedding: '1 King bed or twin beds (demo)',
-    view: 'Balcony facing pine forest & valley peaks (demo)',
-    description:
-      'Step onto your private balcony each morning to crisp Himalayan air and sweeping valley views. Designed for travellers seeking extra comfort on romantic getaways or peaceful workations. [Demo description — placeholder]',
-    highlights: [
-      'Private furnished balcony (demo)',
-      'Dedicated writing desk (demo)',
-      'Smart TV & Wi-Fi (demo)',
-      'In-room dining service (demo)',
-    ],
+    id: 'room-type-c',
+    statusLabel: 'Room type to be confirmed by client',
+    name: 'Room Type C (demo)',
+    priceLabel: '₹[price] per night (demo)',
+    capacityPlaceholder: '[Capacity placeholder — e.g., 4 guests / family stay (demo)]',
+    descriptionPlaceholder:
+      '[Short room description placeholder — final suite layout, amenities, and extra bedding options to be confirmed by client.]',
     image: IMAGES.deluxeRoom,
     imageAlt:
-      'Placeholder photo of a Super Deluxe Valley Balcony Room with sunlit wooden interior and mountain vista',
+      'Placeholder photo for Room Type C (demo) showing a warm Himalayan hotel bedroom with snow-capped peak views',
+  },
+];
+
+/**
+ * Placeholder Packages list — do not invent package names beyond these three placeholders.
+ */
+export interface PackageItem {
+  id: string;
+  name: string;
+  durationPlaceholder: string;
+  priceLabel: string;
+  descriptionPlaceholder: string;
+  inclusions: string[];
+}
+
+export const PACKAGES_DATA: PackageItem[] = [
+  {
+    id: 'package-1',
+    name: 'Package 1 (demo)',
+    durationPlaceholder: '[Duration placeholder — e.g., 2 Nights / 3 Days (demo)]',
+    priceLabel: '₹[price] (demo)',
+    descriptionPlaceholder:
+      '[Short package description placeholder — ideal for a relaxing Himalayan getaway; final details to be confirmed by client.]',
+    inclusions: [
+      '[Accommodation inclusion — placeholder (demo)]',
+      '[Meal plan inclusion — e.g., breakfast & dinner (demo)]',
+      '[Access to on-site gym, table tennis & recreational spaces (demo)]',
+      '[Additional package perks — placeholder (demo)]',
+    ],
   },
   {
-    id: 'himalayan-executive-suite',
-    name: 'Himalayan Executive Suite (demo)',
-    category: 'groups',
-    priceLabel: '₹8,800 per night (demo)',
-    capacity: 'Up to 4 adults (demo)',
-    bedding: '2 Queen beds or interconnecting layout (demo)',
-    view: 'Wide Kullu Valley & river corridor view (demo)',
-    description:
-      'Our largest demo suite category tailored for friends travelling together or extended family stays, combining ample luggage space, warm alpine styling, and serene mountain views. [Demo description — placeholder]',
-    highlights: [
-      'Expansive living & dining nook (demo)',
-      'Dual-aspect Himalayan views (demo)',
-      'Priority adventure desk support (demo)',
-      'Complimentary breakfast (demo)',
+    id: 'package-2',
+    name: 'Package 2 (demo)',
+    durationPlaceholder: '[Duration placeholder — e.g., 3 Nights / 4 Days (demo)]',
+    priceLabel: '₹[price] (demo)',
+    descriptionPlaceholder:
+      '[Short package description placeholder — designed for travellers combining comfortable stays with Kullu Valley sightseeing; to be confirmed by client.]',
+    inclusions: [
+      '[Accommodation inclusion — placeholder (demo)]',
+      '[Meal plan inclusion — placeholder (demo)]',
+      '[Local activity or adventure coordination — placeholder (demo)]',
+      '[Additional package perks — placeholder (demo)]',
     ],
-    image: IMAGES.familySuite,
-    imageAlt:
-      'Placeholder photo of a Himalayan Executive Suite with warm alpine lodge interiors and panoramic valley doors',
+  },
+  {
+    id: 'package-3',
+    name: 'Package 3 (demo)',
+    durationPlaceholder: '[Duration placeholder — e.g., Family / Group Stay (demo)]',
+    priceLabel: '₹[price] (demo)',
+    descriptionPlaceholder:
+      '[Short package description placeholder — tailored for families or groups visiting Manali and Dobhi; final terms to be confirmed by client.]',
+    inclusions: [
+      '[Multi-guest accommodation inclusion — placeholder (demo)]',
+      '[Meal plan inclusion — placeholder (demo)]',
+      '[Children’s playground & recreational access — placeholder (demo)]',
+      '[Additional package perks — placeholder (demo)]',
+    ],
   },
 ];
 
@@ -218,23 +260,23 @@ export const TESTIMONIALS: TestimonialItem[] = [
       'Waking up to clear views of the Himalayas right from our window was unforgettable. Being right on the Kullu–Manali highway made reaching paragliding near Dobhi effortless, and the staff looked after our family wonderfully. (Demo review — placeholder)',
     author: 'Aarav & Meera Sharma (demo)',
     origin: 'New Delhi',
-    stayType: 'Family holiday · Family Suite (demo)',
+    stayType: 'Family holiday · Stay review (demo)',
   },
   {
     id: 'rev-2',
     quote:
-      'Our children loved having a dedicated playground after sightseeing, while we appreciated the calm atmosphere away from Manali town traffic. Clean, spacious rooms and genuinely warm hospitality throughout our stay. (Demo review — placeholder)',
+      'Our children loved having a dedicated playground and indoor table tennis after sightseeing, while we appreciated the calm atmosphere away from Manali town traffic. Clean, spacious rooms and genuinely warm hospitality throughout our stay. (Demo review — placeholder)',
     author: 'Priya Nair (demo)',
     origin: 'Bengaluru',
-    stayType: 'Group trip · Deluxe Mountain View Room (demo)',
+    stayType: 'Group trip · Stay review (demo)',
   },
   {
     id: 'rev-3',
     quote:
-      'Ideal base for both river rafting on the Beas River and day trips to Manali and Kullu. Easy highway parking, attentive front desk, and a relaxing lounge to unwind in the evening. (Demo review — placeholder)',
+      'Ideal base for both river rafting on the Beas River and day trips to Manali and Kullu. Easy highway parking, attentive front desk, and a well-equipped gym to start the morning. (Demo review — placeholder)',
     author: 'Rohan Kapoor (demo)',
     origin: 'Chandigarh',
-    stayType: 'Adventure getaway · Super Deluxe Room (demo)',
+    stayType: 'Adventure getaway · Stay review (demo)',
   },
 ];
 
@@ -339,7 +381,8 @@ export const GENERAL_AMENITIES: GeneralAmenity[] = [
 export interface GalleryItem {
   id: string;
   title: string;
-  category: 'Landscapes' | 'Rooms' | 'Adventure' | 'Facilities';
+  category: 'Client Photos' | 'Landscapes' | 'Rooms' | 'Adventure';
+  isClientPhoto: boolean;
   caption: string;
   src: string;
   alt: string;
@@ -347,62 +390,83 @@ export interface GalleryItem {
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
-    id: 'gal-1',
-    title: 'Himalayan Morning Light',
-    category: 'Landscapes',
-    caption: 'Warm alpine architecture framed by deodar forests and snow-dusted Kullu Valley peaks. [Placeholder image]',
+    id: 'client-1',
+    title: 'On-Site Gym — Strength & Weight Training',
+    category: 'Client Photos',
+    isClientPhoto: true,
+    caption:
+      'Our dedicated indoor fitness room equipped with bench press, barbell racks, free weights, treadmill, and multi-gym station.',
+    src: IMAGES.clientGymWide,
+    alt: 'Span Inn & Suites Manali on-site gym with barbell bench press, weight racks, treadmill, and mirrored wall',
+  },
+  {
+    id: 'client-2',
+    title: 'On-Site Gym — Cardio & Multi-Station Equipment',
+    category: 'Client Photos',
+    isClientPhoto: true,
+    caption:
+      'Bright, well-kept workout space featuring a motorised treadmill, cross-trainer, and multi-station strength machine for daily workouts.',
+    src: IMAGES.clientGymCardio,
+    alt: 'Span Inn & Suites Manali gym cardio area showing treadmill, multi-station cable machine, and elliptical trainer',
+  },
+  {
+    id: 'client-3',
+    title: 'Indoor Table Tennis Room',
+    category: 'Client Photos',
+    isClientPhoto: true,
+    caption:
+      'Dedicated indoor table tennis room with a full-size Stag table and wooden flooring—ideal for families and friends unwinding indoors.',
+    src: IMAGES.clientTableTennis,
+    alt: 'Span Inn & Suites Manali indoor Table Tennis Room with full-size blue Stag table, paddles, and warm wooden floor',
+  },
+  {
+    id: 'client-4',
+    title: 'Client Photo 4 (placeholder — awaiting upload)',
+    category: 'Client Photos',
+    isClientPhoto: false,
+    caption:
+      '[4th main gallery slot — placeholder image ready to be replaced once the fourth client photograph is uploaded.]',
     src: IMAGES.hero,
-    alt: 'Placeholder photo of Span Inn & Suites style mountain hotel with snow-capped Himalayan peaks behind pine trees',
+    alt: 'Placeholder image for the fourth client gallery photo showing Himalayan mountain scenery in the Kullu Valley',
   },
   {
-    id: 'gal-2',
-    title: 'Deluxe Mountain View Room (demo)',
+    id: 'gal-room-a',
+    title: 'Mountain Room Preview (placeholder)',
     category: 'Rooms',
-    caption: 'Sunlit cedar wood interiors with floor-to-ceiling views across the valley. [Placeholder image]',
+    isClientPhoto: false,
+    caption:
+      '[Placeholder image — representative mountain-view room; official room photos to be supplied by client.]',
     src: IMAGES.deluxeRoom,
-    alt: 'Placeholder photo of Deluxe Mountain View Room interior looking out onto snow-capped peaks',
+    alt: 'Placeholder photo of a sunlit mountain-view bedroom overlooking snow-capped Himalayan peaks',
   },
   {
-    id: 'gal-3',
-    title: 'Paragliding over Kullu Valley',
-    category: 'Adventure',
-    caption: 'Soaring over the green terraces and Beas River close to Dobhi, Kullu Valley. [Placeholder image]',
-    src: IMAGES.paragliding,
-    alt: 'Placeholder photo of paragliders gliding over the Kullu Valley and winding Beas River near Dobhi',
-  },
-  {
-    id: 'gal-4',
-    title: 'Family Suite Living Space (demo)',
+    id: 'gal-room-b',
+    title: 'Suite Interior Preview (placeholder)',
     category: 'Rooms',
-    caption: 'Spacious family suite combining restful bedding, cosy lounge seating, and valley balcony. [Placeholder image]',
+    isClientPhoto: false,
+    caption:
+      '[Placeholder image — representative spacious suite interior; official room photos to be supplied by client.]',
     src: IMAGES.familySuite,
-    alt: 'Placeholder photo of spacious Family Suite with timber beams, fireplace, and mountain view balcony',
+    alt: 'Placeholder photo of a cosy alpine suite interior with warm timber beams and valley views',
   },
   {
-    id: 'gal-5',
-    title: 'Beas River White-Water Rafting',
+    id: 'gal-paragliding',
+    title: 'Paragliding over Kullu Valley (placeholder)',
     category: 'Adventure',
-    caption: 'Navigating the sparkling turquoise rapids of the Beas River amidst Himalayan pines. [Placeholder image]',
+    isClientPhoto: false,
+    caption:
+      '[Placeholder image] Soaring over terraced hills and the Beas River close to Dobhi, Kullu Valley.',
+    src: IMAGES.paragliding,
+    alt: 'Placeholder photo of paragliders gliding over the green Kullu Valley and Beas River near Dobhi',
+  },
+  {
+    id: 'gal-rafting',
+    title: 'Beas River White-Water Rafting (placeholder)',
+    category: 'Adventure',
+    isClientPhoto: false,
+    caption:
+      '[Placeholder image] Navigating the sparkling turquoise rapids of the Beas River amidst Himalayan pines.',
     src: IMAGES.rafting,
     alt: 'Placeholder photo of rafters navigating white-water rapids on the Beas River in Himachal Pradesh',
   },
-  {
-    id: 'gal-6',
-    title: 'Gym & Recreational Lounge (demo)',
-    category: 'Facilities',
-    caption: 'Bright mountain-view fitness corner and family board-game lounge for unwinding indoors. [Placeholder image]',
-    src: IMAGES.recreation,
-    alt: 'Placeholder photo of sunlit mountain hotel gym and family recreational lounge with pine forest views',
-  },
 ];
-
-export const CONTACT_INFO = {
-  address:
-    '[Full address — placeholder, to be confirmed by client], Kullu–Manali National Highway, near Dobhi, Kullu Valley, Himachal Pradesh.',
-  phoneDisplay: '[Phone number — demo: +91 00000 00000]',
-  phoneHref: 'tel:+910000000000',
-  emailDisplay: '[Email — demo: info@spaninnmanali.example]',
-  emailRaw: 'info@spaninnmanali.example',
-  whatsappDisplay: '[Number — demo]',
-  checkInOutDisplay: '[Demo: Check-in 12:00 PM, Check-out 11:00 AM]',
-};

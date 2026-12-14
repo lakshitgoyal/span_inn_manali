@@ -1,13 +1,10 @@
-import { ArrowRight, Check, Compass, MapPin, Navigation } from 'lucide-react';
-import { ACTIVITIES_DATA, PageId } from '../data/hotelData';
+import { Check, Compass, MapPin, Navigation } from 'lucide-react';
+import { ACTIVITIES_DATA } from '../data/hotelData';
+import { CallToBookAction } from '../components/CallToBookAction';
 import { MapPlaceholder } from '../components/MapPlaceholder';
 import { SafeImage } from '../components/SafeImage';
 
-interface ActivitiesPageProps {
-  onNavigate: (page: PageId) => void;
-}
-
-export function ActivitiesPage({ onNavigate }: ActivitiesPageProps) {
+export function ActivitiesPage() {
   return (
     <div>
       {/* Page Header */}
@@ -134,7 +131,7 @@ export function ActivitiesPage({ onNavigate }: ActivitiesPageProps) {
       {/* Embedded Map Placeholder Section */}
       <section className="py-14 sm:py-20 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <div className="max-w-2xl">
               <p className="text-sm font-medium text-saffron-700 mb-2">Getting Here</p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-pine-950">
@@ -145,14 +142,7 @@ export function ActivitiesPage({ onNavigate }: ActivitiesPageProps) {
                 Valley, and approximately 17 miles from Manali town.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('contact')}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-pine-900 hover:bg-pine-800 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start md:self-auto min-h-[42px]"
-            >
-              <span>Ask About Local Travel</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+            <CallToBookAction variant="pine" compact showPaymentNote />
           </div>
 
           <MapPlaceholder />

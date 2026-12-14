@@ -1,0 +1,6 @@
+{
+  "name": "Span Inn & Suites, Manali",
+  "description": "Warm mountain hospitality on the Kullu–Manali National Highway near Dobhi. Explore rooms, Himalayan views, paragliding, river rafting, and family facilities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

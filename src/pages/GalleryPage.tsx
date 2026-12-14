@@ -1,0 +1,209 @@
+import { useEffect, useState } from 'react';
+import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
+import { GALLERY_ITEMS, GalleryItem } from '../data/hotelData';
+import { SafeImage } from '../components/SafeImage';
+
+type GalleryFilter = 'All' | GalleryItem['category'];
+
+const FILTER_OPTIONS: GalleryFilter[] = ['All', 'Landscapes', 'Rooms', 'Adventure', 'Facilities'];
+
+export function GalleryPage() {
+  const [activeCategory, setActiveCategory] = useState<GalleryFilter>('All');
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  const visibleItems =
+    activeCategory === 'All'
+      ? GALLERY_ITEMS
+      : GALLERY_ITEMS.filter((item) => item.category === activeCategory);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setLightboxIndex(null);
+      } else if (event.key === 'ArrowRight') {
+        setLightboxIndex((prev) =>
+          prev === null ? null : (prev + 1) % visibleItems.length
+        );
+      } else if (event.key === 'ArrowLeft') {
+        setLightboxIndex((prev) =>
+          prev === null ? null : (prev - 1 + visibleItems.length) % visibleItems.length
+        );
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightboxIndex, visibleItems.length]);
+
+  const activePhoto = lightboxIndex !== null ? visibleItems[lightboxIndex] : null;
+
+  return (
+    <div>
+      {/* Page Header */}
+      <section className="bg-pine-950 text-white py-14 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-sm font-medium text-saffron-100 mb-3">
+            Visual Preview · Kullu Valley &amp; Himalayas
+          </p>
+          <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-white max-w-2xl leading-tight">
+            Photo Gallery
+          </h1>
+          <p className="text-base text-slate-200 mt-4 max-w-2xl leading-relaxed">
+            Explore the Himalayan landscapes, mountain interiors, and Kullu Valley experiences
+            around Span Inn &amp; Suites, Manali.
+          </p>
+        </div>
+      </section>
+
+      {/* Filter & Responsive Grid */}
+      <section className="py-12 sm:py-16 bg-snow-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-8 mb-10 border-b border-slate-200">
+            <p className="text-sm text-slate-600 max-w-2xl">
+              [Placeholder gallery photography — official property, room, and playground photos will
+              be supplied by the client. Select any image to view in full screen.]
+            </p>
+
+            <div
+              role="group"
+              aria-label="Filter gallery by category"
+              className="inline-flex flex-wrap items-center gap-1 p-1 bg-snow-100 rounded-lg self-start lg:self-auto"
+            >
+              {FILTER_OPTIONS.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => {
+                    setActiveCategory(category);
+                    setLightboxIndex(null);
+                  }}
+                  className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    activeCategory === category
+                      ? 'bg-white text-pine-950 shadow-sm'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {visibleItems.map((item, idx) => (
+              <figure
+                key={item.id}
+                className="group bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col"
+              >
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(idx)}
+                  aria-label={`Open larger view of ${item.title}`}
+                  className="relative aspect-[4/3] w-full overflow-hidden text-left cursor-pointer focus-visible:outline-offset-[-2px]"
+                >
+                  <SafeImage
+                    src={item.src}
+                    alt={item.alt}
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-lg bg-slate-950/60 text-white opacity-90 group-hover:opacity-100 transition-opacity"
+                  >
+                    <Expand className="w-4 h-4" />
+                  </span>
+                </button>
+                <figcaption className="p-5 flex-1 flex flex-col justify-between gap-1.5">
+                  <p className="text-xs font-medium text-pine-800">
+                    {item.category} · Placeholder image
+                  </p>
+                  <h2 className="font-serif text-lg font-semibold text-pine-950">{item.title}</h2>
+                  <p className="text-sm text-slate-600 leading-relaxed">{item.caption}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Accessible Lightbox Modal */}
+      {activePhoto && lightboxIndex !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Image preview: ${activePhoto.title}`}
+          className="fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-xs flex items-center justify-center p-4 sm:p-8"
+          onClick={() => setLightboxIndex(null)}
+        >
+          <div
+            className="relative max-w-5xl w-full bg-pine-950 rounded-xl overflow-hidden border border-white/15 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Top Bar */}
+            <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-white/10 text-white">
+              <div className="min-w-0">
+                <p className="font-serif text-base sm:text-lg font-semibold truncate">
+                  {activePhoto.title}
+                </p>
+                <p className="text-xs text-slate-300 tabular-nums">
+                  {lightboxIndex + 1} of {visibleItems.length} · {activePhoto.category} · Placeholder
+                  photo
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(null)}
+                aria-label="Close image preview"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white transition-colors cursor-pointer shrink-0"
+              >
+                <X className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* Image Viewport */}
+            <div className="relative bg-black flex items-center justify-center max-h-[68vh] overflow-hidden">
+              <img
+                src={activePhoto.src}
+                alt={activePhoto.alt}
+                referrerPolicy="no-referrer"
+                className="max-h-[68vh] w-auto object-contain"
+              />
+
+              {visibleItems.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightboxIndex(
+                        (lightboxIndex - 1 + visibleItems.length) % visibleItems.length
+                      )
+                    }
+                    aria-label="Previous image"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-11 h-11 rounded-lg bg-slate-950/75 text-white hover:bg-slate-900 border border-white/15 transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIndex((lightboxIndex + 1) % visibleItems.length)}
+                    aria-label="Next image"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-11 h-11 rounded-lg bg-slate-950/75 text-white hover:bg-slate-900 border border-white/15 transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-5 h-5" aria-hidden="true" />
+                  </button>
+                </>
+              )}
+            </div>
+
+            {/* Caption Bar */}
+            <div className="px-5 py-4 bg-pine-950 text-sm text-slate-200 border-t border-white/10">
+              {activePhoto.caption}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -27,7 +27,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#home"
@@ -35,15 +35,15 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             e.preventDefault();
             handleLinkClick('home');
           }}
-          className="font-serif text-lg sm:text-xl font-semibold tracking-tight text-pine-950 whitespace-nowrap shrink-0 hover:text-pine-800 transition-colors"
+          className="font-serif text-lg font-semibold tracking-tight text-pine-950 whitespace-nowrap shrink-0 hover:text-pine-800 transition-colors"
         >
-          Span Inn &amp; Suites
+          {CONTACT_INFO.brandShort}
         </a>
 
-        {/* Zone 2: Clean single-line navigation links */}
+        {/* Zone 2: Clean single-line 9-link navigation */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-4 xl:gap-5 text-sm font-medium"
+          className="hidden xl:flex items-center gap-4 2xl:gap-5 text-[13px] 2xl:text-sm font-medium"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = currentPage === item.id;
@@ -68,20 +68,17 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           })}
         </nav>
 
-        {/* Zone 3: Primary Call to Book Action with Phone Number + Mobile Hamburger */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        {/* Zone 3: Call to Book Button Showing Phone Number + Mobile Hamburger */}
+        <div className="flex items-center gap-2 shrink-0">
           <a
-            href={CONTACT_INFO.phoneHref}
-            className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-medium text-white bg-pine-900 hover:bg-pine-800 rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
+            href={CONTACT_INFO.phonePrimaryHref}
+            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-[13px] font-medium text-white bg-pine-900 hover:bg-pine-800 rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
           >
             <Phone className="w-3.5 h-3.5 text-saffron-100 shrink-0" aria-hidden="true" />
             <span>Call to Book</span>
-          </a>
-          <a
-            href={CONTACT_INFO.phoneHref}
-            className="hidden xl:inline-block text-xs font-medium text-slate-700 hover:text-pine-900 tabular-nums whitespace-nowrap shrink-0"
-          >
-            {CONTACT_INFO.phoneShort}
+            <span className="hidden sm:inline text-saffron-100 tabular-nums border-l border-white/20 pl-2">
+              {CONTACT_INFO.phonePrimary}
+            </span>
           </a>
 
           <button
@@ -90,7 +87,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-slate-700 hover:bg-snow-100 transition-colors cursor-pointer"
+            className="xl:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-slate-700 hover:bg-snow-100 transition-colors cursor-pointer"
           >
             {mobileMenuOpen ? (
               <X className="w-5 h-5" aria-hidden="true" />
@@ -101,14 +98,14 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Responsive Navigation Drawer */}
       {mobileMenuOpen && (
         <nav
           id="mobile-navigation-drawer"
           aria-label="Mobile navigation"
-          className="lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-5 shadow-lg"
+          className="xl:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-5 shadow-lg max-h-[82vh] overflow-y-auto"
         >
-          <div className="flex flex-col space-y-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive = currentPage === item.id;
               return (
@@ -134,15 +131,20 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
               );
             })}
           </div>
-          <div className="mt-4 pt-4 border-t border-slate-200 space-y-1.5 px-3">
-            <a
-              href={CONTACT_INFO.phoneHref}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-pine-950 tabular-nums"
-            >
-              <Phone className="w-4 h-4 text-saffron-600 shrink-0" aria-hidden="true" />
-              <span>Call to Book: {CONTACT_INFO.phoneDisplay}</span>
-            </a>
-            <p className="text-xs text-slate-500">{CONTACT_INFO.paymentNote}.</p>
+          <div className="mt-4 pt-4 border-t border-slate-200 space-y-2 px-3">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm font-semibold text-pine-950 tabular-nums">
+              <a href={CONTACT_INFO.phonePrimaryHref} className="inline-flex items-center gap-2">
+                <Phone className="w-4 h-4 text-saffron-600 shrink-0" aria-hidden="true" />
+                <span>{CONTACT_INFO.phonePrimary}</span>
+              </a>
+              <a href={CONTACT_INFO.phoneSecondaryHref} className="inline-flex items-center gap-2">
+                <Phone className="w-4 h-4 text-saffron-600 shrink-0" aria-hidden="true" />
+                <span>{CONTACT_INFO.phoneSecondary}</span>
+              </a>
+            </div>
+            <p className="text-xs text-slate-500">
+              Phone bookings only · {CONTACT_INFO.paymentNote}.
+            </p>
           </div>
         </nav>
       )}

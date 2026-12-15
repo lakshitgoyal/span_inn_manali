@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Compass, MapPin, Navigation, Waves, Wind } from 'lucide-react';
+import { ExternalLink, Globe, Landmark, MapPin, Navigation } from 'lucide-react';
+import { CONTACT_INFO } from '../data/hotelData';
 
-type LandmarkId = 'hotel' | 'dobhi' | 'beas' | 'manali';
+type LandmarkId = 'hotel' | 'artVillage' | 'manali';
 
 interface LandmarkInfo {
   id: LandmarkId;
@@ -13,31 +14,24 @@ interface LandmarkInfo {
 const LANDMARKS: LandmarkInfo[] = [
   {
     id: 'hotel',
-    label: 'Span Inn & Suites',
-    subtitle: 'Kullu–Manali National Highway',
+    label: 'Span Inn & Suites by Alivaa',
+    subtitle: '15 mile, Badagran Bihal, P.O. Katrain',
     description:
-      'Highway-side mountain property with convenient access for arrivals from Kullu or Manali. [Exact GPS coordinates — placeholder, to be confirmed by client]',
+      'Situated at an elevation of approximately 4,800 feet along the National Highway. [Exact GPS map coordinates — placeholder, to be embedded once confirmed]',
   },
   {
-    id: 'dobhi',
-    label: 'Dobhi Adventure Hub',
-    subtitle: 'Close to Dobhi, Kullu Valley',
+    id: 'artVillage',
+    label: 'Himachal Art & Craft Tourism Village',
+    subtitle: 'Directly opposite the property',
     description:
-      'One of the popular adventure hubs of the Kullu Valley, renowned for tandem paragliding flights over pine forests and valley terraces.',
-  },
-  {
-    id: 'beas',
-    label: 'Beas River',
-    subtitle: 'Kullu Valley Corridor',
-    description:
-      'Glacier-fed Himalayan river running alongside the valley floor—home to exhilarating white-water river rafting and scenic riverside views.',
+      'Located opposite Span Inn & Suites by Alivaa along the National Highway at Badagran Bihal, P.O. Katrain.',
   },
   {
     id: 'manali',
-    label: 'Manali Town',
-    subtitle: 'Approximately 17 miles north',
+    label: 'Heart of Manali',
+    subtitle: 'Approximately 11 km · 15–20 min drive',
     description:
-      'Easy day-trip access north along the Kullu–Manali National Highway to explore Manali’s temples, markets, and mountain sights.',
+      'A peaceful retreat away from the busy town centre while remaining a comfortable 15–20-minute drive from the heart of Manali, subject to traffic and road conditions.',
   },
 ];
 
@@ -51,28 +45,35 @@ export function MapPlaceholder({ compact = false }: MapPlaceholderProps) {
 
   return (
     <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-      <div className="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-snow-50">
+      <div className="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-snow-50">
         <div>
           <p className="text-sm font-semibold text-slate-900">
-            Location Map — Kullu–Manali National Highway
+            Location Map — Badagran Bihal, P.O. Katrain, Manali
           </p>
           <p className="text-xs text-slate-600">
-            [Embedded map placeholder — live interactive Google Map to be added once exact address is confirmed]
+            Elevation ~4,800 ft · Schematic overview below — launch the client’s 3D Google Earth
+            project to explore the surrounding valley.
           </p>
         </div>
-        <div className="flex items-center gap-1.5 text-xs text-pine-900 font-medium whitespace-nowrap shrink-0">
-          <Compass className="w-4 h-4 text-saffron-600" aria-hidden="true" />
-          <span>Kullu Valley, Himachal Pradesh</span>
-        </div>
+        <a
+          href={CONTACT_INFO.googleEarthHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-white bg-pine-900 hover:bg-pine-800 rounded-lg transition-colors whitespace-nowrap shrink-0 self-start sm:self-center min-h-[40px]"
+        >
+          <Globe className="w-4 h-4 text-saffron-100 shrink-0" aria-hidden="true" />
+          <span>Explore in Google Earth (3D)</span>
+          <ExternalLink className="w-3.5 h-3.5 text-white/80 shrink-0" aria-hidden="true" />
+        </a>
       </div>
 
-      {/* Schematic Himalayan Valley Map Graphic */}
+      {/* Schematic Valley Map Graphic */}
       <div
         className={`relative w-full bg-[#E9F0EC] overflow-hidden select-none ${
           compact ? 'h-72 sm:h-80' : 'h-80 sm:h-96'
         }`}
         role="region"
-        aria-label="Schematic location map placeholder showing Span Inn & Suites on the Kullu–Manali National Highway near Dobhi"
+        aria-label="Location map placeholder showing Span Inn & Suites by Alivaa at 15 mile, Badagran Bihal, P.O. Katrain, Manali"
       >
         <svg
           viewBox="0 0 900 440"
@@ -80,7 +81,6 @@ export function MapPlaceholder({ compact = false }: MapPlaceholderProps) {
           preserveAspectRatio="xMidYMid slice"
           aria-hidden="true"
         >
-          {/* Subtle alpine elevation contours */}
           <defs>
             <linearGradient id="valleyBg" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#DCE8E1" />
@@ -90,7 +90,6 @@ export function MapPlaceholder({ compact = false }: MapPlaceholderProps) {
           </defs>
           <rect width="900" height="440" fill="url(#valleyBg)" />
 
-          {/* Topographic contour lines */}
           <g fill="none" stroke="#B7CCC0" strokeWidth="1.2" opacity="0.65">
             <path d="M-20 80 C 120 40, 210 150, 310 90 C 420 20, 560 70, 680 30 C 780 0, 860 50, 930 20" />
             <path d="M-20 140 C 110 110, 190 210, 320 150 C 440 95, 580 130, 720 85 C 810 55, 870 100, 930 70" />
@@ -98,24 +97,19 @@ export function MapPlaceholder({ compact = false }: MapPlaceholderProps) {
             <path d="M-20 390 C 180 370, 290 430, 450 395 C 600 365, 740 420, 930 385" />
           </g>
 
-          {/* Mountain ridge silhouettes in top corners */}
-          <path
-            d="M0 120 L70 55 L130 95 L200 35 L270 105 L0 120 Z"
-            fill="#C9DBD1"
-            opacity="0.6"
-          />
+          <path d="M0 120 L70 55 L130 95 L200 35 L270 105 L0 120 Z" fill="#C9DBD1" opacity="0.6" />
           <path
             d="M660 110 L740 42 L805 88 L865 28 L900 72 L900 110 Z"
             fill="#C9DBD1"
             opacity="0.6"
           />
 
-          {/* Beas River curving across the valley */}
+          {/* Beas River */}
           <path
             d="M -10 305 C 140 275, 230 215, 360 225 C 490 235, 580 155, 720 145 C 800 140, 860 125, 920 105"
             fill="none"
             stroke="#73B3C4"
-            strokeWidth="20"
+            strokeWidth="18"
             strokeLinecap="round"
             opacity="0.45"
           />
@@ -123,12 +117,12 @@ export function MapPlaceholder({ compact = false }: MapPlaceholderProps) {
             d="M -10 305 C 140 275, 230 215, 360 225 C 490 235, 580 155, 720 145 C 800 140, 860 125, 920 105"
             fill="none"
             stroke="#4E95A8"
-            strokeWidth="8"
+            strokeWidth="7"
             strokeLinecap="round"
             opacity="0.7"
           />
 
-          {/* Kullu-Manali National Highway */}
+          {/* National Highway */}
           <path
             d="M -10 355 C 150 320, 270 275, 420 265 C 570 255, 680 205, 910 150"
             fill="none"
@@ -151,36 +145,25 @@ export function MapPlaceholder({ compact = false }: MapPlaceholderProps) {
             strokeDasharray="10 10"
           />
 
-          {/* Highway & River Labels */}
           <text
-            x="150"
+            x="140"
             y="346"
             fill="#1E293B"
             fontSize="12"
             fontWeight="600"
-            transform="rotate(-11 150 346)"
+            transform="rotate(-11 140 346)"
           >
-            Kullu–Manali National Highway
-          </text>
-          <text
-            x="220"
-            y="214"
-            fill="#1D5B6B"
-            fontSize="12"
-            fontWeight="600"
-            transform="rotate(-8 220 214)"
-          >
-            Beas River
+            National Highway · Katrain / Badagran Bihal
           </text>
           <text x="26" y="388" fill="#475569" fontSize="11" fontWeight="500">
-            ← Towards Kullu
+            ← Towards Kullu / Katrain
           </text>
-          <text x="730" y="132" fill="#475569" fontSize="11" fontWeight="500">
-            Towards Manali (approx. 17 miles) →
+          <text x="690" y="132" fill="#475569" fontSize="11" fontWeight="500">
+            Towards Manali (approx. 11 km) →
           </text>
         </svg>
 
-        {/* Interactive Pin Buttons */}
+        {/* Interactive Pins */}
         <button
           type="button"
           onClick={() => setSelected('hotel')}
@@ -191,33 +174,20 @@ export function MapPlaceholder({ compact = false }: MapPlaceholderProps) {
           }`}
         >
           <MapPin className="w-4 h-4 text-saffron-500 shrink-0" aria-hidden="true" />
-          <span>Span Inn &amp; Suites</span>
+          <span>Span Inn &amp; Suites by Alivaa</span>
         </button>
 
         <button
           type="button"
-          onClick={() => setSelected('dobhi')}
-          className={`absolute left-[31%] top-[33%] -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium shadow-sm transition-transform cursor-pointer whitespace-nowrap ${
-            selected === 'dobhi'
+          onClick={() => setSelected('artVillage')}
+          className={`absolute left-[38%] top-[34%] -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium shadow-sm transition-transform cursor-pointer whitespace-nowrap ${
+            selected === 'artVillage'
               ? 'bg-pine-900 text-white scale-105'
               : 'bg-white/95 text-slate-800 hover:bg-white border border-slate-300'
           }`}
         >
-          <Wind className="w-3.5 h-3.5 text-saffron-600 shrink-0" aria-hidden="true" />
-          <span>Dobhi</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setSelected('beas')}
-          className={`absolute left-[63%] top-[36%] -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium shadow-sm transition-transform cursor-pointer whitespace-nowrap ${
-            selected === 'beas'
-              ? 'bg-pine-900 text-white scale-105'
-              : 'bg-white/95 text-slate-800 hover:bg-white border border-slate-300'
-          }`}
-        >
-          <Waves className="w-3.5 h-3.5 text-[#2F7A8D] shrink-0" aria-hidden="true" />
-          <span>Beas River</span>
+          <Landmark className="w-3.5 h-3.5 text-saffron-600 shrink-0" aria-hidden="true" />
+          <span>Himachal Art &amp; Craft Village</span>
         </button>
 
         <button
@@ -230,7 +200,7 @@ export function MapPlaceholder({ compact = false }: MapPlaceholderProps) {
           }`}
         >
           <Navigation className="w-3.5 h-3.5 text-saffron-600 shrink-0" aria-hidden="true" />
-          <span>Manali (approx. 17 miles)</span>
+          <span>Manali Town (~11 km)</span>
         </button>
       </div>
 
@@ -249,6 +219,7 @@ export function MapPlaceholder({ compact = false }: MapPlaceholderProps) {
           <p className="text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed">
             {activeLandmark.description}
           </p>
+          <p className="text-xs text-slate-500 mt-1.5">{CONTACT_INFO.address}</p>
         </div>
 
         <div className="flex items-center gap-1 p-1 bg-snow-100 rounded-lg shrink-0 self-start md:self-center">
@@ -265,11 +236,9 @@ export function MapPlaceholder({ compact = false }: MapPlaceholderProps) {
             >
               {landmark.id === 'hotel'
                 ? 'Hotel'
-                : landmark.id === 'dobhi'
-                  ? 'Dobhi'
-                  : landmark.id === 'beas'
-                    ? 'Beas River'
-                    : 'Manali'}
+                : landmark.id === 'artVillage'
+                  ? 'Opposite Landmark'
+                  : 'Manali'}
             </button>
           ))}
         </div>

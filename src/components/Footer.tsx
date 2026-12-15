@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Facebook, Instagram, Mail, MapPin, Phone, Youtube } from 'lucide-react';
+import { Facebook, Globe, Instagram, Mail, MapPin, Phone, Youtube } from 'lucide-react';
 import { CONTACT_INFO, NAV_ITEMS, PageId } from '../data/hotelData';
 
 interface FooterProps {
@@ -11,7 +11,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
   const handleSocialPlaceholder = (network: string) => {
     setSocialNotice(
-      `${network} link is a placeholder — official Span Inn & Suites, Manali profile URL will be added by the client.`
+      `${network} link is a placeholder — official Span Inn & Suites by Alivaa profile URL will be added once confirmed.`
     );
   };
 
@@ -22,11 +22,14 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* Hotel Identity */}
           <div className="lg:col-span-4 space-y-4">
             <h2 className="font-serif text-xl font-semibold text-white tracking-wide">
-              Span Inn &amp; Suites, Manali
+              {CONTACT_INFO.brandFull}
             </h2>
             <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
-              Warm mountain hospitality nestled in the Himalayas, approximately 17 miles from Manali
-              town on the Kullu–Manali National Highway, close to Dobhi, Kullu Valley.
+              Where comfort meets the charm of the mountains. 34 centrally heated and
+              air-conditioned rooms and suites along the National Highway near Manali.
+            </p>
+            <p className="text-xs text-slate-400">
+              [Hotel logo — placeholder, to be supplied by client]
             </p>
             <div className="pt-2">
               <p className="text-xs font-medium text-slate-400 mb-3">
@@ -71,7 +74,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <h3 className="font-serif text-base font-semibold text-white tracking-wide">
               Quick Links
             </h3>
-            <ul className="grid grid-cols-2 md:grid-cols-1 gap-y-2.5 gap-x-4 text-sm">
+            <ul className="grid grid-cols-2 gap-y-2.5 gap-x-4 text-sm">
               {NAV_ITEMS.map((item) => (
                 <li key={item.id}>
                   <a
@@ -92,18 +95,29 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* Contact Details */}
           <div className="lg:col-span-5 space-y-4">
             <h3 className="font-serif text-base font-semibold text-white tracking-wide">
-              Call to Book &amp; Location
+              Contact &amp; Phone Reservations
             </h3>
             <ul className="space-y-3.5 text-sm text-slate-300">
               <li className="flex items-start gap-3">
                 <Phone className="w-4 h-4 text-saffron-500 shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <a
-                    href={CONTACT_INFO.phoneHref}
-                    className="font-medium text-white hover:text-saffron-100 transition-colors tabular-nums"
-                  >
-                    Call to Book: {CONTACT_INFO.phoneDisplay}
-                  </a>
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium text-white tabular-nums">
+                    <a
+                      href={CONTACT_INFO.phonePrimaryHref}
+                      className="hover:text-saffron-100 transition-colors"
+                    >
+                      {CONTACT_INFO.phonePrimary}
+                    </a>
+                    <span className="text-slate-500" aria-hidden="true">
+                      /
+                    </span>
+                    <a
+                      href={CONTACT_INFO.phoneSecondaryHref}
+                      className="hover:text-saffron-100 transition-colors"
+                    >
+                      {CONTACT_INFO.phoneSecondary}
+                    </a>
+                  </div>
                   <p className="text-xs text-slate-400 mt-0.5">{CONTACT_INFO.paymentNote}.</p>
                 </div>
               </li>
@@ -114,23 +128,35 @@ export function Footer({ onNavigate }: FooterProps) {
               <li className="flex items-start gap-3">
                 <Mail className="w-4 h-4 text-saffron-500 shrink-0 mt-0.5" aria-hidden="true" />
                 <a
-                  href={`mailto:${CONTACT_INFO.emailRaw}`}
+                  href={`mailto:${CONTACT_INFO.email}`}
                   className="hover:text-white transition-colors break-all"
                 >
-                  {CONTACT_INFO.emailDisplay}
+                  {CONTACT_INFO.email}
+                </a>
+              </li>
+              <li className="flex items-start gap-3">
+                <Globe className="w-4 h-4 text-saffron-500 shrink-0 mt-0.5" aria-hidden="true" />
+                <a
+                  href={CONTACT_INFO.websiteHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  {CONTACT_INFO.websiteDisplay}
                 </a>
               </li>
             </ul>
-            <p className="text-xs text-slate-400 pt-1">{CONTACT_INFO.checkInOutDisplay}</p>
+            <p className="text-xs text-slate-400 pt-1 tabular-nums">
+              Standard check-in: {CONTACT_INFO.checkInTime} · Standard check-out:{' '}
+              {CONTACT_INFO.checkOutTime}
+            </p>
           </div>
         </div>
 
         {/* Bottom Copyright Line */}
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-400">
-          <p>&copy; 2026 Span Inn &amp; Suites, Manali. All rights reserved.</p>
-          <p>
-            Kullu–Manali National Highway, near Dobhi, Kullu Valley, Himachal Pradesh
-          </p>
+          <p>&copy; 2026 Span Inn &amp; Suites by Alivaa. All rights reserved.</p>
+          <p>15 mile, Badagran Bihal, P.O. Katrain, Manali, Himachal Pradesh</p>
         </div>
       </div>
     </footer>

@@ -3,9 +3,10 @@ export type PageId =
   | 'about'
   | 'rooms'
   | 'packages'
-  | 'activities'
+  | 'dining'
   | 'facilities'
   | 'gallery'
+  | 'policies'
   | 'contact';
 
 export interface PageSeoMeta {
@@ -17,11 +18,35 @@ export interface PageSeoMeta {
 
 export const IMAGES = {
   // Real client photographs supplied by Span Inn & Suites, Manali
+  clientExteriorDay: '/assets/aistudio/Front_View_Hotel_bed60faf.JPG',
+  clientExteriorNight: '/assets/aistudio/Hotel_Night_View_190cb9ca.jpg',
+  clientExteriorLawn: '/assets/aistudio/Hotel_Fornt_View.._cd7c41ee.jpg',
+  clientExteriorDrone: '/assets/aistudio/Hotel_Drone_View_bb694648.jpg',
+  clientExteriorAerial: '/assets/aistudio/Hotel_Front_and_Back_View_a007ff16.jpg',
+  clientDeluxeMain: '/assets/aistudio/Deluxe_room_747273bb.jpg',
+  clientDeluxeAlt: '/assets/aistudio/Deluxe_Room._76393cce.jpg',
+  clientPremierView: '/assets/aistudio/Premier_Room_View_f6c2b680.jpg',
+  clientPremierShower: '/assets/aistudio/Premier_wash_room_3ab1c4af.jpg',
+  clientPremierVanity: '/assets/aistudio/WashRoom._bca73797.jpg',
+  clientJuniorSuiteLiving: '/assets/aistudio/Junior_Suites_5dc63916.jpg',
+  clientJuniorSuiteBed: '/assets/aistudio/Junior_Suites_2._7ded8fad.jpg',
+  clientExecMaster: '/assets/aistudio/Executive_Suites._ab08562b.jpg',
+  clientExecDining: '/assets/aistudio/Executive_Suites_8cc11500.jpg',
+  clientExecLounge: '/assets/aistudio/Executive_Drawing_Area_61828e51.jpg',
+  clientExecBedroom2: '/assets/aistudio/Executive_Suites_2nd_room_2872964f.jpg',
+  clientExecBathWide: '/assets/aistudio/Executive_wash_room_._82fbfade.jpg',
+  clientExecBathTub: '/assets/aistudio/Executive_wash_Room_833285e4.jpg',
+  clientReception: '/assets/aistudio/Reception_ea7228cf.jpg',
+  clientLobbyLounge: '/assets/aistudio/Lounge_Area_View..._a545edcf.jpg',
+  clientLobbyEntrance: '/assets/aistudio/Lounge_area_5f58ca80.jpg',
+  clientRestaurantMain: '/assets/aistudio/Rastaurant_eafa6681.jpg',
+  clientRestaurantBuffet: '/assets/aistudio/RESTAURANT_BUFFET_0101f43f.jpg',
+  clientRestaurantDining: '/assets/aistudio/Restaurant_90c06823.jpg',
   clientGymWide: '/assets/aistudio/GYM._30bb1c7a.jpg',
   clientGymCardio: '/assets/aistudio/GYM_0b1a05f1.jpg',
   clientTableTennis: '/assets/aistudio/Table_Tennis_Room_97862505.jpg',
 
-  // Representative placeholder images (to be replaced when client supplies final photos)
+  // Representative placeholder images (clearly marked as placeholders until final client photos arrive)
   hero: '/src/assets/images/hero_himalayan_manali_1797225264237.jpg',
   deluxeRoom: '/src/assets/images/room_deluxe_mountain_1797225264864.jpg',
   familySuite: '/src/assets/images/room_family_suite_1797225266989.jpg',
@@ -32,68 +57,76 @@ export const IMAGES = {
 
 export const PAGE_SEO: Record<PageId, PageSeoMeta> = {
   home: {
-    title: 'Span Inn & Suites, Manali | Kullu–Manali Highway Hotel',
+    title: 'Span Inn & Suites by Alivaa, Manali | Find Your Stay',
     description:
-      'Stay at Span Inn & Suites Manali, a welcoming hotel on the Kullu–Manali National Highway near Dobhi with Himalayan views, paragliding near Manali, and family facilities.',
-    ogTitle: 'Span Inn & Suites, Manali | Warm Mountain Hospitality',
+      'Span Inn & Suites by Alivaa — 34 centrally heated and air-conditioned rooms & suites near Manali on the National Highway. Call +91-78078 81071 to book.',
+    ogTitle: 'Span Inn & Suites by Alivaa, Manali | Find Your Stay',
     ogDescription:
-      'Relax amidst the Himalayas approximately 17 miles from Manali town, close to Dobhi paragliding, Beas River rafting, and Kullu Valley sightseeing.',
+      'Where comfort meets the charm of the mountains. Explore rooms, seasonal rack rates, couple packages, and dining near Manali.',
   },
   about: {
-    title: 'About Us | Span Inn & Suites Manali – Hotel in Manali',
+    title: 'About Span Inn & Suites by Alivaa | Hotel Near Manali',
     description:
-      'Learn about Span Inn & Suites Manali on the Kullu–Manali National Highway. Comfort, convenience, and warm mountain hospitality close to Dobhi, Kullu Valley.',
-    ogTitle: 'About Us – Span Inn & Suites, Manali',
+      'Discover Span Inn & Suites by Alivaa — situated at approximately 4,800 feet along the National Highway, offering 34 rooms and suites with year-round central heating and AC.',
+    ogTitle: 'About Span Inn & Suites by Alivaa',
     ogDescription:
-      'Discover our Himalayan hospitality approximately 17 miles from Manali town, designed for families, couples, adventure travellers, and business guests.',
+      'Where comfort meets the charm of the mountains: 30 Deluxe & Premier Rooms and 4 Suites approximately 11 km from the heart of Manali.',
   },
   rooms: {
-    title: 'Room Types | Span Inn & Suites Manali',
+    title: 'Rooms & Rack Rates | Span Inn & Suites by Alivaa, Manali',
     description:
-      'Preview upcoming room categories at Span Inn & Suites Manali, your welcoming Kullu–Manali highway hotel. Call to book directly with our team.',
-    ogTitle: 'Room Types – Span Inn & Suites, Manali',
+      'Explore Deluxe Rooms, Premier Rooms, Junior Family Suites, and Executive Family Suites with Season and Off-Season rack rates. Call to book directly.',
+    ogTitle: 'Rooms & Price List – Span Inn & Suites by Alivaa',
     ogDescription:
-      'Spacious mountain accommodation on the Kullu–Manali National Highway. Call to book and receive payment details directly from the hotel.',
+      'Spacious 300 to 750 sq ft rooms and family suites in the Kullu Manali Valley. Call +91-78078 81071 or +91-78078 81076 to book.',
   },
   packages: {
-    title: 'Stay Packages | Span Inn & Suites Manali',
+    title: 'Packages & Offers | Span Inn & Suites by Alivaa, Manali',
     description:
-      'Explore stay packages at Span Inn & Suites Manali near Dobhi, Kullu Valley. Call to book directly with our reservations team.',
-    ogTitle: 'Packages – Span Inn & Suites, Manali',
+      'View our New Year Special Couple Package and Romantic Volvo Escape to Manali (Off-Season). Call +91-78078 81071 to reserve directly.',
+    ogTitle: 'Packages & Offers – Span Inn & Suites by Alivaa',
     ogDescription:
-      'Curated mountain getaway packages in the Kullu Valley. Call to book directly with Span Inn & Suites, Manali.',
+      'Welcome 2027 in Style New Year Couple Package (₹20,999) and Romantic Volvo Escape to Manali (₹21,999).',
   },
-  activities: {
-    title: 'Activities & Location | Paragliding Near Manali – Span Inn & Suites',
+  dining: {
+    title: 'Dining | The Gazal Restaurant, The Bar & Roof Top Cafe – Span Inn Manali',
     description:
-      'Experience paragliding near Manali, Beas River rafting close to Dobhi, and scenic day trips to Manali and Kullu from Span Inn & Suites Manali.',
-    ogTitle: 'Activities & Location | Span Inn & Suites, Manali',
+      'Dine at The Gazal Restaurant, unwind at The Bar, or take in snow-capped views at our Roof Top Cafe at Span Inn & Suites by Alivaa, Manali.',
+    ogTitle: 'Dining – Span Inn & Suites by Alivaa, Manali',
     ogDescription:
-      'Located approximately 17 miles from Manali town and close to Dobhi, Kullu Valley — your gateway to Himalayan paragliding, rafting, and sightseeing.',
+      'Multi-cuisine buffets, afternoon high tea, cocktails, and rooftop mountain views overlooking lush forest and apple orchards.',
   },
   facilities: {
-    title: 'Facilities & Amenities | Span Inn & Suites Manali',
+    title: 'Facilities & Amenities | Span Inn & Suites by Alivaa, Manali',
     description:
-      'Enjoy our on-site gym, table tennis room, recreational spaces, children’s playground, and welcoming amenities at Span Inn & Suites Manali.',
-    ogTitle: 'Facilities at Span Inn & Suites, Manali',
+      'Free Wi-Fi, car parking, multi-cuisine restaurant, bar, rooftop cafe, elevator, travel desk, gym, and indoor table tennis at Span Inn & Suites, Manali.',
+    ogTitle: 'Facilities – Span Inn & Suites by Alivaa, Manali',
     ogDescription:
-      'Designed for every age group: stay active in our gym, enjoy table tennis and recreational spaces, and let little ones use our children’s playground.',
+      'Modern year-round mountain amenities including central heating & AC, elevator, express check-in, gym, and rooftop cafe.',
   },
   gallery: {
-    title: 'Photo Gallery | Span Inn & Suites Manali',
+    title: 'Photo Gallery | Span Inn & Suites by Alivaa, Manali',
     description:
-      'View real photos of our gym and table tennis room alongside Himalayan mountain views and Kullu Valley experiences at Span Inn & Suites Manali.',
-    ogTitle: 'Photo Gallery – Span Inn & Suites, Manali',
+      'Browse real property photos of our hotel exterior, Reception & Lobby, The Gazal Restaurant, all four room & suite categories, and Gym & Recreation at Span Inn & Suites, Manali.',
+    ogTitle: 'Photo Gallery – Span Inn & Suites by Alivaa, Manali',
     ogDescription:
-      'Browse photos of Span Inn & Suites, Manali, including our on-site gym, table tennis room, and surrounding Himalayan landscapes.',
+      'View real exterior, lobby, dining, room, family suite, and recreation photographs of Span Inn & Suites by Alivaa near Manali.',
+  },
+  policies: {
+    title: 'Hotel Policies | Span Inn & Suites by Alivaa, Manali',
+    description:
+      'Read cancellation terms, child policy, pet policy, 1:00 PM check-in / 11:00 AM check-out timings, and government ID requirements at Span Inn & Suites, Manali.',
+    ogTitle: 'Hotel Policies – Span Inn & Suites by Alivaa, Manali',
+    ogDescription:
+      'Clear cancellation schedule, check-in/out timings, child policy, and guest ID requirements.',
   },
   contact: {
-    title: 'Contact & Call to Book | Span Inn & Suites Manali',
+    title: 'Contact & Call to Book | Span Inn & Suites by Alivaa, Manali',
     description:
-      'Call to book your stay or request a callback from Span Inn & Suites Manali on the Kullu–Manali National Highway near Dobhi, Himachal Pradesh.',
-    ogTitle: 'Contact & Call to Book – Span Inn & Suites, Manali',
+      'Call +91-78078 81071 or +91-78078 81076 to book your stay at 15 mile, Badagran Bihal, P.O. Katrain, Manali, Himachal Pradesh.',
+    ogTitle: 'Contact – Span Inn & Suites by Alivaa, Manali',
     ogDescription:
-      'Bookings are confirmed directly by phone call. Reach Span Inn & Suites Manali on the Kullu–Manali National Highway near Dobhi.',
+      'Direct phone bookings only. Payment details are shared on call. Reach us at spaninnmanali@gmail.com or request a callback.',
   },
 };
 
@@ -102,286 +135,544 @@ export const NAV_ITEMS: { id: PageId; label: string }[] = [
   { id: 'about', label: 'About Us' },
   { id: 'rooms', label: 'Rooms' },
   { id: 'packages', label: 'Packages' },
-  { id: 'activities', label: 'Activities' },
+  { id: 'dining', label: 'Dining' },
   { id: 'facilities', label: 'Facilities' },
   { id: 'gallery', label: 'Gallery' },
+  { id: 'policies', label: 'Policies' },
   { id: 'contact', label: 'Contact' },
+];
+
+export const CONTACT_INFO = {
+  brandFull: 'Span Inn & Suites by Alivaa',
+  brandShort: 'Span Inn & Suites',
+  address:
+    '15 mile, Badagran Bihal, P.O. Katrain, Manali, opposite Himachal Art & Craft Tourism Village, Himachal Pradesh, India.',
+  phonePrimary: '+91-78078 81071',
+  phonePrimaryHref: 'tel:+917807881071',
+  phoneSecondary: '+91-78078 81076',
+  phoneSecondaryHref: 'tel:+917807881076',
+  email: 'spaninnmanali@gmail.com',
+  websiteDisplay: 'www.spaninnmanali.com',
+  websiteHref: 'https://www.spaninnmanali.com',
+  googleEarthHref:
+    'https://earth.google.com/web/data=MicKJQojCiExRHl5c08tYk1IaklfMU9kM2dmbXN5bC1wWFB0Yk9pWU46AwoBMA',
+  whatsappPlaceholder: '[WhatsApp number — placeholder]',
+  checkInTime: '1:00 PM',
+  checkOutTime: '11:00 AM',
+  paymentNote: 'Payment details are shared on call',
+};
+
+export interface HeroSlide {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+  isClientPhoto: boolean;
+}
+
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: 'slide-1',
+    src: IMAGES.clientExteriorDay,
+    alt: 'Span Inn & Suites by Alivaa stone-clad facade, paved parking courtyard, and lawn framed by pine-forested and snow-dusted Himalayan mountains',
+    caption: 'Span Inn & Suites by Alivaa — Himalayan Mountain Elevation (Property Photograph)',
+    isClientPhoto: true,
+  },
+  {
+    id: 'slide-2',
+    src: IMAGES.clientExteriorNight,
+    alt: 'Illuminated twilight front view of Span Inn & Suites by Alivaa with warm facade lighting and glowing entrance lobby',
+    caption: 'Illuminated Evening Facade & Courtyard (Property Photograph)',
+    isClientPhoto: true,
+  },
+  {
+    id: 'slide-3',
+    src: IMAGES.clientPremierView,
+    alt: 'Premier Room at Span Inn & Suites by Alivaa with king-size bed and large double-glazed bay window overlooking Manali hills',
+    caption: 'Premier Room — Large Double-Glazed Bay Window (Property Photograph)',
+    isClientPhoto: true,
+  },
+  {
+    id: 'slide-4',
+    src: IMAGES.clientDeluxeMain,
+    alt: 'Deluxe Room at Span Inn & Suites by Alivaa featuring king-size bed, crimson velvet armchairs, LED TV, and wooden console',
+    caption: 'Deluxe Room — Spacious 300 sq ft Interior (Property Photograph)',
+    isClientPhoto: true,
+  },
+  {
+    id: 'slide-5',
+    src: IMAGES.clientGymWide,
+    alt: 'Span Inn & Suites by Alivaa on-site gym with barbell bench press, weight racks, and treadmill',
+    caption: 'Gym & Recreation — On-Site Gym (Property Photograph)',
+    isClientPhoto: true,
+  },
+  {
+    id: 'slide-6',
+    src: IMAGES.clientTableTennis,
+    alt: 'Span Inn & Suites by Alivaa indoor Table Tennis Room with full-size table and wooden floor',
+    caption: 'Gym & Recreation — Indoor Table Tennis Room (Property Photograph)',
+    isClientPhoto: true,
+  },
 ];
 
 /**
  * Exact client About Us text — verbatim, unmodified as instructed.
  */
-export const ABOUT_US_HEADING = 'About Us – Span Inn & Suites, Manali';
-
-export const ABOUT_US_PARAGRAPHS: string[] = [
-  "Nestled amidst the breathtaking landscapes of the Himalayas, Span Inn & Suites, Manali, offers a delightful blend of comfort, convenience and warm mountain hospitality. Located approximately 17 miles from Manali town, right on the Kullu–Manali National Highway, our hotel is an ideal destination for travellers seeking a relaxing mountain getaway with easy access to some of the region's most exciting experiences.",
-  'Surrounded by beautiful mountain scenery, Span Inn & Suites offers thoughtfully designed accommodation, spacious rooms and a welcoming atmosphere where every guest can feel at home. Whether you are travelling with family, enjoying a romantic escape, exploring the mountains with friends or visiting Manali for business, we aim to make every stay comfortable and memorable.',
-  'One of our biggest advantages is our strategic location. Situated close to Dobhi, one of the popular adventure hubs of the Kullu Valley, our property provides convenient access to thrilling outdoor activities, including paragliding and river rafting. Adventure enthusiasts can experience the excitement of flying over the valley or navigating the exhilarating waters of the Beas River, while nature lovers can explore the surrounding landscapes and charming mountain destinations. Our highway-side location also makes travelling to and from Manali, Kullu and nearby attractions convenient.',
-  'At Span Inn & Suites, we believe a memorable holiday is about more than just a comfortable room. Our facilities are designed to cater to different age groups and interests. Guests can enjoy access to our gym and recreational spaces, while families travelling with children can make use of our dedicated playground facilities. Whether you prefer an active workout, outdoor fun with your little ones or simply unwinding after a day of sightseeing, there is something for everyone.',
-  'We take pride in creating an experience centred around comfort, attentive service and genuine hospitality. From the moment you arrive until your departure, our team strives to ensure that you feel welcomed and well cared for.',
-  'At Span Inn & Suites, we bring together the beauty of the mountains, the thrill of adventure and the comfort of a memorable stay. We look forward to welcoming you to Manali!',
-];
-
-export const CONTACT_INFO = {
-  address:
-    '[Full address — placeholder, to be confirmed by client], Kullu–Manali National Highway, near Dobhi, Kullu Valley, Himachal Pradesh.',
-  phoneShort: '+91 00000 00000 (demo)',
-  phoneDisplay: '[Phone number — demo: +91 00000 00000]',
-  phoneHref: 'tel:+910000000000',
-  emailDisplay: '[Email — demo: info@spaninnmanali.example]',
-  emailRaw: 'info@spaninnmanali.example',
-  whatsappDisplay: '[Number — demo]',
-  checkInOutDisplay: '[Demo: Check-in 12:00 PM, Check-out 11:00 AM]',
-  paymentNote: 'Payment details are shared on call',
+export const ABOUT_US_CONTENT = {
+  title: 'About Span Inn & Suites by Alivaa',
+  subtitle: 'Where Comfort Meets the Charm of the Mountains',
+  introParagraphs: [
+    'Welcome to Span Inn & Suites, the latest addition to the Span family, bringing together contemporary comfort, warm hospitality and the timeless beauty of the mountains.',
+    'Designed to offer an exceptional stay experience, Span Inn & Suites combines thoughtfully appointed rooms, personalised service, delightful culinary experiences and magnificent mountain surroundings. The entire property is centrally heated and air-conditioned, ensuring year-round comfort in every season.',
+    'Whether you are planning a relaxing family holiday, a memorable getaway with friends or a romantic honeymoon, Span Inn & Suites offers the perfect setting to unwind, reconnect and create lasting memories.',
+  ],
+  locationHeading: 'An Exceptional Location',
+  locationParagraphs: [
+    'Situated at an elevation of approximately 4,800 feet above sea level, Span Inn & Suites enjoys a convenient location along the National Highway, offering easy access to the beautiful destinations of the Manali region.',
+    'Located away from the hustle and bustle of Manali town, the hotel provides a peaceful and relaxing atmosphere while remaining just approximately 11 km away from the heart of Manali – a comfortable 15–20-minute drive, subject to traffic and road conditions.',
+    'The location makes it an ideal base for travellers looking to explore the mountains while enjoying a comfortable retreat away from the busy town centre.',
+  ],
+  designHeading: 'Thoughtfully Designed for Every Stay',
+  designParagraphs: [
+    'With 34 well-appointed accommodations, comprising 30 Deluxe & Premier Rooms and 4 Suites, Span Inn & Suites is committed to delivering a memorable hospitality experience.',
+    'Our philosophy is simple: Luxury should be comfortable, welcoming and accessible.',
+    'With a singular vision of offering affordable luxury, we bring together modern amenities, attentive service, quality dining and genuine hospitality to ensure every guest feels at home.',
+  ],
+  closingLine: 'Span Inn & Suites – Your Comfortable Mountain Getaway Near Manali.',
 };
 
-/**
- * Flexible Room Types list — easy to add, remove, or rename once confirmed via Sandeep.
- */
-export interface RoomTypeItem {
+export interface RoomPhoto {
+  src: string;
+  alt: string;
+  label: string;
+  fit?: 'cover' | 'contain';
+}
+
+export interface RoomCategory {
   id: string;
-  statusLabel: string;
   name: string;
-  priceLabel: string;
-  capacityPlaceholder: string;
-  descriptionPlaceholder: string;
+  inventoryNote?: string;
+  size: string;
+  seasonRate: string;
+  offSeasonRate: string;
+  summary: string;
+  windowNote?: string;
+  features: string[];
   image: string;
   imageAlt: string;
+  isPlaceholderPhoto: boolean;
+  galleryCategory?:
+    | 'Deluxe Room'
+    | 'Premier Room'
+    | 'Junior Family Suite'
+    | 'Executive Family Suite';
+  photos?: RoomPhoto[];
 }
 
-export const ROOM_TYPES_DATA: RoomTypeItem[] = [
+export const ROOM_CATEGORIES: RoomCategory[] = [
   {
-    id: 'room-type-a',
-    statusLabel: 'Room type to be confirmed by client',
-    name: 'Room Type A (demo)',
-    priceLabel: '₹[price] per night (demo)',
-    capacityPlaceholder: '[Capacity placeholder — e.g., 2 adults (demo)]',
-    descriptionPlaceholder:
-      '[Short room description placeholder — final room layout, bedding configuration, view, and inclusions to be confirmed by client.]',
-    image: IMAGES.deluxeRoom,
+    id: 'deluxe-room',
+    name: 'Deluxe Room',
+    inventoryNote: '30 Deluxe & Premier rooms in total across these two categories',
+    size: 'Approximately 300 sq ft',
+    seasonRate: '₹7,999',
+    offSeasonRate: '₹5,999',
+    summary:
+      'Approximately 300 sq ft — one of the largest rooms in its category in the Kullu Manali Valley. Modern rooms with a classical touch, thoughtfully designed for restful mountain stays.',
+    features: [
+      'King size bed',
+      'Bathroom with shower cubicle',
+      'Air conditioning',
+      'Wi-Fi',
+      'LED TV 43"',
+      'Tea/coffee maker',
+      'Mini bar',
+      'Electronic safe',
+      'Dressing mirror',
+      'Room service',
+    ],
+    image: IMAGES.clientDeluxeMain,
     imageAlt:
-      'Placeholder photo for Room Type A (demo) showing a sunlit mountain-view hotel bedroom',
+      'Deluxe Room at Span Inn & Suites by Alivaa featuring a king-size bed, crimson armchairs, LED TV, and warm wood furnishings',
+    isPlaceholderPhoto: false,
+    galleryCategory: 'Deluxe Room',
+    photos: [
+      {
+        src: IMAGES.clientDeluxeMain,
+        alt: 'Deluxe Room at Span Inn & Suites by Alivaa featuring a king-size bed, crimson armchairs, LED TV, and wooden console',
+        label: 'Bedroom & Seating',
+      },
+      {
+        src: IMAGES.clientDeluxeAlt,
+        alt: 'Deluxe Room alternate angle showing king-size bed, floral artwork, patterned Roman blinds, and study desk',
+        label: 'Bed & Study Desk',
+      },
+    ],
   },
   {
-    id: 'room-type-b',
-    statusLabel: 'Room type to be confirmed by client',
-    name: 'Room Type B (demo)',
-    priceLabel: '₹[price] per night (demo)',
-    capacityPlaceholder: '[Capacity placeholder — e.g., 2 adults + 1 child (demo)]',
-    descriptionPlaceholder:
-      '[Short room description placeholder — final room dimensions, balcony details, and features to be confirmed by client.]',
-    image: IMAGES.familySuite,
+    id: 'premier-room',
+    name: 'Premier Room',
+    inventoryNote: 'Part of 30 Deluxe & Premier rooms in total',
+    size: 'Approximately 300 sq ft',
+    seasonRate: '₹8,999',
+    offSeasonRate: '₹6,999',
+    summary:
+      'Approximately 300 sq ft in the same generous size class as the Deluxe Room, enhanced with large bay windows that are double glazed for sound proofing.',
+    windowNote: 'Large bay windows, double glazed for sound proofing',
+    features: [
+      'Large bay windows (double glazed for sound proofing)',
+      'King size bed',
+      'Bathroom with shower cubicle',
+      'Air conditioning',
+      'Wi-Fi',
+      'LED TV 43"',
+      'Tea/coffee maker',
+      'Mini bar',
+      'Electronic safe',
+      'Dressing mirror',
+      'Room service',
+    ],
+    image: IMAGES.clientPremierView,
     imageAlt:
-      'Placeholder photo for Room Type B (demo) showing a spacious mountain-facing suite interior',
+      'Premier Room at Span Inn & Suites by Alivaa featuring a king-size bed, seating area, and large double-glazed bay window looking onto the Manali hills',
+    isPlaceholderPhoto: false,
+    galleryCategory: 'Premier Room',
+    photos: [
+      {
+        src: IMAGES.clientPremierView,
+        alt: 'Premier Room bedroom with king-size bed, accent armchairs, LED TV, and large double-glazed bay window overlooking Manali hills',
+        label: 'Bay Window View',
+      },
+      {
+        src: IMAGES.clientPremierVanity,
+        alt: 'Premier Room en-suite washroom vanity with granite counter, rectangular vessel basin, wide mirror, hair dryer, and fresh towels',
+        label: 'Washroom Vanity',
+      },
+      {
+        src: IMAGES.clientPremierShower,
+        alt: 'Premier Room en-suite washroom with glass walk-in rain shower cubicle, beige stone wall tiles, toiletries, and wall-hung WC',
+        label: 'Shower Cubicle',
+        fit: 'contain',
+      },
+    ],
   },
   {
-    id: 'room-type-c',
-    statusLabel: 'Room type to be confirmed by client',
-    name: 'Room Type C (demo)',
-    priceLabel: '₹[price] per night (demo)',
-    capacityPlaceholder: '[Capacity placeholder — e.g., 4 guests / family stay (demo)]',
-    descriptionPlaceholder:
-      '[Short room description placeholder — final suite layout, amenities, and extra bedding options to be confirmed by client.]',
-    image: IMAGES.deluxeRoom,
+    id: 'junior-family-suite',
+    name: 'Junior Family Suite',
+    inventoryNote: 'Part of 4 Suites on the property',
+    size: 'Approximately 500 sq ft',
+    seasonRate: '₹9,999',
+    offSeasonRate: '₹7,999',
+    summary:
+      'Approximately 500 sq ft — the largest Junior Suite in its category in the Kullu Manali Valley. Features a spacious living room and large double-glazed bay windows for sound proofing.',
+    windowNote: 'Large bay windows, double glazed for sound proofing',
+    features: [
+      'King size bed',
+      'Spacious living room',
+      'Large bay windows (double glazed for sound proofing)',
+      'Bathroom with shower cubicle',
+      'Air conditioning',
+      'Wi-Fi',
+      'Satellite TV',
+      'LED TV 50"',
+      'Tea/coffee maker',
+      'Mini bar',
+      'Electronic safe',
+      'Dressing mirror',
+      'Room service',
+    ],
+    image: IMAGES.clientJuniorSuiteLiving,
     imageAlt:
-      'Placeholder photo for Room Type C (demo) showing a warm Himalayan hotel bedroom with snow-capped peak views',
+      'Junior Family Suite at Span Inn & Suites by Alivaa featuring a spacious living room with sofa, 50-inch LED TV, study desk, and large double-glazed bay windows overlooking the mountains',
+    isPlaceholderPhoto: false,
+    galleryCategory: 'Junior Family Suite',
+    photos: [
+      {
+        src: IMAGES.clientJuniorSuiteLiving,
+        alt: 'Junior Family Suite spacious living room with sofa, coffee table, 50-inch LED TV, study desk, and mountain-view bay window seating',
+        label: 'Living Room & View',
+      },
+      {
+        src: IMAGES.clientJuniorSuiteBed,
+        alt: 'Junior Family Suite bedroom featuring a king-size bed with crimson runner and cushions, timber headboard, bedside lamps, and wooden floor',
+        label: 'King Bedroom',
+      },
+    ],
+  },
+  {
+    id: 'executive-family-suite',
+    name: 'Executive Family Suite',
+    inventoryNote: 'Part of 4 Suites on the property',
+    size: 'Approximately 750 sq ft',
+    seasonRate: '₹12,999',
+    offSeasonRate: '₹9,999',
+    summary:
+      'Approximately 750 sq ft — one of the largest family suites in its category in the Kullu Manali Valley, offering a dedicated TV lounge, dining area, bathtub and shower cubicle, and double-glazed bay windows.',
+    windowNote: 'Large bay windows, double glazed for sound proofing',
+    features: [
+      'King size bed',
+      'TV lounge',
+      'Dining area',
+      'Bathroom with bathtub and shower cubicle',
+      'Central air conditioning',
+      'Large bay windows (double glazed for sound proofing)',
+      'Wi-Fi',
+      'LED TV 50"',
+      'Tea/coffee maker',
+      'Mini bar',
+      'Electronic safe',
+      'Dressing mirror',
+      'Room service',
+    ],
+    image: IMAGES.clientExecMaster,
+    imageAlt:
+      'Executive Family Suite at Span Inn & Suites by Alivaa featuring a king-size bed, burgundy velvet armchair, and large double-glazed bay window looking onto snow-capped Himalayan peaks',
+    isPlaceholderPhoto: false,
+    galleryCategory: 'Executive Family Suite',
+    photos: [
+      {
+        src: IMAGES.clientExecMaster,
+        alt: 'Executive Family Suite bedroom with king-size bed, burgundy accent armchair, and large double-glazed bay window framing snow-capped Himalayan mountains',
+        label: 'Mountain Bedroom',
+      },
+      {
+        src: IMAGES.clientExecDining,
+        alt: 'Executive Family Suite open-plan view showing the four-seater wooden dining area, second king bed, timber pillar, lounge, wardrobe, and en-suite bathroom',
+        label: 'Suite & Dining',
+      },
+      {
+        src: IMAGES.clientExecLounge,
+        alt: 'Executive Family Suite dedicated TV lounge with L-shaped leather sectional sofa, glass coffee table, study desk, tea/coffee station, and 50-inch LED TV',
+        label: 'TV Lounge',
+      },
+      {
+        src: IMAGES.clientExecBedroom2,
+        alt: 'Executive Family Suite bedroom view showing king-size bed with crimson runner, wooden headboard, bedside lamps, and snow-dusted mountain view through bay window',
+        label: 'Bay Window Bed',
+      },
+      {
+        src: IMAGES.clientExecBathWide,
+        alt: 'Executive Family Suite spacious stone-tiled bathroom with soaking bathtub, wide granite vanity, rectangular sink, large mirror, and walk-in glass shower cubicle',
+        label: 'Bath & Vanity',
+      },
+      {
+        src: IMAGES.clientExecBathTub,
+        alt: 'Executive Family Suite en-suite bathroom featuring a full soaking bathtub, separate glass rain shower cubicle, and plush white bathrobe',
+        label: 'Bathtub & Shower',
+      },
+    ],
   },
 ];
 
-/**
- * Placeholder Packages list — do not invent package names beyond these three placeholders.
- */
-export interface PackageItem {
+export const RACK_RATE_PERIODS = {
+  seasonLabel: 'Season (15 Apr – 15 Jul & 20 Dec – 4 Jan)',
+  offSeasonLabel: 'Off-Season (15 Jul – 19 Dec & 6 Jan – 14 Apr)',
+  taxNote: 'GST extra on above prices.',
+};
+
+export interface OfferPackage {
+  id: string;
+  categoryLabel: string;
+  title: string;
+  price: string;
+  duration: string;
+  inclusions: string[];
+  itinerary?: { day: string; detail: string }[];
+  terms?: string[];
+}
+
+export const OFFERS_PACKAGES: OfferPackage[] = [
+  {
+    id: 'new-year-2027',
+    categoryLabel: 'New Year Special Couple Package',
+    title: 'Welcome 2027 in Style!',
+    price: '₹20,999 per couple',
+    duration: '30 December 2026 to 1 January 2027 (2 nights / 3 days)',
+    inclusions: [
+      '2 nights in a Deluxe Room',
+      'Welcome drink on arrival',
+      'Complimentary Wi-Fi',
+      '2 breakfasts and 2 dinners for the couple',
+      "New Year's Eve Gala Dinner on 31 December",
+      'Grand DJ Night, music, dance and entertainment',
+      'Couple games, countdown celebration, and party arrangements',
+    ],
+    itinerary: [
+      {
+        day: '30 Dec',
+        detail: 'Check-in, welcome drink, leisure, dinner.',
+      },
+      {
+        day: '31 Dec',
+        detail: "Breakfast, leisure, New Year's Eve celebrations with gala dinner and DJ night.",
+      },
+      {
+        day: '1 Jan',
+        detail: 'New Year breakfast and check-out.',
+      },
+    ],
+    terms: [
+      'Valid for 2 adults.',
+      'Extra person or child charges apply.',
+      'Advance payment required to confirm.',
+      'Cancellation policy applies.',
+      'Taxes extra if applicable.',
+      'Limited rooms available.',
+    ],
+  },
+  {
+    id: 'romantic-volvo-escape',
+    categoryLabel: 'Off-Season Couple Package',
+    title: 'Romantic Volvo Escape to Manali (Off-Season)',
+    price: '₹21,999 per couple',
+    duration: '3 nights / 4 days, for 2 adults',
+    inclusions: [
+      'Volvo bus tickets from Delhi to Manali and back for 2 adults',
+      'Pickup and drop between Manali Volvo bus stand and the hotel',
+      '3 nights at Hotel Span Inn & Suites by Alivaa',
+      'Daily breakfast and dinner for the couple',
+      'Traditional welcome on arrival',
+      'A special fruit basket in the room',
+      'One bottle of wine',
+      'An exclusive rooftop candlelight dinner',
+      'A private bonfire with music',
+      'A souvenir gift',
+    ],
+  },
+];
+
+export interface DiningVenue {
   id: string;
   name: string;
-  durationPlaceholder: string;
-  priceLabel: string;
-  descriptionPlaceholder: string;
-  inclusions: string[];
-}
-
-export const PACKAGES_DATA: PackageItem[] = [
-  {
-    id: 'package-1',
-    name: 'Package 1 (demo)',
-    durationPlaceholder: '[Duration placeholder — e.g., 2 Nights / 3 Days (demo)]',
-    priceLabel: '₹[price] (demo)',
-    descriptionPlaceholder:
-      '[Short package description placeholder — ideal for a relaxing Himalayan getaway; final details to be confirmed by client.]',
-    inclusions: [
-      '[Accommodation inclusion — placeholder (demo)]',
-      '[Meal plan inclusion — e.g., breakfast & dinner (demo)]',
-      '[Access to on-site gym, table tennis & recreational spaces (demo)]',
-      '[Additional package perks — placeholder (demo)]',
-    ],
-  },
-  {
-    id: 'package-2',
-    name: 'Package 2 (demo)',
-    durationPlaceholder: '[Duration placeholder — e.g., 3 Nights / 4 Days (demo)]',
-    priceLabel: '₹[price] (demo)',
-    descriptionPlaceholder:
-      '[Short package description placeholder — designed for travellers combining comfortable stays with Kullu Valley sightseeing; to be confirmed by client.]',
-    inclusions: [
-      '[Accommodation inclusion — placeholder (demo)]',
-      '[Meal plan inclusion — placeholder (demo)]',
-      '[Local activity or adventure coordination — placeholder (demo)]',
-      '[Additional package perks — placeholder (demo)]',
-    ],
-  },
-  {
-    id: 'package-3',
-    name: 'Package 3 (demo)',
-    durationPlaceholder: '[Duration placeholder — e.g., Family / Group Stay (demo)]',
-    priceLabel: '₹[price] (demo)',
-    descriptionPlaceholder:
-      '[Short package description placeholder — tailored for families or groups visiting Manali and Dobhi; final terms to be confirmed by client.]',
-    inclusions: [
-      '[Multi-guest accommodation inclusion — placeholder (demo)]',
-      '[Meal plan inclusion — placeholder (demo)]',
-      '[Children’s playground & recreational access — placeholder (demo)]',
-      '[Additional package perks — placeholder (demo)]',
-    ],
-  },
-];
-
-export interface TestimonialItem {
-  id: string;
-  quote: string;
-  author: string;
-  origin: string;
-  stayType: string;
-}
-
-export const TESTIMONIALS: TestimonialItem[] = [
-  {
-    id: 'rev-1',
-    quote:
-      'Waking up to clear views of the Himalayas right from our window was unforgettable. Being right on the Kullu–Manali highway made reaching paragliding near Dobhi effortless, and the staff looked after our family wonderfully. (Demo review — placeholder)',
-    author: 'Aarav & Meera Sharma (demo)',
-    origin: 'New Delhi',
-    stayType: 'Family holiday · Stay review (demo)',
-  },
-  {
-    id: 'rev-2',
-    quote:
-      'Our children loved having a dedicated playground and indoor table tennis after sightseeing, while we appreciated the calm atmosphere away from Manali town traffic. Clean, spacious rooms and genuinely warm hospitality throughout our stay. (Demo review — placeholder)',
-    author: 'Priya Nair (demo)',
-    origin: 'Bengaluru',
-    stayType: 'Group trip · Stay review (demo)',
-  },
-  {
-    id: 'rev-3',
-    quote:
-      'Ideal base for both river rafting on the Beas River and day trips to Manali and Kullu. Easy highway parking, attentive front desk, and a well-equipped gym to start the morning. (Demo review — placeholder)',
-    author: 'Rohan Kapoor (demo)',
-    origin: 'Chandigarh',
-    stayType: 'Adventure getaway · Stay review (demo)',
-  },
-];
-
-export interface ActivityItem {
-  id: string;
-  title: string;
-  locationNote: string;
-  summary: string;
+  subtitle: string;
+  description: string;
   highlights: string[];
   image: string;
   imageAlt: string;
+  isPlaceholderPhoto: boolean;
+  photos?: RoomPhoto[];
 }
 
-export const ACTIVITIES_DATA: ActivityItem[] = [
+export const DINING_VENUES: DiningVenue[] = [
   {
-    id: 'paragliding-dobhi',
-    title: 'Paragliding near Dobhi',
-    locationNote: 'Close to Dobhi, Kullu Valley',
-    summary:
-      'Dobhi is one of the Kullu Valley’s most popular adventure hubs. Experience the exhilaration of soaring high above deodar forests, terraced fields, and the winding Beas River with panoramic views of snow-capped Himalayan peaks.',
+    id: 'gazal-restaurant',
+    name: 'The Gazal Restaurant',
+    subtitle: 'Multi-Cuisine Dining · Buffets & Afternoon High Tea',
+    description:
+      'Buffets, afternoon high tea, Chinese, Continental and Indian cuisine. Most ingredients are sourced locally, with organic options for different tastes and preferences.',
     highlights: [
-      'Tandem flights with local certified pilots (arrange locally / via hotel desk — demo)',
-      'Sweeping aerial views across the Kullu Valley',
-      'Conveniently located close to Dobhi, Kullu Valley',
+      'Multi-cuisine menus: Chinese, Continental and Indian',
+      'Fresh buffets and relaxed afternoon high tea',
+      'Locally sourced ingredients with organic options',
     ],
-    image: IMAGES.paragliding,
+    image: IMAGES.clientRestaurantMain,
     imageAlt:
-      'Placeholder photo of colourful paragliders flying over the green Kullu Valley and Beas River near Dobhi',
+      'The Gazal Restaurant dining hall at Span Inn & Suites by Alivaa with laid timber tables, wooden chairs, warm wood flooring, and framed artwork',
+    isPlaceholderPhoto: false,
+    photos: [
+      {
+        src: IMAGES.clientRestaurantMain,
+        alt: 'The Gazal Restaurant main dining hall with laid tables, wooden chairs, dark timber blinds, and warm wooden floor',
+        label: 'Dining Hall',
+      },
+      {
+        src: IMAGES.clientRestaurantBuffet,
+        alt: 'The Gazal Restaurant L-shaped buffet counter with granite top, stainless-steel chafing dishes, carved wood panelling, and colourful wall art',
+        label: 'Buffet Counter',
+      },
+      {
+        src: IMAGES.clientRestaurantDining,
+        alt: 'The Gazal Restaurant laid tables looking towards the multi-cuisine buffet spread',
+        label: 'Tables & Buffet',
+      },
+    ],
   },
   {
-    id: 'river-rafting-beas',
-    title: 'Beas River Rafting',
-    locationNote: 'Beas River, Kullu Valley',
-    summary:
-      'Navigate the refreshing, exhilarating glacial waters of the Beas River. Suitable for both first-time paddlers and adventure enthusiasts, white-water rafting in the Kullu Valley offers an unforgettable mountain rush framed by pine-clad slopes.',
+    id: 'the-bar',
+    name: 'The Bar',
+    subtitle: 'Bistro Corner · Cocktails & Aperitifs',
+    description:
+      'A quiet corner of the bistro for cocktails and aperitifs—an inviting space to unwind after a day exploring the Manali valley.',
     highlights: [
-      'Thrilling rapids on the glacier-fed Beas River',
-      'Guided group rafts suitable for friends and adventurous families',
-      'Easy access from our Kullu–Manali National Highway location',
+      'Calm, intimate corner within the bistro',
+      'Curated cocktails and classic aperitifs',
+      'Cosy year-round heated indoor setting',
     ],
-    image: IMAGES.rafting,
-    imageAlt:
-      'Placeholder photo of white-water river rafting on the turquoise Beas River framed by Himalayan pine forests',
+    image: IMAGES.familySuite,
+    imageAlt: 'Placeholder photo representing warm timber interior ambiance for The Bar',
+    isPlaceholderPhoto: true,
   },
   {
-    id: 'day-trips-manali-kullu',
-    title: 'Day Trips to Manali & Kullu',
-    locationNote: 'Approximately 17 miles from Manali town',
-    summary:
-      'Our highway-side position makes travelling north towards Manali or south towards Kullu straightforward and relaxed. Spend your day exploring local temples, mountain markets, cedar groves, and valley viewpoints, then return to peaceful comfort.',
+    id: 'rooftop-cafe',
+    name: 'Roof Top Cafe',
+    subtitle: 'Open Mountain Panorama · Snacks & Cocktails',
+    description:
+      'Snow-capped mountain views, lush forest and apple orchards. A place for a quick snack or a cocktail amidst fresh Himalayan air.',
     highlights: [
-      'Located approximately 17 miles from Manali town',
-      'Direct access onto the Kullu–Manali National Highway',
-      'Explore scenic Kullu Valley villages, orchards, and riverside spots',
+      'Panoramic views of snow-capped peaks, lush forest and apple orchards',
+      'Ideal for quick daytime snacks or evening cocktails',
+      'Setting for exclusive rooftop candlelight dinners',
     ],
     image: IMAGES.hero,
-    imageAlt:
-      'Placeholder photo of Himalayan mountain peaks and alpine hotel architecture in the Kullu–Manali Valley',
+    imageAlt: 'Placeholder photo representing Himalayan snow-capped views from the Roof Top Cafe',
+    isPlaceholderPhoto: true,
   },
 ];
 
-export interface GeneralAmenity {
-  name: string;
-  detail: string;
+export type FacilityIconKey =
+  | 'wifi'
+  | 'parking'
+  | 'restaurant'
+  | 'bar'
+  | 'minibar'
+  | 'roomDining'
+  | 'housekeeping'
+  | 'tv'
+  | 'teaCoffee'
+  | 'rooftop'
+  | 'elevator'
+  | 'laundry'
+  | 'expressCheckin'
+  | 'travelDesk';
+
+export interface FacilityTileItem {
+  id: string;
+  label: string;
+  icon: FacilityIconKey;
 }
 
-export const GENERAL_AMENITIES: GeneralAmenity[] = [
-  {
-    name: 'Complimentary Wi-Fi (demo)',
-    detail: 'Stay connected across rooms and common areas for work or travel planning. [Placeholder]',
-  },
-  {
-    name: 'Highway-Side Parking (demo)',
-    detail: 'Convenient on-site parking right off the Kullu–Manali National Highway. [Placeholder]',
-  },
-  {
-    name: 'Room Service (demo)',
-    detail: 'Fresh meals and warm mountain beverages delivered directly to your room. [Placeholder]',
-  },
-  {
-    name: '24-Hour Front Desk (demo)',
-    detail: 'Attentive round-the-clock assistance for late arrivals and local guidance. [Placeholder]',
-  },
-  {
-    name: 'In-House Dining (demo)',
-    detail: 'Wholesome regional Himachali, North Indian, and continental favourites. [Placeholder]',
-  },
-  {
-    name: 'Room Heating & Hot Water (demo)',
-    detail: 'Cosy mountain warmth and 24-hour hot water for crisp alpine mornings. [Placeholder]',
-  },
-  {
-    name: 'Adventure & Travel Desk (demo)',
-    detail: 'Helpful local coordination for paragliding, Beas rafting, and sightseeing cabs. [Placeholder]',
-  },
-  {
-    name: 'Housekeeping & Laundry (demo)',
-    detail: 'Daily housekeeping with optional laundry service for longer stays. [Placeholder]',
-  },
+export const FACILITIES_TILES: FacilityTileItem[] = [
+  { id: 'wifi', label: 'Free Wi-Fi', icon: 'wifi' },
+  { id: 'parking', label: 'Free Car Parking', icon: 'parking' },
+  { id: 'restaurant', label: 'Multi-Cuisine Restaurant', icon: 'restaurant' },
+  { id: 'bar', label: 'Bar', icon: 'bar' },
+  { id: 'minibar', label: 'In-Room Mini Bar', icon: 'minibar' },
+  { id: 'room-dining', label: 'In-Room Dining', icon: 'roomDining' },
+  { id: 'housekeeping', label: 'Housekeeping', icon: 'housekeeping' },
+  { id: 'satellite-tv', label: 'Satellite TV', icon: 'tv' },
+  { id: 'tea-coffee', label: 'Tea/Coffee Maker', icon: 'teaCoffee' },
+  { id: 'rooftop-cafe', label: 'Rooftop Cafe', icon: 'rooftop' },
+  { id: 'elevator', label: 'Elevator', icon: 'elevator' },
+  { id: 'laundry', label: 'Laundry Service', icon: 'laundry' },
+  { id: 'express-checkin', label: 'Express Check-in', icon: 'expressCheckin' },
+  { id: 'travel-desk', label: 'Travel Desk', icon: 'travelDesk' },
 ];
 
 export interface GalleryItem {
   id: string;
   title: string;
-  category: 'Client Photos' | 'Landscapes' | 'Rooms' | 'Adventure';
+  category:
+    | 'Exterior'
+    | 'Reception & Lobby'
+    | 'Dining'
+    | 'Deluxe Room'
+    | 'Premier Room'
+    | 'Junior Family Suite'
+    | 'Executive Family Suite'
+    | 'Rooms'
+    | 'Gym & Recreation'
+    | 'Facilities'
+    | 'Activities';
   isClientPhoto: boolean;
   caption: string;
   src: string;
@@ -390,83 +681,310 @@ export interface GalleryItem {
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
-    id: 'client-1',
-    title: 'On-Site Gym — Strength & Weight Training',
-    category: 'Client Photos',
+    id: 'client-exterior-day',
+    title: 'Hotel Front Elevation & Himalayan Backdrop',
+    category: 'Exterior',
     isClientPhoto: true,
     caption:
-      'Our dedicated indoor fitness room equipped with bench press, barbell racks, free weights, treadmill, and multi-gym station.',
+      'Daytime view of Span Inn & Suites by Alivaa showcasing the stone-clad facade, large bay windows, spacious paved car park, garden lawn, and forested mountain slopes behind.',
+    src: IMAGES.clientExteriorDay,
+    alt: 'Span Inn & Suites by Alivaa daytime front facade with paved parking courtyard, front lawn, and pine-forested Himalayan mountains behind',
+  },
+  {
+    id: 'client-exterior-night',
+    title: 'Evening Illuminated Facade & Lobby Entrance',
+    category: 'Exterior',
+    isClientPhoto: true,
+    caption:
+      'Dusk view of the hotel with warm architectural wall lighting, glowing Span Inn & Suites signage, and timber-framed lobby entrance against the twilight mountain sky.',
+    src: IMAGES.clientExteriorNight,
+    alt: 'Span Inn & Suites by Alivaa twilight exterior view with illuminated stone facade, warm entrance lobby, and paved forecourt',
+  },
+  {
+    id: 'client-exterior-lawn',
+    title: 'Main Entrance Portico & Front Garden Seating',
+    category: 'Exterior',
+    isClientPhoto: true,
+    caption:
+      'Close elevation of the stone facade, covered entrance portico, paved courtyard, and sunny front lawn with outdoor wicker seating.',
+    src: IMAGES.clientExteriorLawn,
+    alt: 'Front elevation of Span Inn & Suites showing stone cladding, bay windows, entrance canopy, paved driveway, and outdoor lawn seating',
+  },
+  {
+    id: 'client-exterior-drone',
+    title: 'Aerial View Along the National Highway',
+    category: 'Exterior',
+    isClientPhoto: true,
+    caption:
+      'Drone perspective showing effortless access directly off the Kullu–Manali National Highway, expansive on-site parking, and snow-dusted mountain ridges.',
+    src: IMAGES.clientExteriorDrone,
+    alt: 'Aerial drone view of Span Inn & Suites beside the National Highway with spacious paved parking, garden, and Himalayan mountains',
+  },
+  {
+    id: 'client-exterior-aerial',
+    title: 'Property Grounds, Rooftop & Valley Surroundings',
+    category: 'Exterior',
+    isClientPhoto: true,
+    caption:
+      'High-angle aerial shot capturing the entire hotel, rooftop terrace seating, children’s garden play area, highway frontage, and surrounding Kullu Manali hillside.',
+    src: IMAGES.clientExteriorAerial,
+    alt: 'Wide aerial photograph of Span Inn & Suites showing rooftop terrace, front courtyard, garden play area, National Highway, and mountain slopes',
+  },
+  {
+    id: 'client-reception-desk',
+    title: 'Front Desk & Reception',
+    category: 'Reception & Lobby',
+    isClientPhoto: true,
+    caption:
+      'Welcoming reception desk with backlit onyx-effect front, warm pine-wood panelling, elevator access, and express check-in assistance.',
+    src: IMAGES.clientReception,
+    alt: 'Span Inn & Suites by Alivaa reception desk with backlit marble counter, warm timber panelling, crystal ceiling light, and elevator access',
+  },
+  {
+    id: 'client-lobby-lounge',
+    title: 'Main Lobby & Guest Lounge Seating',
+    category: 'Reception & Lobby',
+    isClientPhoto: true,
+    caption:
+      'Bright, centrally heated guest lounge featuring contemporary seating clusters, framed artwork, potted greenery, and polished marble floors.',
+    src: IMAGES.clientLobbyLounge,
+    alt: 'Span Inn & Suites by Alivaa main lobby lounge with green armchairs and sofas, coffee tables, framed abstract artwork, and marble flooring',
+  },
+  {
+    id: 'client-lobby-entrance',
+    title: 'Entrance Lobby & Waiting Area',
+    category: 'Reception & Lobby',
+    isClientPhoto: true,
+    caption:
+      'Spacious arrival foyer leading from the main glass entrance doors into the lounge seating areas and ground-floor facilities.',
+    src: IMAGES.clientLobbyEntrance,
+    alt: 'Span Inn & Suites by Alivaa entrance lobby looking towards the glass main doors, lounge seating clusters, artwork, and planters',
+  },
+  {
+    id: 'client-deluxe-1',
+    title: 'Deluxe Room — Bedroom & Seating Area',
+    category: 'Deluxe Room',
+    isClientPhoto: true,
+    caption:
+      'Spacious 300 sq ft Deluxe Room with king-size bed, two crimson velvet armchairs, LED TV, split air conditioning, tea/coffee station, and dressing mirror.',
+    src: IMAGES.clientDeluxeMain,
+    alt: 'Deluxe Room at Span Inn & Suites by Alivaa featuring king-size bed, crimson velvet armchairs, LED TV, and wooden console',
+  },
+  {
+    id: 'client-deluxe-2',
+    title: 'Deluxe Room — King Bed & Study Corner',
+    category: 'Deluxe Room',
+    isClientPhoto: true,
+    caption:
+      'Second angle of the Deluxe Room highlighting the wooden headboard, floral wall artwork, patterned Roman blinds, lounge seating, and work desk.',
+    src: IMAGES.clientDeluxeAlt,
+    alt: 'Deluxe Room alternate angle showing king-size bed, floral artwork, Roman blinds, crimson chairs, and wooden study desk',
+  },
+  {
+    id: 'client-premier-1',
+    title: 'Premier Room — Large Bay Window View',
+    category: 'Premier Room',
+    isClientPhoto: true,
+    caption:
+      'Premier Room with king-size bed, accent lounge armchairs, study desk, LED TV, and large double-glazed bay windows opening onto views of the Manali hills.',
+    src: IMAGES.clientPremierView,
+    alt: 'Premier Room at Span Inn & Suites by Alivaa with king-size bed, seating area, and large double-glazed bay window looking out onto the mountains',
+  },
+  {
+    id: 'client-premier-2',
+    title: 'Premier Room — En-Suite Washroom Vanity',
+    category: 'Premier Room',
+    isClientPhoto: true,
+    caption:
+      'Modern en-suite Premier Room washroom featuring a granite vanity counter, white rectangular vessel basin, wide mirror, hair dryer, and fresh towels.',
+    src: IMAGES.clientPremierVanity,
+    alt: 'Premier Room en-suite washroom vanity with granite counter, rectangular vessel sink, wide wall mirror, hair dryer, and fresh white towels',
+  },
+  {
+    id: 'client-premier-3',
+    title: 'Premier Room — En-Suite Shower Cubicle',
+    category: 'Premier Room',
+    isClientPhoto: true,
+    caption:
+      'Stone-tiled Premier Room washroom with a walk-in glass rain shower cubicle, complimentary toiletries, and wall-hung fixtures.',
+    src: IMAGES.clientPremierShower,
+    alt: 'Premier Room en-suite washroom with glass walk-in rain shower cubicle, beige stone wall tiles, toiletries, and wall-hung WC',
+  },
+  {
+    id: 'client-junior-suite-1',
+    title: 'Junior Family Suite — Spacious Living Room & Bay Window',
+    category: 'Junior Family Suite',
+    isClientPhoto: true,
+    caption:
+      'Approximately 500 sq ft Junior Family Suite living room featuring a sofa lounge, 50-inch wall-mounted LED TV, study desk, and double-glazed bay windows opening onto Himalayan mountain views.',
+    src: IMAGES.clientJuniorSuiteLiving,
+    alt: 'Junior Family Suite spacious living room with sofa, coffee table, 50-inch LED TV, wooden study desk, and large mountain-view bay window seating',
+  },
+  {
+    id: 'client-junior-suite-2',
+    title: 'Junior Family Suite — King Bedroom',
+    category: 'Junior Family Suite',
+    isClientPhoto: true,
+    caption:
+      'Dedicated Junior Family Suite bedroom with a king-size bed, timber headboard, bedside reading lamps, patterned Roman blind, and warm wooden flooring.',
+    src: IMAGES.clientJuniorSuiteBed,
+    alt: 'Junior Family Suite bedroom featuring a king-size bed with crimson cushions and runner, wooden headboard, artwork, and timber flooring',
+  },
+  {
+    id: 'client-exec-suite-1',
+    title: 'Executive Family Suite — Mountain-View Master Bedroom',
+    category: 'Executive Family Suite',
+    isClientPhoto: true,
+    caption:
+      'Expansive 750 sq ft Executive Family Suite bedroom with king-size bed, burgundy velvet armchair, and large double-glazed bay window looking directly onto snow-capped Himalayan peaks.',
+    src: IMAGES.clientExecMaster,
+    alt: 'Executive Family Suite master bedroom with king-size bed, burgundy armchair, and large bay window framing snow-capped Himalayan mountains',
+  },
+  {
+    id: 'client-exec-suite-2',
+    title: 'Executive Family Suite — Open-Plan Suite & Dining Area',
+    category: 'Executive Family Suite',
+    isClientPhoto: true,
+    caption:
+      'Wide view of the Executive Family Suite showing the four-seater wooden dining table, second sleeping area, timber feature column, double wardrobe, and access to the lounge and bath.',
+    src: IMAGES.clientExecDining,
+    alt: 'Executive Family Suite open-plan interior showing dining table, bed, timber pillar, wardrobe, lounge, and en-suite bathroom doorway',
+  },
+  {
+    id: 'client-exec-suite-3',
+    title: 'Executive Family Suite — Dedicated TV Lounge',
+    category: 'Executive Family Suite',
+    isClientPhoto: true,
+    caption:
+      'Private TV lounge equipped with an L-shaped leather sectional sofa, glass-top coffee table, study desk, tea/coffee maker, and 50-inch wall-mounted LED TV.',
+    src: IMAGES.clientExecLounge,
+    alt: 'Executive Family Suite TV lounge with L-shaped beige leather sofa, coffee table, study desk, and wall-mounted 50-inch LED TV',
+  },
+  {
+    id: 'client-exec-suite-4',
+    title: 'Executive Family Suite — Bay Window Bedroom Angle',
+    category: 'Executive Family Suite',
+    isClientPhoto: true,
+    caption:
+      'Straight-on view of the Executive Family Suite king bed with timber headboard, bedside reading lights, framed artwork, and views of the forested mountain ridge.',
+    src: IMAGES.clientExecBedroom2,
+    alt: 'Executive Family Suite bedroom angle featuring king-size bed, crimson runner, artwork, and snow-dusted mountain view through bay window',
+  },
+  {
+    id: 'client-exec-suite-5',
+    title: 'Executive Family Suite — Spacious Bath & Vanity',
+    category: 'Executive Family Suite',
+    isClientPhoto: true,
+    caption:
+      'Generously proportioned stone-tiled en-suite bathroom featuring a full soaking bathtub, wide granite vanity counter with vessel basin, hair dryer, and walk-in glass shower cubicle.',
+    src: IMAGES.clientExecBathWide,
+    alt: 'Executive Family Suite en-suite bathroom with soaking bathtub, wide granite vanity, rectangular sink, large mirror, and glass shower cubicle',
+  },
+  {
+    id: 'client-exec-suite-6',
+    title: 'Executive Family Suite — Bathtub & Rain Shower',
+    category: 'Executive Family Suite',
+    isClientPhoto: true,
+    caption:
+      'Dedicated bathtub and separate glass-enclosed rain shower cubicle complete with complimentary toiletries and bathrobe.',
+    src: IMAGES.clientExecBathTub,
+    alt: 'Executive Family Suite bathroom showing full white soaking bathtub, glass rain shower cubicle, and hanging white bathrobe',
+  },
+  {
+    id: 'client-facility-gym-1',
+    title: 'On-Site Gym — Strength & Weight Area',
+    category: 'Gym & Recreation',
+    isClientPhoto: true,
+    caption:
+      'Dedicated indoor gym equipped with a barbell bench press, free weight racks, treadmill, and full mirrored wall.',
     src: IMAGES.clientGymWide,
-    alt: 'Span Inn & Suites Manali on-site gym with barbell bench press, weight racks, treadmill, and mirrored wall',
+    alt: 'Span Inn & Suites by Alivaa on-site gym with barbell bench press, weight racks, and treadmill',
   },
   {
-    id: 'client-2',
-    title: 'On-Site Gym — Cardio & Multi-Station Equipment',
-    category: 'Client Photos',
+    id: 'client-facility-gym-2',
+    title: 'On-Site Gym — Cardio & Multi-Station',
+    category: 'Gym & Recreation',
     isClientPhoto: true,
     caption:
-      'Bright, well-kept workout space featuring a motorised treadmill, cross-trainer, and multi-station strength machine for daily workouts.',
+      'Bright fitness zone featuring a motorised treadmill, cross-trainer, and multi-station cable strength machine.',
     src: IMAGES.clientGymCardio,
-    alt: 'Span Inn & Suites Manali gym cardio area showing treadmill, multi-station cable machine, and elliptical trainer',
+    alt: 'Span Inn & Suites by Alivaa on-site gym cardio area with treadmill and multi-station strength equipment',
   },
   {
-    id: 'client-3',
+    id: 'client-facility-tt',
     title: 'Indoor Table Tennis Room',
-    category: 'Client Photos',
+    category: 'Gym & Recreation',
     isClientPhoto: true,
     caption:
-      'Dedicated indoor table tennis room with a full-size Stag table and wooden flooring—ideal for families and friends unwinding indoors.',
+      'Dedicated indoor recreation room with a full-size Stag table tennis table, bats, and warm timber flooring.',
     src: IMAGES.clientTableTennis,
-    alt: 'Span Inn & Suites Manali indoor Table Tennis Room with full-size blue Stag table, paddles, and warm wooden floor',
+    alt: 'Span Inn & Suites by Alivaa indoor Table Tennis Room with full-size blue Stag table and paddles',
   },
   {
-    id: 'client-4',
-    title: 'Client Photo 4 (placeholder — awaiting upload)',
-    category: 'Client Photos',
-    isClientPhoto: false,
+    id: 'client-dining-hall',
+    title: 'The Gazal Restaurant — Main Dining Hall',
+    category: 'Dining',
+    isClientPhoto: true,
     caption:
-      '[4th main gallery slot — placeholder image ready to be replaced once the fourth client photograph is uploaded.]',
-    src: IMAGES.hero,
-    alt: 'Placeholder image for the fourth client gallery photo showing Himalayan mountain scenery in the Kullu Valley',
+      'Multi-cuisine indoor dining hall at The Gazal Restaurant with timber dining tables, cushioned wooden seating, warm wood flooring, and framed artwork.',
+    src: IMAGES.clientRestaurantMain,
+    alt: 'The Gazal Restaurant main dining hall with laid tables, wooden chairs, dark blinds, and warm wooden floor',
   },
   {
-    id: 'gal-room-a',
-    title: 'Mountain Room Preview (placeholder)',
-    category: 'Rooms',
-    isClientPhoto: false,
+    id: 'client-dining-buffet',
+    title: 'The Gazal Restaurant — Buffet Counter',
+    category: 'Dining',
+    isClientPhoto: true,
     caption:
-      '[Placeholder image — representative mountain-view room; official room photos to be supplied by client.]',
-    src: IMAGES.deluxeRoom,
-    alt: 'Placeholder photo of a sunlit mountain-view bedroom overlooking snow-capped Himalayan peaks',
+      'Dedicated L-shaped granite buffet counter with carved wooden lattice panelling, chafing dishes, and chilled salad and dessert stations.',
+    src: IMAGES.clientRestaurantBuffet,
+    alt: 'The Gazal Restaurant L-shaped buffet counter with granite top, stainless-steel chafing dishes, carved wood panelling, and wall art',
   },
   {
-    id: 'gal-room-b',
-    title: 'Suite Interior Preview (placeholder)',
-    category: 'Rooms',
-    isClientPhoto: false,
+    id: 'client-dining-overview',
+    title: 'The Gazal Restaurant — Table Settings & Buffet View',
+    category: 'Dining',
+    isClientPhoto: true,
     caption:
-      '[Placeholder image — representative spacious suite interior; official room photos to be supplied by client.]',
-    src: IMAGES.familySuite,
-    alt: 'Placeholder photo of a cosy alpine suite interior with warm timber beams and valley views',
+      'Set dining tables overlooking the buffet spread, ready for daily breakfasts, multi-cuisine buffets, and afternoon high tea.',
+    src: IMAGES.clientRestaurantDining,
+    alt: 'The Gazal Restaurant dining tables set with crockery and placemats looking towards the buffet counter',
   },
   {
-    id: 'gal-paragliding',
-    title: 'Paragliding over Kullu Valley (placeholder)',
-    category: 'Adventure',
+    id: 'gal-activity-valley',
+    title: 'Kullu–Manali Valley Adventures (placeholder)',
+    category: 'Activities',
     isClientPhoto: false,
     caption:
-      '[Placeholder image] Soaring over terraced hills and the Beas River close to Dobhi, Kullu Valley.',
+      '[Activity photo placeholder — regional Kullu Manali Valley outdoor experiences; final activity details to be confirmed by client.]',
     src: IMAGES.paragliding,
-    alt: 'Placeholder photo of paragliders gliding over the green Kullu Valley and Beas River near Dobhi',
+    alt: 'Placeholder photo of paragliding above the green Kullu Manali Valley',
   },
   {
-    id: 'gal-rafting',
-    title: 'Beas River White-Water Rafting (placeholder)',
-    category: 'Adventure',
+    id: 'gal-activity-river',
+    title: 'Beas River Scenery (placeholder)',
+    category: 'Activities',
     isClientPhoto: false,
     caption:
-      '[Placeholder image] Navigating the sparkling turquoise rapids of the Beas River amidst Himalayan pines.',
+      '[Activity photo placeholder — river views in the Kullu Manali Valley; final activity details to be confirmed by client.]',
     src: IMAGES.rafting,
-    alt: 'Placeholder photo of rafters navigating white-water rapids on the Beas River in Himachal Pradesh',
+    alt: 'Placeholder photo of white-water rafting along the turquoise Beas River in Himachal Pradesh',
   },
 ];
+
+export const POLICIES_DATA = {
+  cancellationTiers: [
+    { window: '30+ days before check-in', charge: 'No cancellation charge' },
+    { window: '15–30 days before check-in', charge: '25% of the full amount retained' },
+    { window: '7–15 days before check-in', charge: '50% of the full amount retained' },
+    { window: 'Within 7 days of check-in, or no-show', charge: '100% of the full amount retained' },
+  ],
+  childPolicy: 'Children below 5 years stay free.',
+  petPolicy: 'Pets are not allowed.',
+  checkInPolicy:
+    'Standard check-in is 1:00 PM. Standard check-out is 11:00 AM. Early check-in and late check-out are subject to availability and may be charged. Please request them directly through the hotel.',
+  idRequirements:
+    'Government ID is mandatory at check-in for all adults, who must be over 18. Accepted IDs: driving licence, Aadhaar card, voter ID, or passport.',
+  admissionRights:
+    'Hotel management reserves the right of admission. Refunds may be denied in cases of misconduct.',
+};

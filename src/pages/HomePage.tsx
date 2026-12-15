@@ -1,162 +1,380 @@
-import { ArrowRight, Compass, MapPin, Mountain, Phone, Users } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import {
+  ArrowRight,
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  Phone,
+  PhoneCall,
+  Thermometer,
+  Users,
+  UtensilsCrossed,
+} from 'lucide-react';
 import {
   CONTACT_INFO,
+  DINING_VENUES,
+  HERO_SLIDES,
   IMAGES,
-  PACKAGES_DATA,
+  OFFERS_PACKAGES,
   PageId,
-  ROOM_TYPES_DATA,
-  TESTIMONIALS,
+  ROOM_CATEGORIES,
 } from '../data/hotelData';
 import { CallToBookAction } from '../components/CallToBookAction';
 import { SafeImage } from '../components/SafeImage';
 
-interface HomePageProps {
-  onNavigate: (page: PageId) => void;
+export interface AvailabilityDraft {
+  checkIn: string;
+  checkOut: string;
+  guests: string;
 }
 
-const HIGHLIGHTS = [
-  {
-    icon: Mountain,
-    title: 'Himalayan Views',
-    description: 'Surrounded by deodar forests and breathtaking snow-capped peaks of the Kullu Valley.',
-  },
-  {
-    icon: Compass,
-    title: 'Adventure Access',
-    description: 'Close to Dobhi, Kullu Valley, for paragliding and exhilarating Beas River rafting.',
-  },
-  {
-    icon: Users,
-    title: 'Family-Friendly Facilities',
-    description: 'On-site gym, indoor table tennis, recreational spaces, and a dedicated children’s playground.',
-  },
-  {
-    icon: MapPin,
-    title: 'Highway-Side Convenience',
-    description: 'Right on the Kullu–Manali National Highway, approximately 17 miles from Manali town.',
-  },
-];
+interface HomePageProps {
+  onNavigate: (page: PageId) => void;
+  onRequestCallback: (draft: AvailabilityDraft) => void;
+}
 
-export function HomePage({ onNavigate }: HomePageProps) {
+export function HomePage({ onNavigate, onRequestCallback }: HomePageProps) {
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const [checkIn, setCheckIn] = useState('');
+  const [checkOut, setCheckOut] = useState('');
+  const [guests, setGuests] = useState('2');
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion || isPaused) return;
+
+    const timer = window.setInterval(() => {
+      setSlideIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 6000);
+
+    return () => window.clearInterval(timer);
+  }, [isPaused]);
+
+  const activeSlide = HERO_SLIDES[slideIndex];
+
+  const handlePrevSlide = () => {
+    setSlideIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  };
+
+  const handleNextSlide = () => {
+    setSlideIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+  };
+
   return (
     <div>
-      {/* Full-Width Hero Section */}
-      <section className="relative min-h-[76vh] lg:min-h-[82vh] flex items-end bg-pine-950 overflow-hidden">
+      {/* Full-Width Hero Slider */}
+      <section
+        aria-label="Featured property gallery slider"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        className="relative min-h-[72vh] lg:min-h-[78vh] flex items-end bg-pine-950 overflow-hidden"
+      >
         <div className="absolute inset-0">
-          <SafeImage
-            src={IMAGES.hero}
-            alt="Placeholder photo of Span Inn & Suites style mountain hotel nestled amidst snow-capped Himalayan peaks and deodar pine forests in the Kullu Valley"
-            priority
-            className="w-full h-full object-cover object-center"
-          />
+          {HERO_SLIDES.map((slide, idx) => (
+            <div
+              key={slide.id}
+              aria-hidden={idx !== slideIndex}
+              className={`absolute inset-0 transition-opacity duration-700 ${
+                idx === slideIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'
+              }`}
+            >
+              <SafeImage
+                src={slide.src}
+                alt={slide.alt}
+                priority={idx === 0}
+                className="w-full h-full object-cover object-center"
+              />
+            </div>
+          ))}
           <div
-            className="absolute inset-0 bg-gradient-to-t from-pine-950/92 via-pine-950/50 to-pine-950/20"
+            className="absolute inset-0 bg-gradient-to-t from-pine-950/92 via-pine-950/48 to-pine-950/25"
             aria-hidden="true"
           />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 pb-14 sm:pb-20">
-          <div className="max-w-2xl space-y-5">
-            <p className="text-sm font-medium text-saffron-100 tracking-wide">
-              Kullu–Manali National Highway · Close to Dobhi, Kullu Valley
-            </p>
-            <h1 className="font-serif text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.1] tracking-tight text-white">
-              Span Inn &amp; Suites, Manali
-            </h1>
-            <p className="text-base sm:text-lg text-slate-100/95 leading-relaxed max-w-xl">
-              Warm mountain hospitality amidst the Himalayas—combining peaceful valley views,
-              thoughtful family comfort, and effortless access to Dobhi’s paragliding and Beas River
-              adventures.
-            </p>
-            <div className="pt-2 space-y-2.5">
-              <div className="flex flex-wrap items-center gap-4">
-                <a
-                  href={CONTACT_INFO.phoneHref}
-                  className="inline-flex items-center gap-2 px-6 py-3 text-sm sm:text-base font-medium text-white bg-saffron-600 hover:bg-saffron-700 rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
-                >
-                  <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>Call to Book</span>
-                </a>
-                <a
-                  href={CONTACT_INFO.phoneHref}
-                  className="text-base sm:text-lg font-semibold text-white hover:text-saffron-100 transition-colors tabular-nums whitespace-nowrap shrink-0"
-                >
-                  {CONTACT_INFO.phoneShort}
-                </a>
-              </div>
-              <p className="text-xs sm:text-sm text-saffron-100/90">
-                Bookings are made directly by phone · {CONTACT_INFO.paymentNote}.
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 pb-12 sm:pb-16">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+            <div className="max-w-2xl space-y-4">
+              <p className="text-sm font-medium text-saffron-100 tracking-wide">
+                Span Inn &amp; Suites by Alivaa · National Highway, Manali
               </p>
+              <h1 className="font-serif text-[clamp(2.5rem,5vw,4rem)] font-semibold leading-[1.08] tracking-tight text-white">
+                Find Your Stay.
+              </h1>
+              <p className="text-base sm:text-lg text-slate-100/95 leading-relaxed max-w-xl">
+                Where comfort meets the charm of the mountains. 34 centrally heated and
+                air-conditioned rooms and suites approximately 11 km from the heart of Manali.
+              </p>
+              <div className="pt-2">
+                <CallToBookAction variant="saffron" showBothNumbers showPaymentNote />
+              </div>
             </div>
-            <p className="text-xs text-white/70 pt-1">
-              [Representative Himalayan placeholder photography — official exterior hotel images to be supplied by client]
-            </p>
-          </div>
-        </div>
-      </section>
 
-      {/* Highlights Strip (Full-Width 4-Column Row) */}
-      <section aria-label="Property highlights" className="bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
-            {HIGHLIGHTS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.title} className="py-7 sm:px-6 first:sm:pl-0 last:sm:pr-0">
-                  <div className="flex items-center gap-2.5 text-pine-900 mb-2">
-                    <Icon className="w-5 h-5 text-saffron-600 shrink-0" aria-hidden="true" />
-                    <h2 className="font-serif text-base font-semibold text-slate-900">
-                      {item.title}
-                    </h2>
-                  </div>
-                  <p className="text-sm text-slate-600 leading-relaxed">{item.description}</p>
+            {/* Slider Controls */}
+            <div className="flex flex-col sm:flex-row lg:flex-col sm:items-center lg:items-end gap-3 shrink-0">
+              <p className="text-xs text-white/85 bg-slate-950/55 backdrop-blur-xs px-3 py-1.5 rounded-lg max-w-xs lg:text-right">
+                {activeSlide.caption}
+              </p>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handlePrevSlide}
+                  aria-label="Previous slide"
+                  className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-slate-950/60 hover:bg-slate-950/85 text-white border border-white/20 transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+                </button>
+                <div className="flex items-center gap-1.5 px-2" role="tablist" aria-label="Choose slide">
+                  {HERO_SLIDES.map((slide, idx) => (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={idx === slideIndex}
+                      aria-label={`View slide ${idx + 1}`}
+                      onClick={() => setSlideIndex(idx)}
+                      className={`h-2 rounded-full transition-all cursor-pointer ${
+                        idx === slideIndex ? 'w-7 bg-saffron-500' : 'w-2 bg-white/50 hover:bg-white/80'
+                      }`}
+                    />
+                  ))}
                 </div>
-              );
-            })}
+                <button
+                  type="button"
+                  onClick={handleNextSlide}
+                  aria-label="Next slide"
+                  className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-slate-950/60 hover:bg-slate-950/85 text-white border border-white/20 transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-5 h-5" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Short Intro Drawn from About Us */}
+      {/* Check Availability Bar (Phone-Only Booking + Optional Request a Callback) */}
+      <section aria-labelledby="check-availability-heading" className="bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1">
+              <div>
+                <label
+                  htmlFor="home-checkin"
+                  className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-1.5"
+                >
+                  <Calendar className="w-3.5 h-3.5 text-saffron-600" aria-hidden="true" />
+                  <span>Check-in Date</span>
+                </label>
+                <input
+                  id="home-checkin"
+                  type="date"
+                  value={checkIn}
+                  onChange={(e) => setCheckIn(e.target.value)}
+                  className="w-full rounded-lg border border-slate-300 bg-snow-50 px-3.5 py-2.5 text-sm text-slate-900 tabular-nums focus:border-pine-800 min-h-[44px]"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="home-checkout"
+                  className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-1.5"
+                >
+                  <Calendar className="w-3.5 h-3.5 text-saffron-600" aria-hidden="true" />
+                  <span>Check-out Date</span>
+                </label>
+                <input
+                  id="home-checkout"
+                  type="date"
+                  min={checkIn || undefined}
+                  value={checkOut}
+                  onChange={(e) => setCheckOut(e.target.value)}
+                  className="w-full rounded-lg border border-slate-300 bg-snow-50 px-3.5 py-2.5 text-sm text-slate-900 tabular-nums focus:border-pine-800 min-h-[44px]"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="home-guests"
+                  className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-1.5"
+                >
+                  <Users className="w-3.5 h-3.5 text-saffron-600" aria-hidden="true" />
+                  <span>Number of Guests</span>
+                </label>
+                <input
+                  id="home-guests"
+                  type="number"
+                  min={1}
+                  max={30}
+                  value={guests}
+                  onChange={(e) => setGuests(e.target.value)}
+                  className="w-full rounded-lg border border-slate-300 bg-snow-50 px-3.5 py-2.5 text-sm text-slate-900 tabular-nums focus:border-pine-800 min-h-[44px]"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 shrink-0">
+              <a
+                id="check-availability-heading"
+                href={CONTACT_INFO.phonePrimaryHref}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-white bg-pine-900 hover:bg-pine-800 rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
+              >
+                <Phone className="w-4 h-4 text-saffron-100 shrink-0" aria-hidden="true" />
+                <span>Call to Check Availability</span>
+                <span className="text-saffron-100 tabular-nums border-l border-white/20 pl-2">
+                  {CONTACT_INFO.phonePrimary}
+                </span>
+              </a>
+
+              <button
+                type="button"
+                onClick={() => onRequestCallback({ checkIn, checkOut, guests })}
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-pine-950 border border-slate-300 bg-white hover:bg-snow-100 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[44px]"
+              >
+                <PhoneCall className="w-4 h-4 text-pine-800 shrink-0" aria-hidden="true" />
+                <span>Request a Callback</span>
+              </button>
+            </div>
+          </div>
+          <p className="text-xs text-slate-500 mt-3 tabular-nums">
+            Standard check-in: {CONTACT_INFO.checkInTime} · Standard check-out:{' '}
+            {CONTACT_INFO.checkOutTime} · Bookings by phone only — {CONTACT_INFO.paymentNote}.
+          </p>
+        </div>
+      </section>
+
+      {/* Four Room Category Preview Tiles */}
       <section className="py-16 sm:py-24 bg-snow-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+            <div className="max-w-2xl">
+              <p className="text-sm font-medium text-saffron-700 mb-2">
+                34 Well-Appointed Accommodations
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-pine-950">
+                Rooms &amp; Family Suites
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('rooms')}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-pine-900 hover:text-saffron-700 transition-colors cursor-pointer self-start md:self-auto"
+            >
+              <span>View full room details &amp; rack rates</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {ROOM_CATEGORIES.map((room) => (
+              <article
+                key={room.id}
+                className="group bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col"
+              >
+                <button
+                  type="button"
+                  onClick={() => onNavigate('rooms')}
+                  className="aspect-[4/3] w-full overflow-hidden text-left cursor-pointer"
+                >
+                  <SafeImage
+                    src={room.image}
+                    alt={room.imageAlt}
+                    placeholderLabel={room.isPlaceholderPhoto ? 'Photo placeholder' : undefined}
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </button>
+                <div className="p-5 flex flex-col flex-1 justify-between gap-4">
+                  <div className="space-y-1.5">
+                    <p className="inline-flex items-center gap-1.5 text-xs font-medium text-pine-800">
+                      <Maximize2 className="w-3.5 h-3.5 text-saffron-600" aria-hidden="true" />
+                      <span>{room.size}</span>
+                    </p>
+                    <h3 className="font-serif text-xl font-semibold text-pine-950">{room.name}</h3>
+                    <p className="text-xs text-slate-600 tabular-nums">
+                      Off-Season <strong className="text-slate-900">{room.offSeasonRate}</strong> ·
+                      Season <strong className="text-slate-900">{room.seasonRate}</strong>
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('rooms')}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-pine-900 hover:text-saffron-700 transition-colors cursor-pointer pt-2 border-t border-slate-100"
+                  >
+                    <span>Explore {room.name}</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About Highlight + Year-Round Comfort */}
+      <section className="py-16 sm:py-24 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center space-y-5">
               <p className="text-sm font-medium text-saffron-700">
-                Welcome to Span Inn &amp; Suites, Manali
+                About Span Inn &amp; Suites by Alivaa
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-pine-950 leading-tight">
-                Comfort, convenience, and warm mountain hospitality
+                Where Comfort Meets the Charm of the Mountains
               </h2>
               <p className="text-base text-slate-700 leading-relaxed">
-                Nestled amidst the breathtaking landscapes of the Himalayas, Span Inn &amp; Suites,
-                Manali, is located approximately 17 miles from Manali town, right on the
-                Kullu–Manali National Highway. Surrounded by mountain scenery, our thoughtfully
-                designed rooms and welcoming atmosphere make every family holiday, romantic escape,
-                group trip, or business visit feel at home.
+                Situated at an elevation of approximately 4,800 feet along the National Highway,
+                Span Inn &amp; Suites by Alivaa offers a peaceful mountain retreat approximately
+                11 km from the heart of Manali—a comfortable 15–20-minute drive.
               </p>
-              <p className="text-base text-slate-700 leading-relaxed">
-                Situated close to Dobhi—one of the popular adventure hubs of the Kullu Valley—we
-                bring together the calm of the mountains, the thrill of paragliding and Beas River
-                rafting, and on-site facilities crafted for every age group.
-              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-sm">
+                <div className="flex items-start gap-2.5">
+                  <Thermometer
+                    className="w-5 h-5 text-saffron-600 shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="font-semibold text-slate-900">Year-Round Comfort</p>
+                    <p className="text-slate-600">Centrally heated and air-conditioned property.</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <UtensilsCrossed
+                    className="w-5 h-5 text-saffron-600 shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="font-semibold text-slate-900">Three Dining Spaces</p>
+                    <p className="text-slate-600">The Gazal Restaurant, The Bar &amp; Roof Top Cafe.</p>
+                  </div>
+                </div>
+              </div>
               <div className="pt-2">
                 <button
                   type="button"
                   onClick={() => onNavigate('about')}
                   className="inline-flex items-center gap-2 text-sm font-semibold text-pine-900 hover:text-saffron-700 transition-colors cursor-pointer"
                 >
-                  <span>Read our full story</span>
+                  <span>Read our full About Us story</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="h-72 sm:h-96 lg:h-full min-h-[340px] rounded-xl overflow-hidden border border-slate-200">
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="h-64 sm:h-full min-h-[260px] rounded-xl overflow-hidden border border-slate-200">
                 <SafeImage
-                  src={IMAGES.clientGymWide}
-                  alt="Span Inn & Suites Manali on-site gym with barbell bench press, weight racks, and treadmill"
+                  src={IMAGES.clientReception}
+                  alt="Span Inn & Suites by Alivaa reception desk with warm timber panelling, backlit counter, and elevator access"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="h-64 sm:h-full min-h-[260px] rounded-xl overflow-hidden border border-slate-200">
+                <SafeImage
+                  src={IMAGES.clientLobbyLounge}
+                  alt="Span Inn & Suites by Alivaa bright lobby lounge with contemporary seating, framed artwork, and marble flooring"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -165,243 +383,74 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* Room Types & Packages Preview Strip */}
-      <section className="py-16 sm:py-24 bg-white border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          {/* Quick Links Showcase */}
-          <div>
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
-              <div className="max-w-2xl">
-                <p className="text-sm font-medium text-saffron-700 mb-2">Plan your stay</p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-pine-950">
-                  Explore rooms, packages, and the valley
-                </h2>
-              </div>
-              <p className="text-sm text-slate-600 max-w-sm">
-                Discover upcoming room types, stay packages, real facility photos, and Kullu Valley
-                adventures.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {/* Room Types Card */}
-              <article className="group rounded-xl border border-slate-200 bg-snow-50 overflow-hidden flex flex-col">
-                <div className="h-56 overflow-hidden">
-                  <SafeImage
-                    src={IMAGES.deluxeRoom}
-                    alt="Placeholder photo for Room Types at Span Inn & Suites Manali"
-                    placeholderLabel="Photo placeholder"
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="p-6 flex flex-col flex-1 justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-medium text-slate-500">
-                      {ROOM_TYPES_DATA.length} placeholder room types · ₹[price] per night (demo)
-                    </p>
-                    <h3 className="font-serif text-2xl font-semibold text-pine-950 mt-1">
-                      Room Types
-                    </h3>
-                    <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                      Room Type A, B, and C (demo) — room categories to be confirmed by the client.
-                      Call our front desk directly for current availability.
-                    </p>
-                  </div>
-                  <div>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('rooms')}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-pine-900 hover:text-saffron-700 transition-colors cursor-pointer"
-                    >
-                      <span>View Room Types</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </button>
-                  </div>
-                </div>
-              </article>
-
-              {/* Packages Card */}
-              <article className="group rounded-xl border border-slate-200 bg-snow-50 p-6 flex flex-col justify-between gap-5">
-                <div className="space-y-3">
-                  <p className="text-xs font-medium text-pine-800">
-                    {PACKAGES_DATA.length} demo packages · ₹[price] (demo)
-                  </p>
-                  <h3 className="font-serif text-2xl font-semibold text-pine-950">Packages</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    Preview our placeholder stay packages designed for mountain getaways in the
-                    Kullu Valley.
-                  </p>
-                  <ul className="divide-y divide-slate-200 pt-2 text-sm">
-                    {PACKAGES_DATA.map((pkg) => (
-                      <li
-                        key={pkg.id}
-                        className="py-2.5 flex items-center justify-between gap-2"
-                      >
-                        <span className="font-medium text-slate-800">{pkg.name}</span>
-                        <span className="text-xs font-semibold text-saffron-700 tabular-nums">
-                          {pkg.priceLabel}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('packages')}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-pine-900 hover:text-saffron-700 transition-colors cursor-pointer"
-                  >
-                    <span>Explore Packages</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
-                </div>
-              </article>
-
-              {/* Activities Card */}
-              <article className="group rounded-xl border border-slate-200 bg-snow-50 overflow-hidden flex flex-col">
-                <div className="h-56 overflow-hidden">
-                  <SafeImage
-                    src={IMAGES.paragliding}
-                    alt="Placeholder photo of paragliding above the Kullu Valley near Dobhi"
-                    placeholderLabel="Photo placeholder"
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="p-6 flex flex-col flex-1 justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-medium text-slate-500">
-                      Close to Dobhi · Beas River
-                    </p>
-                    <h3 className="font-serif text-2xl font-semibold text-pine-950 mt-1">
-                      Activities &amp; Location
-                    </h3>
-                    <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                      Soar over the valley with paragliding near Dobhi, raft the Beas River, or take
-                      scenic highway day trips to Manali and Kullu.
-                    </p>
-                  </div>
-                  <div>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('activities')}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-pine-900 hover:text-saffron-700 transition-colors cursor-pointer"
-                    >
-                      <span>Explore Activities</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </button>
-                  </div>
-                </div>
-              </article>
-
-              {/* Facilities Card with Real Client Photo */}
-              <article className="group rounded-xl border border-slate-200 bg-snow-50 overflow-hidden flex flex-col">
-                <div className="h-56 overflow-hidden">
-                  <SafeImage
-                    src={IMAGES.clientTableTennis}
-                    alt="Span Inn & Suites Manali indoor Table Tennis Room with full-size blue table"
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="p-6 flex flex-col flex-1 justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-medium text-slate-500">
-                      Gym · Table Tennis · Children’s Playground
-                    </p>
-                    <h3 className="font-serif text-2xl font-semibold text-pine-950 mt-1">
-                      Facilities &amp; Gallery
-                    </h3>
-                    <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                      Stay active in our gym, enjoy indoor table tennis and recreational spaces, and
-                      let children play safely outdoors.
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-5">
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('facilities')}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-pine-900 hover:text-saffron-700 transition-colors cursor-pointer"
-                    >
-                      <span>See Facilities</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('gallery')}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-pine-900 transition-colors cursor-pointer"
-                    >
-                      <span>Photo Gallery</span>
-                    </button>
-                  </div>
-                </div>
-              </article>
-
-              {/* Direct Call to Book Banner Card */}
-              <article className="lg:col-span-2 rounded-xl bg-pine-900 text-white p-7 sm:p-9 flex flex-col justify-between gap-6">
-                <div className="space-y-3 max-w-xl">
-                  <p className="text-saffron-100 text-xs font-medium">
-                    Direct Phone Reservations · No Online Booking Fees
-                  </p>
-                  <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-white">
-                    Planning a Himalayan getaway to Manali?
-                  </h3>
-                  <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-                    Bookings at Span Inn &amp; Suites, Manali, are arranged personally by phone so
-                    our team can confirm your dates and answer every question.{' '}
-                    <strong className="font-semibold text-saffron-100">
-                      {CONTACT_INFO.paymentNote}.
-                    </strong>
-                  </p>
-                </div>
-                <div className="pt-4 border-t border-white/15 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-                  <CallToBookAction variant="saffron" showPaymentNote />
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('contact')}
-                    className="text-sm font-medium text-saffron-100 hover:text-white underline-offset-4 hover:underline transition-colors cursor-pointer self-start sm:self-center whitespace-nowrap shrink-0"
-                  >
-                    Or request a callback
-                  </button>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Guest Testimonials Section (Demo Placeholders) */}
+      {/* Packages & Dining Highlights */}
       <section className="py-16 sm:py-24 bg-snow-50 border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-10">
-            <div>
-              <p className="text-sm font-medium text-saffron-700 mb-2">Guest Impressions</p>
-              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-pine-950">
-                What travellers say
-              </h2>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            {/* Packages Highlight */}
+            <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-7 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <p className="text-sm font-medium text-saffron-700">Packages &amp; Offers</p>
+                <h2 className="font-serif text-3xl font-semibold text-pine-950">
+                  Couple Getaways &amp; Seasonal Offers
+                </h2>
+                <div className="divide-y divide-slate-200 pt-1">
+                  {OFFERS_PACKAGES.map((pkg) => (
+                    <div
+                      key={pkg.id}
+                      className="py-4 first:pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
+                    >
+                      <div>
+                        <p className="text-xs font-medium text-pine-800">{pkg.categoryLabel}</p>
+                        <h3 className="font-serif text-lg font-semibold text-pine-950">
+                          {pkg.title}
+                        </h3>
+                        <p className="text-xs text-slate-600 mt-0.5">{pkg.duration}</p>
+                      </div>
+                      <p className="text-base font-semibold text-saffron-700 tabular-nums shrink-0">
+                        {pkg.price}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('packages')}
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-pine-900 hover:text-saffron-700 transition-colors cursor-pointer"
+                >
+                  <span>View full package inclusions &amp; itineraries</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
             </div>
-            <p className="text-xs text-slate-500">
-              [Demo guest reviews — placeholders to be replaced with verified client testimonials]
-            </p>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {TESTIMONIALS.map((review) => (
-              <figure
-                key={review.id}
-                className="bg-white rounded-xl border border-slate-200 p-6 flex flex-col justify-between gap-6"
-              >
-                <blockquote className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
-                  &ldquo;{review.quote}&rdquo;
-                </blockquote>
-                <figcaption className="pt-4 border-t border-slate-100">
-                  <p className="font-serif text-base font-semibold text-pine-950">
-                    {review.author}
-                  </p>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    {review.origin} · {review.stayType}
-                  </p>
-                </figcaption>
-              </figure>
-            ))}
+            {/* Dining Highlight */}
+            <div className="lg:col-span-5 bg-pine-900 text-white rounded-xl p-7 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <p className="text-sm font-medium text-saffron-100">Culinary Spaces</p>
+                <h2 className="font-serif text-3xl font-semibold text-white">Dining at Span Inn</h2>
+                <ul className="space-y-3.5 text-sm text-slate-200">
+                  {DINING_VENUES.map((venue) => (
+                    <li key={venue.id} className="pb-3.5 border-b border-white/10 last:border-b-0 last:pb-0">
+                      <p className="font-serif text-base font-semibold text-white">{venue.name}</p>
+                      <p className="text-slate-300 mt-0.5 leading-relaxed">{venue.description}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('dining')}
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-saffron-100 hover:text-white transition-colors cursor-pointer"
+                >
+                  <span>Explore Dining</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>

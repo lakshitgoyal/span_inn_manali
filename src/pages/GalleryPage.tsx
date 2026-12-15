@@ -3,18 +3,57 @@ import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import { GALLERY_ITEMS, GalleryItem } from '../data/hotelData';
 import { SafeImage } from '../components/SafeImage';
 
-type GalleryFilter = 'All' | GalleryItem['category'];
+export type GalleryFilter = 'All' | GalleryItem['category'];
 
-const FILTER_OPTIONS: GalleryFilter[] = ['All', 'Client Photos', 'Rooms', 'Adventure'];
+const FILTER_OPTIONS: GalleryFilter[] = [
+  'All',
+  'Exterior',
+  'Reception & Lobby',
+  'Dining',
+  'Deluxe Room',
+  'Premier Room',
+  'Junior Family Suite',
+  'Executive Family Suite',
+  'Gym & Recreation',
+  'Rooms',
+  'Facilities',
+  'Activities',
+];
 
-export function GalleryPage() {
-  const [activeCategory, setActiveCategory] = useState<GalleryFilter>('All');
+interface GalleryPageProps {
+  initialCategory?: GalleryFilter;
+}
+
+export function GalleryPage({ initialCategory = 'All' }: GalleryPageProps) {
+  const [activeCategory, setActiveCategory] = useState<GalleryFilter>(initialCategory);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    setActiveCategory(initialCategory);
+    setLightboxIndex(null);
+  }, [initialCategory]);
 
   const visibleItems =
     activeCategory === 'All'
       ? GALLERY_ITEMS
-      : GALLERY_ITEMS.filter((item) => item.category === activeCategory);
+      : activeCategory === 'Rooms'
+        ? GALLERY_ITEMS.filter(
+            (item) =>
+              item.category === 'Rooms' ||
+              item.category === 'Deluxe Room' ||
+              item.category === 'Premier Room' ||
+              item.category === 'Junior Family Suite' ||
+              item.category === 'Executive Family Suite'
+          )
+        : activeCategory === 'Facilities'
+          ? GALLERY_ITEMS.filter(
+              (item) =>
+                item.category === 'Facilities' ||
+                item.category === 'Gym & Recreation' ||
+                item.category === 'Reception & Lobby' ||
+                item.category === 'Dining'
+            )
+          : GALLERY_ITEMS.filter((item) => item.category === activeCategory);
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -45,14 +84,14 @@ export function GalleryPage() {
       <section className="bg-pine-950 text-white py-14 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-sm font-medium text-saffron-100 mb-3">
-            Inside Span Inn &amp; Suites · Kullu Valley &amp; Himalayas
+            Inside &amp; Around Span Inn &amp; Suites by Alivaa
           </p>
           <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-white max-w-2xl leading-tight">
             Photo Gallery
           </h1>
           <p className="text-base text-slate-200 mt-4 max-w-2xl leading-relaxed">
-            Explore real photographs of our on-site gym and indoor table tennis room alongside
-            representative views of the Himalayan valley and adventures near Dobhi.
+            Browse real property photographs of our hotel exterior, Reception &amp; Lobby, The Gazal
+            Restaurant, all four room and family suite categories, and Gym &amp; Recreation spaces.
           </p>
         </div>
       </section>
@@ -60,17 +99,24 @@ export function GalleryPage() {
       {/* Filter & Responsive Grid */}
       <section className="py-12 sm:py-16 bg-snow-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-8 mb-10 border-b border-slate-200">
+          <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 pb-8 mb-10 border-b border-slate-200">
             <p className="text-sm text-slate-600 max-w-2xl">
-              Featuring the client’s property photographs first (three supplied photos plus the
-              fourth slot ready for upload), followed by clearly labelled placeholder images for
-              remaining views. Select any photo to open the lightbox.
+              Official property photographs are organised under{' '}
+              <strong className="font-semibold text-slate-900">Exterior</strong>,{' '}
+              <strong className="font-semibold text-slate-900">Reception &amp; Lobby</strong>,{' '}
+              <strong className="font-semibold text-slate-900">Dining</strong>,{' '}
+              <strong className="font-semibold text-slate-900">Deluxe Room</strong>,{' '}
+              <strong className="font-semibold text-slate-900">Premier Room</strong>,{' '}
+              <strong className="font-semibold text-slate-900">Junior Family Suite</strong>,{' '}
+              <strong className="font-semibold text-slate-900">Executive Family Suite</strong>, and{' '}
+              <strong className="font-semibold text-slate-900">Gym &amp; Recreation</strong>. Select
+              any image to open the full-size lightbox.
             </p>
 
             <div
               role="group"
               aria-label="Filter gallery by category"
-              className="inline-flex flex-wrap items-center gap-1 p-1 bg-snow-100 rounded-lg self-start lg:self-auto"
+              className="inline-flex flex-wrap items-center gap-1 p-1 bg-snow-100 rounded-lg self-start xl:self-auto"
             >
               {FILTER_OPTIONS.map((category) => (
                 <button
@@ -80,7 +126,7 @@ export function GalleryPage() {
                     setActiveCategory(category);
                     setLightboxIndex(null);
                   }}
-                  className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-3 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     activeCategory === category
                       ? 'bg-white text-pine-950 shadow-sm'
                       : 'text-slate-600 hover:text-slate-900'
@@ -92,7 +138,7 @@ export function GalleryPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {visibleItems.map((item, idx) => (
               <figure
                 key={item.id}
@@ -121,8 +167,8 @@ export function GalleryPage() {
                   <div>
                     <p className="text-xs font-medium text-pine-800">
                       {item.isClientPhoto
-                        ? 'Property photo · Span Inn & Suites'
-                        : `${item.category} · Placeholder image`}
+                        ? `${item.category} · Client photo`
+                        : `${item.category} · Placeholder`}
                     </p>
                     <h2 className="font-serif text-lg font-semibold text-pine-950 mt-1">
                       {item.title}
@@ -149,7 +195,6 @@ export function GalleryPage() {
             className="relative max-w-5xl w-full bg-pine-950 rounded-xl overflow-hidden border border-white/15 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Top Bar */}
             <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-white/10 text-white">
               <div className="min-w-0">
                 <p className="font-serif text-base sm:text-lg font-semibold truncate">
@@ -157,7 +202,9 @@ export function GalleryPage() {
                 </p>
                 <p className="text-xs text-slate-300 tabular-nums">
                   {lightboxIndex + 1} of {visibleItems.length} ·{' '}
-                  {activePhoto.isClientPhoto ? 'Client property photo' : 'Placeholder image'}
+                  {activePhoto.isClientPhoto
+                    ? `${activePhoto.category} · Client photo`
+                    : `${activePhoto.category} · Placeholder`}
                 </p>
               </div>
               <button
@@ -170,7 +217,6 @@ export function GalleryPage() {
               </button>
             </div>
 
-            {/* Image Viewport */}
             <div className="relative bg-black flex items-center justify-center max-h-[68vh] overflow-hidden">
               <img
                 src={activePhoto.src}
@@ -205,7 +251,6 @@ export function GalleryPage() {
               )}
             </div>
 
-            {/* Caption Bar */}
             <div className="px-5 py-4 bg-pine-950 text-sm text-slate-200 border-t border-white/10">
               {activePhoto.caption}
             </div>

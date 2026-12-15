@@ -8,12 +8,13 @@ import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { NAV_ITEMS, PAGE_SEO, PageId } from './data/hotelData';
 import { AboutPage } from './pages/AboutPage';
-import { ActivitiesPage } from './pages/ActivitiesPage';
 import { ContactPage } from './pages/ContactPage';
+import { DiningPage } from './pages/DiningPage';
 import { FacilitiesPage } from './pages/FacilitiesPage';
-import { GalleryPage } from './pages/GalleryPage';
-import { HomePage } from './pages/HomePage';
+import { GalleryFilter, GalleryPage } from './pages/GalleryPage';
+import { AvailabilityDraft, HomePage } from './pages/HomePage';
 import { PackagesPage } from './pages/PackagesPage';
+import { PoliciesPage } from './pages/PoliciesPage';
 import { RoomsPage } from './pages/RoomsPage';
 
 const VALID_PAGES = new Set<PageId>(NAV_ITEMS.map((item) => item.id));
@@ -32,6 +33,8 @@ function setMetaTag(selector: string, attribute: 'content', value: string) {
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageId>(() => getPageFromHash());
+  const [callbackDraft, setCallbackDraft] = useState<AvailabilityDraft | null>(null);
+  const [galleryCategory, setGalleryCategory] = useState<GalleryFilter>('All');
 
   // Sync browser back/forward hash navigation
   useEffect(() => {
@@ -55,12 +58,32 @@ export default function App() {
   }, [currentPage]);
 
   const navigateTo = useCallback((page: PageId) => {
+    if (page === 'gallery') {
+      setGalleryCategory('All');
+    }
     setCurrentPage(page);
     if (window.location.hash !== `#${page}`) {
       window.history.pushState(null, '', `#${page}`);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
+
+  const handleOpenGallery = useCallback((category: GalleryFilter) => {
+    setGalleryCategory(category);
+    setCurrentPage('gallery');
+    if (window.location.hash !== '#gallery') {
+      window.history.pushState(null, '', '#gallery');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleRequestCallback = useCallback(
+    (draft: AvailabilityDraft) => {
+      setCallbackDraft(draft);
+      navigateTo('contact');
+    },
+    [navigateTo]
+  );
 
   return (
     <div className="min-h-screen flex flex-col bg-snow-50 text-slate-800">
@@ -74,14 +97,19 @@ export default function App() {
       <Navbar currentPage={currentPage} onNavigate={navigateTo} />
 
       <main id="main-content" className="flex-1">
-        {currentPage === 'home' && <HomePage onNavigate={navigateTo} />}
+        {currentPage === 'home' && (
+          <HomePage onNavigate={navigateTo} onRequestCallback={handleRequestCallback} />
+        )}
         {currentPage === 'about' && <AboutPage onNavigate={navigateTo} />}
-        {currentPage === 'rooms' && <RoomsPage onNavigate={navigateTo} />}
+        {currentPage === 'rooms' && (
+          <RoomsPage onNavigate={navigateTo} onOpenGallery={handleOpenGallery} />
+        )}
         {currentPage === 'packages' && <PackagesPage onNavigate={navigateTo} />}
-        {currentPage === 'activities' && <ActivitiesPage />}
-        {currentPage === 'facilities' && <FacilitiesPage onNavigate={navigateTo} />}
-        {currentPage === 'gallery' && <GalleryPage />}
-        {currentPage === 'contact' && <ContactPage />}
+        {currentPage === 'dining' && <DiningPage />}
+        {currentPage === 'facilities' && <FacilitiesPage onOpenGallery={handleOpenGallery} />}
+        {currentPage === 'gallery' && <GalleryPage initialCategory={galleryCategory} />}
+        {currentPage === 'policies' && <PoliciesPage />}
+        {currentPage === 'contact' && <ContactPage initialDraft={callbackDraft} />}
       </main>
 
       <Footer onNavigate={navigateTo} />

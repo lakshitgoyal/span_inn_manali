@@ -1,16 +1,23 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
   Clock,
+  ExternalLink,
+  Globe,
   Mail,
   MapPin,
   MessageCircle,
   Phone,
   PhoneCall,
 } from 'lucide-react';
-import { CONTACT_INFO, PACKAGES_DATA, ROOM_TYPES_DATA } from '../data/hotelData';
+import { CONTACT_INFO, OFFERS_PACKAGES, ROOM_CATEGORIES } from '../data/hotelData';
 import { MapPlaceholder } from '../components/MapPlaceholder';
+import { AvailabilityDraft } from './HomePage';
+
+interface ContactPageProps {
+  initialDraft?: AvailabilityDraft | null;
+}
 
 interface CallbackFormState {
   name: string;
@@ -27,25 +34,35 @@ interface FormErrors {
   name?: string;
   email?: string;
   phone?: string;
-  checkIn?: string;
   checkOut?: string;
   guests?: string;
 }
 
-export function ContactPage() {
+export function ContactPage({ initialDraft }: ContactPageProps) {
   const [form, setForm] = useState<CallbackFormState>({
     name: '',
     email: '',
     phone: '',
-    checkIn: '',
-    checkOut: '',
-    guests: '2',
+    checkIn: initialDraft?.checkIn ?? '',
+    checkOut: initialDraft?.checkOut ?? '',
+    guests: initialDraft?.guests ?? '2',
     interest: '',
     message: '',
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [submittedRequest, setSubmittedRequest] = useState<CallbackFormState | null>(null);
   const [whatsappDemoVisible, setWhatsappDemoVisible] = useState(false);
+
+  useEffect(() => {
+    if (initialDraft) {
+      setForm((prev) => ({
+        ...prev,
+        checkIn: initialDraft.checkIn || prev.checkIn,
+        checkOut: initialDraft.checkOut || prev.checkOut,
+        guests: initialDraft.guests || prev.guests,
+      }));
+    }
+  }, [initialDraft]);
 
   const validate = (): FormErrors => {
     const nextErrors: FormErrors = {};
@@ -83,7 +100,7 @@ export function ContactPage() {
 
   const buildMailtoHref = (data: CallbackFormState) => {
     const subject = encodeURIComponent(
-      `Callback Request – Span Inn & Suites, Manali (${data.name})`
+      `Callback Request – Span Inn & Suites by Alivaa (${data.name})`
     );
     const body = encodeURIComponent(
       [
@@ -99,7 +116,7 @@ export function ContactPage() {
         .filter(Boolean)
         .join('\n')
     );
-    return `mailto:${CONTACT_INFO.emailRaw}?subject=${subject}&body=${body}`;
+    return `mailto:${CONTACT_INFO.email}?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -108,14 +125,14 @@ export function ContactPage() {
       <section className="bg-pine-950 text-white py-14 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-sm font-medium text-saffron-100 mb-3">
-            Direct Phone Reservations · Span Inn &amp; Suites, Manali
+            Direct Phone Reservations · {CONTACT_INFO.brandFull}
           </p>
           <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-white max-w-2xl leading-tight">
             Contact &amp; Call to Book
           </h1>
           <p className="text-base text-slate-200 mt-4 max-w-2xl leading-relaxed">
-            Bookings are made directly by phone call—we do not process online payments on this
-            website. Speak with our team to check availability and confirm your stay.{' '}
+            Bookings are made by phone only—this website does not take online payments. Call either
+            of our reservation lines below to confirm your dates.{' '}
             <strong className="font-semibold text-saffron-100">
               {CONTACT_INFO.paymentNote}.
             </strong>
@@ -123,57 +140,57 @@ export function ContactPage() {
         </div>
       </section>
 
-      {/* Main Call to Book Details + Optional Request a Callback Form */}
+      {/* Main Contact Details + Request a Callback Form */}
       <section className="py-12 sm:py-16 bg-snow-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* Call to Book & Contact Details Card */}
+            {/* Phone Reservations & Address */}
             <aside className="lg:col-span-5 space-y-6">
-              {/* Primary Phone Booking Box */}
-              <div className="bg-pine-900 text-white rounded-xl p-6 sm:p-7 space-y-4">
-                <p className="text-xs font-medium text-saffron-100">
-                  Primary Booking Method
-                </p>
-                <h2 className="font-serif text-2xl font-semibold text-white">
-                  Call to Book Your Stay
-                </h2>
-                <p className="text-sm text-slate-200 leading-relaxed">
-                  Ring our reception desk directly to check room availability, packages, and group
-                  rates. Our staff will confirm your booking personally.
-                </p>
-                <div className="pt-1 space-y-2">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <a
-                      href={CONTACT_INFO.phoneHref}
-                      className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm sm:text-base font-medium text-white bg-saffron-600 hover:bg-saffron-700 rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
-                    >
+              {/* Both Call to Book Numbers */}
+              <div className="bg-pine-900 text-white rounded-xl p-6 sm:p-7 space-y-5">
+                <div>
+                  <p className="text-xs font-medium text-saffron-100">Phone Reservations Only</p>
+                  <h2 className="font-serif text-2xl font-semibold text-white mt-1">
+                    Call to Book Your Stay
+                  </h2>
+                </div>
+
+                <div className="space-y-3">
+                  <a
+                    href={CONTACT_INFO.phonePrimaryHref}
+                    className="w-full inline-flex items-center justify-between gap-3 px-4 py-3 text-sm font-medium text-white bg-saffron-600 hover:bg-saffron-700 rounded-lg transition-colors min-h-[46px]"
+                  >
+                    <span className="inline-flex items-center gap-2">
                       <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>Call to Book</span>
-                    </a>
-                    <a
-                      href={CONTACT_INFO.phoneHref}
-                      className="text-base font-semibold text-white hover:text-saffron-100 tabular-nums"
-                    >
-                      {CONTACT_INFO.phoneShort}
-                    </a>
-                  </div>
-                  <p className="text-xs font-medium text-saffron-100 pt-1">
-                    {CONTACT_INFO.paymentNote}.
-                  </p>
+                    </span>
+                    <span className="font-semibold tabular-nums">{CONTACT_INFO.phonePrimary}</span>
+                  </a>
+
+                  <a
+                    href={CONTACT_INFO.phoneSecondaryHref}
+                    className="w-full inline-flex items-center justify-between gap-3 px-4 py-3 text-sm font-medium text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg transition-colors min-h-[46px]"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <Phone className="w-4 h-4 text-saffron-100 shrink-0" aria-hidden="true" />
+                      <span>Call to Book</span>
+                    </span>
+                    <span className="font-semibold tabular-nums">
+                      {CONTACT_INFO.phoneSecondary}
+                    </span>
+                  </a>
                 </div>
+
+                <p className="text-xs font-medium text-saffron-100 pt-1">
+                  {CONTACT_INFO.paymentNote}.
+                </p>
               </div>
 
               {/* Property Details Card */}
               <div className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 space-y-6">
-                <div>
-                  <h2 className="font-serif text-2xl font-semibold text-pine-950">
-                    Hotel Contact Details
-                  </h2>
-                  <p className="text-xs text-slate-500 mt-1">
-                    [Contact details below use clearly labelled demo placeholders awaiting final
-                    client confirmation]
-                  </p>
-                </div>
+                <h2 className="font-serif text-2xl font-semibold text-pine-950">
+                  Hotel Contact Details
+                </h2>
 
                 <dl className="space-y-5 text-sm">
                   <div className="flex items-start gap-3.5">
@@ -195,14 +212,24 @@ export function ContactPage() {
                       aria-hidden="true"
                     />
                     <div>
-                      <dt className="font-semibold text-slate-900">Phone</dt>
-                      <dd className="text-slate-600 mt-1 tabular-nums">
-                        <a
-                          href={CONTACT_INFO.phoneHref}
-                          className="hover:text-pine-900 underline-offset-2 hover:underline"
-                        >
-                          {CONTACT_INFO.phoneDisplay}
-                        </a>
+                      <dt className="font-semibold text-slate-900">Telephone</dt>
+                      <dd className="text-slate-600 mt-1 space-y-1 tabular-nums">
+                        <div>
+                          <a
+                            href={CONTACT_INFO.phonePrimaryHref}
+                            className="hover:text-pine-900 underline-offset-2 hover:underline"
+                          >
+                            {CONTACT_INFO.phonePrimary}
+                          </a>
+                        </div>
+                        <div>
+                          <a
+                            href={CONTACT_INFO.phoneSecondaryHref}
+                            className="hover:text-pine-900 underline-offset-2 hover:underline"
+                          >
+                            {CONTACT_INFO.phoneSecondary}
+                          </a>
+                        </div>
                       </dd>
                     </div>
                   </div>
@@ -216,11 +243,44 @@ export function ContactPage() {
                       <dt className="font-semibold text-slate-900">Email</dt>
                       <dd className="text-slate-600 mt-1 break-all">
                         <a
-                          href={`mailto:${CONTACT_INFO.emailRaw}`}
+                          href={`mailto:${CONTACT_INFO.email}`}
                           className="hover:text-pine-900 underline-offset-2 hover:underline"
                         >
-                          {CONTACT_INFO.emailDisplay}
+                          {CONTACT_INFO.email}
                         </a>
+                      </dd>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <Globe
+                      className="w-5 h-5 text-saffron-600 shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <dt className="font-semibold text-slate-900">Website &amp; 3D Valley Map</dt>
+                      <dd className="text-slate-600 mt-1 space-y-1.5">
+                        <div>
+                          <a
+                            href={CONTACT_INFO.websiteHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:text-pine-900 underline-offset-2 hover:underline"
+                          >
+                            {CONTACT_INFO.websiteDisplay}
+                          </a>
+                        </div>
+                        <div>
+                          <a
+                            href={CONTACT_INFO.googleEarthHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 font-medium text-pine-900 hover:text-saffron-700 underline-offset-2 hover:underline"
+                          >
+                            <span>Open Google Earth 3D Project</span>
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          </a>
+                        </div>
                       </dd>
                     </div>
                   </div>
@@ -231,15 +291,16 @@ export function ContactPage() {
                       aria-hidden="true"
                     />
                     <div>
-                      <dt className="font-semibold text-slate-900">Check-in &amp; Check-out</dt>
+                      <dt className="font-semibold text-slate-900">Standard Timings</dt>
                       <dd className="text-slate-600 mt-1 tabular-nums">
-                        {CONTACT_INFO.checkInOutDisplay}
+                        Check-in: {CONTACT_INFO.checkInTime} · Check-out:{' '}
+                        {CONTACT_INFO.checkOutTime}
                       </dd>
                     </div>
                   </div>
                 </dl>
 
-                {/* WhatsApp Demo Button */}
+                {/* WhatsApp Placeholder Button */}
                 <div className="pt-5 border-t border-slate-200 space-y-3">
                   <button
                     type="button"
@@ -247,13 +308,13 @@ export function ContactPage() {
                     className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3 text-sm font-medium text-pine-950 border border-slate-300 bg-snow-50 hover:bg-snow-100 rounded-lg transition-colors cursor-pointer min-h-[44px]"
                   >
                     <MessageCircle className="w-4 h-4 shrink-0 text-pine-800" aria-hidden="true" />
-                    <span>WhatsApp {CONTACT_INFO.whatsappDisplay}</span>
+                    <span>WhatsApp {CONTACT_INFO.whatsappPlaceholder}</span>
                   </button>
                   {whatsappDemoVisible && (
                     <div className="rounded-lg bg-pine-50 border border-pine-100 p-3.5 text-xs text-pine-950 leading-relaxed">
-                      <strong>WhatsApp placeholder:</strong> Direct WhatsApp chat will open once the
-                      client supplies their confirmed number. Bookings are confirmed by phone call
-                      and {CONTACT_INFO.paymentNote.toLowerCase()}.
+                      <strong>WhatsApp placeholder:</strong> Direct WhatsApp chat will be linked
+                      once the hotel confirms its official WhatsApp number. Please call{' '}
+                      {CONTACT_INFO.phonePrimary} or {CONTACT_INFO.phoneSecondary} to book directly.
                     </div>
                   )}
                 </div>
@@ -270,9 +331,8 @@ export function ContactPage() {
                   Request a Callback
                 </h2>
                 <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
-                  Leave your phone number and preferred travel dates, and our team will call you
-                  back to assist with availability. Submissions are prepared for{' '}
-                  {CONTACT_INFO.emailDisplay}. {CONTACT_INFO.paymentNote}.
+                  Share your phone number and preferred travel dates, and our team will call you
+                  back to confirm availability. {CONTACT_INFO.paymentNote}.
                 </p>
               </div>
 
@@ -297,9 +357,10 @@ export function ContactPage() {
                         <span className="font-semibold tabular-nums">
                           {submittedRequest.phone}
                         </span>{' '}
-                        has been formatted for our placeholder inbox ({CONTACT_INFO.emailRaw}).
-                        Remember, you can also call us directly on {CONTACT_INFO.phoneShort}—
-                        {CONTACT_INFO.paymentNote.toLowerCase()}.
+                        has been formatted for{' '}
+                        <span className="font-semibold">{CONTACT_INFO.email}</span>. You can also
+                        call us directly on {CONTACT_INFO.phonePrimary} or{' '}
+                        {CONTACT_INFO.phoneSecondary}—{CONTACT_INFO.paymentNote.toLowerCase()}.
                       </p>
                     </div>
                   </div>
@@ -491,7 +552,7 @@ export function ContactPage() {
                       htmlFor="callback-interest"
                       className="block text-sm font-medium text-slate-800 mb-1.5"
                     >
-                      Room Type or Package of Interest (optional)
+                      Room Category or Package of Interest (optional)
                     </label>
                     <select
                       id="callback-interest"
@@ -500,17 +561,17 @@ export function ContactPage() {
                       className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-pine-800 min-h-[44px]"
                     >
                       <option value="">General stay enquiry</option>
-                      <optgroup label="Room Types (to be confirmed by client)">
-                        {ROOM_TYPES_DATA.map((room) => (
+                      <optgroup label="Room Categories">
+                        {ROOM_CATEGORIES.map((room) => (
                           <option key={room.id} value={room.name}>
-                            {room.name} — {room.priceLabel}
+                            {room.name} ({room.size})
                           </option>
                         ))}
                       </optgroup>
-                      <optgroup label="Packages (demo)">
-                        {PACKAGES_DATA.map((pkg) => (
-                          <option key={pkg.id} value={pkg.name}>
-                            {pkg.name} — {pkg.priceLabel}
+                      <optgroup label="Packages & Offers">
+                        {OFFERS_PACKAGES.map((pkg) => (
+                          <option key={pkg.id} value={pkg.title}>
+                            {pkg.title} — {pkg.price}
                           </option>
                         ))}
                       </optgroup>
@@ -529,7 +590,7 @@ export function ContactPage() {
                       rows={4}
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
-                      placeholder="Share a convenient time for us to call you back, or mention any family or travel requirements..."
+                      placeholder="Share a convenient time for us to call you back, or mention early check-in, dining, or family requests..."
                       className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-pine-800"
                     />
                   </div>
@@ -543,7 +604,7 @@ export function ContactPage() {
                       <span>Request a Callback</span>
                     </button>
                     <p className="text-xs text-slate-500">
-                      Placeholder email: {CONTACT_INFO.emailRaw} · {CONTACT_INFO.paymentNote}
+                      Email: {CONTACT_INFO.email} · {CONTACT_INFO.paymentNote}
                     </p>
                   </div>
                 </form>

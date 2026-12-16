@@ -61,7 +61,7 @@ export interface SocialAccount {
 export const SOCIAL_ACCOUNTS: SocialAccount[] = [
   { id: 'instagram', name: 'Instagram', url: 'https://www.instagram.com/spaninnmanali/' },
   { id: 'facebook', name: 'Facebook', url: '[official Facebook URL]' },
-  { id: 'youtube', name: 'YouTube', url: '[official YouTube URL]' },
+  { id: 'youtube', name: 'YouTube', url: 'https://www.youtube.com/@spaninnmanali' },
 ];
 
 export const PAGE_SEO: Record<PageId, PageSeoMeta> = {

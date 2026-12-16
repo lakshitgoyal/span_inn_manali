@@ -136,22 +136,22 @@ export function GalleryPage({ initialCategory = 'All' }: GalleryPageProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6">
             {visibleItems.map((item, idx) => (
               <figure
                 key={item.id}
-                className="group bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col"
+                className="group break-inside-avoid bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col"
               >
                 <button
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
                   aria-label={`Open larger view of ${item.title}`}
-                  className="relative aspect-[4/3] w-full overflow-hidden text-left cursor-pointer focus-visible:outline-offset-[-2px]"
+                  className="relative w-full overflow-hidden text-left cursor-pointer focus-visible:outline-offset-[-2px]"
                 >
                   <SafeImage
                     src={item.src}
                     alt={item.alt}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.02]"
                   />
                   <span
                     aria-hidden="true"

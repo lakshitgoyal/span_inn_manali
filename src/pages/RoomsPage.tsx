@@ -101,16 +101,14 @@ export function RoomsPage({
                   className="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col"
                 >
                   <div
-                    className={`aspect-[16/10] overflow-hidden ${
-                      isContainFit ? 'bg-pine-950' : 'bg-snow-100'
+                    className={`aspect-[3/2] overflow-hidden ${
+                      isContainFit ? 'bg-pine-950' : 'bg-slate-100'
                     }`}
                   >
                     <SafeImage
                       src={displaySrc}
                       alt={displayAlt}
-                      className={`w-full h-full ${
-                        isContainFit ? 'object-contain' : 'object-cover'
-                      }`}
+                      className="w-full h-full object-contain"
                     />
                   </div>
 
@@ -144,7 +142,7 @@ export function RoomsPage({
                               alt=""
                               aria-hidden="true"
                               loading="lazy"
-                              className="w-10 h-7 rounded object-cover shrink-0"
+                              className="w-11 h-8 rounded bg-slate-100 object-contain shrink-0"
                             />
                             <span className="whitespace-nowrap">{photo.label}</span>
                           </button>

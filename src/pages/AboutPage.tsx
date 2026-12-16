@@ -95,26 +95,26 @@ export function AboutPage({
             {/* Visual & At-a-Glance Column */}
             <aside className="lg:col-span-5 space-y-6">
               <div className="space-y-3">
-                <div className="aspect-[16/10] rounded-xl overflow-hidden border border-slate-200">
+                <div className="aspect-[3/2] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
                   <SafeImage
                     src={IMAGES.clientExteriorDay}
                     alt="Span Inn & Suites by Alivaa front elevation with paved courtyard, garden lawn, and pine-forested Himalayan mountains behind"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-contain"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="aspect-[4/3] rounded-xl overflow-hidden border border-slate-200">
+                  <div className="aspect-[3/2] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
                     <SafeImage
                       src={IMAGES.clientExteriorNight}
                       alt="Illuminated twilight view of Span Inn & Suites by Alivaa stone facade and entrance lobby"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain"
                     />
                   </div>
-                  <div className="aspect-[4/3] rounded-xl overflow-hidden border border-slate-200">
+                  <div className="aspect-[3/2] rounded-xl overflow-hidden border border-slate-200 bg-pine-950">
                     <SafeImage
                       src={IMAGES.clientExteriorDrone}
                       alt="Aerial drone view of Span Inn & Suites by Alivaa along the National Highway surrounded by Himalayan mountains"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain"
                     />
                   </div>
                 </div>

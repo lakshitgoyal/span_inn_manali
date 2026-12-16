@@ -6,6 +6,7 @@ import {
   Compass,
   CupSoda,
   Mountain,
+  PlugZap,
   Shirt,
   Sparkles,
   Tv,
@@ -32,6 +33,7 @@ interface FacilitiesPageProps {
 const FACILITY_ICONS: Record<FacilityIconKey, typeof Wifi> = {
   wifi: Wifi,
   parking: Car,
+  evCharging: PlugZap,
   restaurant: UtensilsCrossed,
   bar: Wine,
   minibar: CupSoda,
@@ -69,7 +71,7 @@ export function FacilitiesPage({
         </div>
       </section>
 
-      {/* 14 Official Facility Icon Tiles */}
+      {/* 15 Official Facility Icon Tiles */}
       <section className="py-14 sm:py-20 bg-snow-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-2xl">
@@ -123,11 +125,11 @@ export function FacilitiesPage({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <figure className="bg-snow-50 rounded-xl border border-slate-200 overflow-hidden">
-              <div className="aspect-[4/3] overflow-hidden">
+              <div className="aspect-[3/2] overflow-hidden bg-slate-100">
                 <SafeImage
                   src={IMAGES.clientReception}
                   alt="Span Inn & Suites by Alivaa reception desk with backlit onyx-effect counter, warm timber panelling, and elevator access"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
               </div>
               <figcaption className="p-4">
@@ -141,11 +143,11 @@ export function FacilitiesPage({
             </figure>
 
             <figure className="bg-snow-50 rounded-xl border border-slate-200 overflow-hidden">
-              <div className="aspect-[4/3] overflow-hidden">
+              <div className="aspect-[3/2] overflow-hidden bg-slate-100">
                 <SafeImage
                   src={IMAGES.clientLobbyLounge}
                   alt="Span Inn & Suites by Alivaa main lobby lounge with green armchairs and sofas, coffee tables, and framed artwork"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
               </div>
               <figcaption className="p-4">
@@ -159,11 +161,11 @@ export function FacilitiesPage({
             </figure>
 
             <figure className="bg-snow-50 rounded-xl border border-slate-200 overflow-hidden">
-              <div className="aspect-[4/3] overflow-hidden">
+              <div className="aspect-[3/2] overflow-hidden bg-slate-100">
                 <SafeImage
                   src={IMAGES.clientLobbyEntrance}
                   alt="Span Inn & Suites by Alivaa entrance lobby looking towards the glass main doors and lounge seating areas"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
               </div>
               <figcaption className="p-4">
@@ -202,11 +204,11 @@ export function FacilitiesPage({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <figure className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-              <div className="aspect-[4/3] overflow-hidden">
+              <div className="aspect-[3/2] overflow-hidden bg-slate-100">
                 <SafeImage
                   src={IMAGES.clientGymWide}
                   alt="Span Inn & Suites by Alivaa on-site gym with barbell bench press, weight racks, and treadmill"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
               </div>
               <figcaption className="p-4">
@@ -220,11 +222,11 @@ export function FacilitiesPage({
             </figure>
 
             <figure className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-              <div className="aspect-[4/3] overflow-hidden">
+              <div className="aspect-[3/2] overflow-hidden bg-slate-100">
                 <SafeImage
                   src={IMAGES.clientGymCardio}
                   alt="Span Inn & Suites by Alivaa gym cardio zone with treadmill and multi-station strength machine"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
               </div>
               <figcaption className="p-4">
@@ -238,11 +240,11 @@ export function FacilitiesPage({
             </figure>
 
             <figure className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-              <div className="aspect-[4/3] overflow-hidden">
+              <div className="aspect-[3/2] overflow-hidden bg-slate-100">
                 <SafeImage
                   src={IMAGES.clientTableTennis}
                   alt="Span Inn & Suites by Alivaa dedicated indoor Table Tennis Room with full-size blue table"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
               </div>
               <figcaption className="p-4">

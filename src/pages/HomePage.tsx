@@ -76,14 +76,14 @@ export function HomePage({
 
   return (
     <div>
-      {/* Full-Width Hero Slider */}
+      {/* Full-Width Bright Hero Slider (Uncropped) */}
       <section
         aria-label="Featured property gallery slider"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
-        className="relative min-h-[72vh] lg:min-h-[78vh] flex items-end bg-pine-950 overflow-hidden"
+        className="relative bg-pine-950 overflow-hidden"
       >
-        <div className="absolute inset-0">
+        <div className="relative aspect-[3/2] md:aspect-auto md:min-h-[72vh] lg:min-h-[80vh] w-full overflow-hidden">
           {HERO_SLIDES.map((slide, idx) => (
             <div
               key={slide.id}
@@ -92,85 +92,165 @@ export function HomePage({
                 idx === slideIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'
               }`}
             >
+              {/* Soft ambient fill for wider screens behind the crisp uncropped photo */}
+              <img
+                src={slide.src}
+                alt=""
+                aria-hidden="true"
+                className="hidden md:block absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-55 brightness-110 saturate-125 pointer-events-none"
+              />
               <SafeImage
                 src={slide.src}
                 alt={slide.alt}
                 priority={idx === 0}
-                className="w-full h-full object-cover object-center"
+                className="relative z-[1] w-full h-full object-contain brightness-[1.08] contrast-[1.07] saturate-[1.18]"
               />
             </div>
           ))}
+
+          {/* Bottom-only scrim on desktop so upper sky, mountains, and facade stay bright */}
           <div
-            className="absolute inset-0 bg-gradient-to-t from-pine-950/92 via-pine-950/48 to-pine-950/25"
+            className="hidden md:block absolute inset-x-0 bottom-0 h-[52%] z-[2] bg-gradient-to-t from-black/82 via-black/38 to-transparent pointer-events-none"
             aria-hidden="true"
           />
-        </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 pb-12 sm:pb-16">
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
-            <div className="max-w-2xl space-y-4">
-              <p className="text-sm font-medium text-saffron-100 tracking-wide">
-                Span Inn &amp; Suites by Alivaa · National Highway, Manali
-              </p>
-              <h1 className="font-serif text-[clamp(2.5rem,5vw,4rem)] font-semibold leading-[1.08] tracking-tight text-white">
-                Find Your Stay.
-              </h1>
-              <p className="text-base sm:text-lg text-slate-100/95 leading-relaxed max-w-xl">
-                Where comfort meets the charm of the mountains. 34 centrally heated and
-                air-conditioned rooms and suites approximately 11 km from the heart of Manali.
-              </p>
-              <div className="pt-2">
-                <DirectBookingActions
-                  variant="saffron"
-                  showPaymentNote
-                  onOpenWhatsAppPanel={onOpenWhatsAppPanel}
-                  onCheckAvailability={() =>
-                    onOpenBookingEnquiry({ checkIn, checkOut, adults: guests })
-                  }
-                />
-              </div>
-            </div>
-
-            {/* Slider Controls */}
-            <div className="flex flex-col sm:flex-row lg:flex-col sm:items-center lg:items-end gap-3 shrink-0">
-              <p className="text-xs text-white/85 bg-slate-950/55 backdrop-blur-xs px-3 py-1.5 rounded-lg max-w-xs lg:text-right">
-                {activeSlide.caption}
-              </p>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={handlePrevSlide}
-                  aria-label="Previous slide"
-                  className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-slate-950/60 hover:bg-slate-950/85 text-white border border-white/20 transition-colors cursor-pointer"
-                >
-                  <ChevronLeft className="w-5 h-5" aria-hidden="true" />
-                </button>
-                <div className="flex items-center gap-1.5 px-2" role="tablist" aria-label="Choose slide">
-                  {HERO_SLIDES.map((slide, idx) => (
-                    <button
-                      key={slide.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={idx === slideIndex}
-                      aria-label={`View slide ${idx + 1}`}
-                      onClick={() => setSlideIndex(idx)}
-                      className={`h-2 rounded-full transition-all cursor-pointer ${
-                        idx === slideIndex ? 'w-7 bg-saffron-500' : 'w-2 bg-white/50 hover:bg-white/80'
-                      }`}
+          {/* Desktop Overlay Copy & Controls */}
+          <div className="hidden md:flex absolute inset-0 z-10 items-end">
+            <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-20 pb-10 lg:pb-14">
+              <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+                <div className="max-w-2xl space-y-3.5">
+                  <p className="text-sm font-medium text-[#E5C272] tracking-wide drop-shadow-xs">
+                    Span Inn &amp; Suites by Alivaa · National Highway, Manali
+                  </p>
+                  <h1 className="font-serif text-[clamp(2.5rem,5vw,4rem)] font-semibold leading-[1.08] tracking-tight text-white drop-shadow-sm">
+                    Find Your Stay.
+                  </h1>
+                  <p className="text-base sm:text-lg text-white/95 leading-relaxed max-w-xl drop-shadow-xs">
+                    Where comfort meets the charm of the mountains. 34 centrally heated and
+                    air-conditioned rooms and suites approximately 11 km from the heart of Manali.
+                  </p>
+                  <div className="pt-1.5">
+                    <DirectBookingActions
+                      variant="saffron"
+                      showPaymentNote
+                      onOpenWhatsAppPanel={onOpenWhatsAppPanel}
+                      onCheckAvailability={() =>
+                        onOpenBookingEnquiry({ checkIn, checkOut, adults: guests })
+                      }
                     />
-                  ))}
+                  </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={handleNextSlide}
-                  aria-label="Next slide"
-                  className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-slate-950/60 hover:bg-slate-950/85 text-white border border-white/20 transition-colors cursor-pointer"
-                >
-                  <ChevronRight className="w-5 h-5" aria-hidden="true" />
-                </button>
+
+                {/* Slider Controls */}
+                <div className="flex flex-col items-end gap-3 shrink-0">
+                  <p className="text-xs text-white/95 bg-black/60 backdrop-blur-xs px-3 py-1.5 rounded-lg max-w-xs text-right border border-white/15">
+                    {activeSlide.caption}
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handlePrevSlide}
+                      aria-label="Previous slide"
+                      className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-black/60 hover:bg-black/85 text-white border border-white/25 transition-colors cursor-pointer"
+                    >
+                      <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+                    </button>
+                    <div
+                      className="flex items-center gap-1.5 px-2"
+                      role="tablist"
+                      aria-label="Choose slide"
+                    >
+                      {HERO_SLIDES.map((slide, idx) => (
+                        <button
+                          key={slide.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={idx === slideIndex}
+                          aria-label={`View slide ${idx + 1}`}
+                          onClick={() => setSlideIndex(idx)}
+                          className={`h-2 rounded-full transition-all cursor-pointer ${
+                            idx === slideIndex
+                              ? 'w-7 bg-[#D4AF5A]'
+                              : 'w-2 bg-white/55 hover:bg-white/85'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleNextSlide}
+                      aria-label="Next slide"
+                      className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-black/60 hover:bg-black/85 text-white border border-white/25 transition-colors cursor-pointer"
+                    >
+                      <ChevronRight className="w-5 h-5" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+
+          {/* Mobile Slide Arrows (keeps mobile photo completely clean & uncropped) */}
+          <button
+            type="button"
+            onClick={handlePrevSlide}
+            aria-label="Previous slide"
+            className="md:hidden absolute left-2.5 top-1/2 -translate-y-1/2 z-10 inline-flex items-center justify-center w-9 h-9 rounded-full bg-black/55 text-white border border-white/25 cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={handleNextSlide}
+            aria-label="Next slide"
+            className="md:hidden absolute right-2.5 top-1/2 -translate-y-1/2 z-10 inline-flex items-center justify-center w-9 h-9 rounded-full bg-black/55 text-white border border-white/25 cursor-pointer"
+          >
+            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        {/* Mobile Hero Copy & Controls Below Uncropped Banner */}
+        <div className="md:hidden px-4 py-6 space-y-4 bg-pine-950 text-white">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs text-slate-300 truncate">{activeSlide.caption}</p>
+            <div className="flex items-center gap-1.5 shrink-0" role="tablist" aria-label="Choose slide">
+              {HERO_SLIDES.map((slide, idx) => (
+                <button
+                  key={`mobile-${slide.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === slideIndex}
+                  aria-label={`View slide ${idx + 1}`}
+                  onClick={() => setSlideIndex(idx)}
+                  className={`h-2 rounded-full transition-all cursor-pointer ${
+                    idx === slideIndex ? 'w-6 bg-[#D4AF5A]' : 'w-2 bg-white/45'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-2.5">
+            <p className="text-xs font-medium text-[#E5C272] tracking-wide">
+              Span Inn &amp; Suites by Alivaa · National Highway, Manali
+            </p>
+            <h1 className="font-serif text-4xl font-semibold leading-tight text-white">
+              Find Your Stay.
+            </h1>
+            <p className="text-sm text-slate-200 leading-relaxed">
+              Where comfort meets the charm of the mountains. 34 centrally heated and
+              air-conditioned rooms and suites approximately 11 km from the heart of Manali.
+            </p>
+          </div>
+
+          <DirectBookingActions
+            variant="saffron"
+            showPaymentNote
+            onOpenWhatsAppPanel={onOpenWhatsAppPanel}
+            onCheckAvailability={() =>
+              onOpenBookingEnquiry({ checkIn, checkOut, adults: guests })
+            }
+          />
         </div>
       </section>
 
@@ -327,12 +407,12 @@ export function HomePage({
                 <button
                   type="button"
                   onClick={() => onNavigate('rooms')}
-                  className="aspect-[4/3] w-full overflow-hidden text-left cursor-pointer"
+                  className="aspect-[3/2] w-full overflow-hidden bg-slate-100 text-left cursor-pointer"
                 >
                   <SafeImage
                     src={room.image}
                     alt={room.imageAlt}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </button>
                 <div className="p-5 flex flex-col flex-1 justify-between gap-4">
@@ -412,19 +492,19 @@ export function HomePage({
               </div>
             </div>
 
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="h-64 sm:h-full min-h-[260px] rounded-xl overflow-hidden border border-slate-200">
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+              <div className="aspect-[3/2] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
                 <SafeImage
                   src={IMAGES.clientReception}
                   alt="Span Inn & Suites by Alivaa reception desk with warm timber panelling, backlit counter, and elevator access"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
               </div>
-              <div className="h-64 sm:h-full min-h-[260px] rounded-xl overflow-hidden border border-slate-200">
+              <div className="aspect-[3/2] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
                 <SafeImage
                   src={IMAGES.clientLobbyLounge}
                   alt="Span Inn & Suites by Alivaa bright lobby lounge with contemporary seating, framed artwork, and marble flooring"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
               </div>
             </div>

@@ -11,7 +11,7 @@ interface SafeImageProps {
 export function SafeImage({
   src,
   alt,
-  className = 'w-full h-full object-cover',
+  className = 'w-full h-full object-contain',
   priority = false,
 }: SafeImageProps) {
   const [hasError, setHasError] = useState(false);
@@ -31,7 +31,7 @@ export function SafeImage({
   }
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-pine-950/10">
+    <div className="relative w-full h-full overflow-hidden">
       <img
         src={src}
         alt={alt}

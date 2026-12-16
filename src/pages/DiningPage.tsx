@@ -53,11 +53,11 @@ export function DiningPage({ onOpenWhatsAppPanel, onOpenBookingEnquiry }: Dining
             return (
               <article className="bg-white rounded-xl border border-slate-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
                 <div className="lg:col-span-6 flex flex-col bg-snow-50">
-                  <div className="flex-1 min-h-[260px] sm:min-h-[340px] overflow-hidden">
+                  <div className="aspect-[3/2] w-full overflow-hidden bg-slate-100">
                     <SafeImage
                       src={displaySrc}
                       alt={displayAlt}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain"
                     />
                   </div>
                   {photos.length > 1 && (
@@ -90,7 +90,7 @@ export function DiningPage({ onOpenWhatsAppPanel, onOpenBookingEnquiry }: Dining
                               alt=""
                               aria-hidden="true"
                               loading="lazy"
-                              className="w-10 h-7 rounded object-cover shrink-0"
+                              className="w-11 h-8 rounded bg-slate-100 object-contain shrink-0"
                             />
                             <span className="whitespace-nowrap">{photo.label}</span>
                           </button>

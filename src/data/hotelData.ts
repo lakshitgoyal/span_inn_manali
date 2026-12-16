@@ -108,7 +108,7 @@ export const PAGE_SEO: Record<PageId, PageSeoMeta> = {
   facilities: {
     title: 'Facilities & Amenities | Span Inn & Suites by Alivaa, Manali',
     description:
-      'Free Wi-Fi, car parking, multi-cuisine restaurant, bar, rooftop cafe, elevator, travel desk, gym, and indoor table tennis at Span Inn & Suites, Manali.',
+      'Free Wi-Fi, car parking, Adani EV charging station, multi-cuisine restaurant, bar, rooftop cafe, elevator, travel desk, gym, and indoor table tennis at Span Inn & Suites, Manali.',
     ogTitle: 'Facilities – Span Inn & Suites by Alivaa, Manali',
     ogDescription:
       'Modern year-round mountain amenities including central heating & AC, elevator, express check-in, gym, and rooftop cafe.',
@@ -646,6 +646,7 @@ export const DINING_VENUES: DiningVenue[] = [
 export type FacilityIconKey =
   | 'wifi'
   | 'parking'
+  | 'evCharging'
   | 'restaurant'
   | 'bar'
   | 'minibar'
@@ -668,6 +669,7 @@ export interface FacilityTileItem {
 export const FACILITIES_TILES: FacilityTileItem[] = [
   { id: 'wifi', label: 'Free Wi-Fi', icon: 'wifi' },
   { id: 'parking', label: 'Free Car Parking', icon: 'parking' },
+  { id: 'ev-charging', label: 'Adani EV Charging Station', icon: 'evCharging' },
   { id: 'restaurant', label: 'Multi-Cuisine Restaurant', icon: 'restaurant' },
   { id: 'bar', label: 'Bar', icon: 'bar' },
   { id: 'minibar', label: 'In-Room Mini Bar', icon: 'minibar' },

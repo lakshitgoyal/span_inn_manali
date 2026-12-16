@@ -35,7 +35,7 @@ export function FloatingWhatsApp({
                 <p className="font-serif text-sm font-semibold text-pine-950">
                   WhatsApp Reservations
                 </p>
-                <p className="text-xs text-slate-600 tabular-nums">{CONTACT_INFO.whatsappNumber}</p>
+                <p className="text-xs text-slate-600">Direct Reservations Desk</p>
               </div>
             </div>
             <button

@@ -16,9 +16,11 @@ import {
   buildWhatsAppHref,
   CONTACT_INFO,
   isConfiguredUrl,
+  SOCIAL_ACCOUNTS,
 } from '../data/hotelData';
-import { WhatsAppBrandIcon } from '../components/BrandIcons';
+import { InstagramBrandIcon, WhatsAppBrandIcon } from '../components/BrandIcons';
 import { DirectBookingActions } from '../components/DirectBookingActions';
+import { InstagramQrCode } from '../components/InstagramQrCode';
 import { LocationMap } from '../components/LocationMap';
 import { AvailabilityDraft } from './HomePage';
 
@@ -378,6 +380,9 @@ export function ContactPage({
   };
 
   const liveWhatsAppHref = buildWhatsAppHref();
+  const instagramUrl =
+    SOCIAL_ACCOUNTS.find((account) => account.id === 'instagram')?.url ??
+    'https://www.instagram.com/spaninnmanali/';
   const parsedChildrenCount = Math.max(
     0,
     Math.min(15, Number(form.childrenCount || 0) || 0)
@@ -430,61 +435,82 @@ export function ContactPage({
                   </h2>
                 </div>
 
-                <div className="space-y-3">
-                  <a
-                    href={CONTACT_INFO.phonePrimaryHref}
-                    className="w-full inline-flex items-center justify-between gap-3 px-4 py-3 text-sm font-medium text-white bg-saffron-600 hover:bg-saffron-700 rounded-lg transition-colors min-h-[46px]"
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      <span>Call Now</span>
-                    </span>
-                    <span className="font-semibold tabular-nums">{CONTACT_INFO.phonePrimary}</span>
-                  </a>
-
-                  <a
-                    href={CONTACT_INFO.phoneSecondaryHref}
-                    className="w-full inline-flex items-center justify-between gap-3 px-4 py-3 text-sm font-medium text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg transition-colors min-h-[46px]"
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      <Phone className="w-4 h-4 text-saffron-100 shrink-0" aria-hidden="true" />
-                      <span>Call Now</span>
-                    </span>
-                    <span className="font-semibold tabular-nums">
-                      {CONTACT_INFO.phoneSecondary}
-                    </span>
-                  </a>
-
-                  {liveWhatsAppHref ? (
+                <div className="flex flex-col md:flex-row md:items-center gap-5">
+                  <div className="flex-1 min-w-0 space-y-3">
                     <a
-                      href={liveWhatsAppHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-between gap-3 px-4 py-3 text-sm font-medium text-white bg-[#1F7A4C] hover:bg-[#18633D] rounded-lg transition-colors min-h-[46px]"
+                      href={CONTACT_INFO.phonePrimaryHref}
+                      className="w-full inline-flex items-center justify-between gap-2.5 px-4 py-3 text-sm font-medium text-white bg-saffron-600 hover:bg-saffron-700 rounded-lg transition-colors min-h-[46px]"
                     >
-                      <span className="inline-flex items-center gap-2">
-                        <WhatsAppBrandIcon className="w-4 h-4 shrink-0" />
-                        <span>WhatsApp</span>
+                      <span className="inline-flex items-center gap-2 shrink-0">
+                        <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>Call Now</span>
                       </span>
-                      <span className="font-semibold tabular-nums">
-                        {CONTACT_INFO.whatsappNumber}
+                      <span className="font-semibold tabular-nums whitespace-nowrap">
+                        {CONTACT_INFO.phonePrimary}
                       </span>
                     </a>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => onOpenWhatsAppPanel(CONTACT_INFO.whatsappDefaultMessage)}
-                      className="w-full inline-flex items-center justify-between gap-3 px-4 py-3 text-sm font-medium text-white bg-[#1F7A4C] hover:bg-[#18633D] rounded-lg transition-colors cursor-pointer min-h-[46px]"
+
+                    <a
+                      href={CONTACT_INFO.phoneSecondaryHref}
+                      className="w-full inline-flex items-center justify-between gap-2.5 px-4 py-3 text-sm font-medium text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg transition-colors min-h-[46px]"
                     >
-                      <span className="inline-flex items-center gap-2">
-                        <WhatsAppBrandIcon className="w-4 h-4 shrink-0" />
-                        <span>WhatsApp</span>
+                      <span className="inline-flex items-center gap-2 shrink-0">
+                        <Phone className="w-4 h-4 text-saffron-100 shrink-0" aria-hidden="true" />
+                        <span>Call Now</span>
                       </span>
-                      <span className="text-xs font-medium text-white/90">
-                        {CONTACT_INFO.whatsappNumber}
+                      <span className="font-semibold tabular-nums whitespace-nowrap">
+                        {CONTACT_INFO.phoneSecondary}
                       </span>
-                    </button>
-                  )}
+                    </a>
+
+                    {liveWhatsAppHref ? (
+                      <a
+                        href={liveWhatsAppHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full inline-flex items-center justify-between gap-2.5 px-4 py-3 text-sm font-medium text-white bg-[#1F7A4C] hover:bg-[#18633D] rounded-lg transition-colors min-h-[46px]"
+                      >
+                        <span className="inline-flex items-center gap-2 shrink-0">
+                          <WhatsAppBrandIcon className="w-4 h-4 shrink-0" />
+                          <span>WhatsApp</span>
+                        </span>
+                        <span className="font-semibold tabular-nums whitespace-nowrap">
+                          {CONTACT_INFO.whatsappNumber}
+                        </span>
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => onOpenWhatsAppPanel(CONTACT_INFO.whatsappDefaultMessage)}
+                        className="w-full inline-flex items-center justify-between gap-2.5 px-4 py-3 text-sm font-medium text-white bg-[#1F7A4C] hover:bg-[#18633D] rounded-lg transition-colors cursor-pointer min-h-[46px]"
+                      >
+                        <span className="inline-flex items-center gap-2 shrink-0">
+                          <WhatsAppBrandIcon className="w-4 h-4 shrink-0" />
+                          <span>WhatsApp</span>
+                        </span>
+                        <span className="text-xs font-medium text-white/90">
+                          Message Us
+                        </span>
+                      </button>
+                    )}
+
+                    {/* Mobile-only clickable Instagram link (QR shown beside buttons on desktop) */}
+                    <a
+                      href={instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="md:hidden w-full inline-flex items-center justify-between gap-2.5 px-4 py-3 text-sm font-medium text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg transition-colors min-h-[46px]"
+                    >
+                      <span className="inline-flex items-center gap-2 shrink-0">
+                        <InstagramBrandIcon className="w-4 h-4 text-saffron-100 shrink-0" />
+                        <span>Follow on Instagram</span>
+                      </span>
+                      <span className="text-xs font-medium text-slate-200">@spaninnmanali</span>
+                    </a>
+                  </div>
+
+                  {/* Desktop-only Instagram QR code beside Call Now & WhatsApp */}
+                  <InstagramQrCode theme="dark" />
                 </div>
 
                 <p className="text-xs font-medium text-saffron-100 pt-1">
@@ -556,48 +582,40 @@ export function ContactPage({
                             {CONTACT_INFO.email}
                           </a>
                         </div>
-                        <p className="text-xs text-slate-500 break-normal">
-                          Enquiries dispatch: {CONTACT_INFO.bookingContactEmail} · Backup:{' '}
-                          {CONTACT_INFO.backupBookingEmail}
-                        </p>
-                      </dd>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3.5">
-                    <Globe
-                      className="w-5 h-5 text-saffron-600 shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <dt className="font-semibold text-slate-900">Website &amp; 3D Valley Map</dt>
-                      <dd className="text-slate-600 mt-1 space-y-1.5">
-                        <div>
-                          <a
-                            href={CONTACT_INFO.websiteHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="hover:text-pine-900 underline-offset-2 hover:underline"
-                          >
-                            {CONTACT_INFO.websiteDisplay}
-                          </a>
-                        </div>
-                        {isConfiguredUrl(CONTACT_INFO.googleEarthHref) && (
-                          <div>
-                            <a
-                              href={CONTACT_INFO.googleEarthHref}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 font-medium text-pine-900 hover:text-saffron-700 underline-offset-2 hover:underline"
-                            >
-                              <span>Open Google Earth 3D Project</span>
-                              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                            </a>
-                          </div>
+                        {CONTACT_INFO.bookingContactEmail.includes('@') && (
+                          <p className="text-xs text-slate-500 break-normal">
+                            Bookings: {CONTACT_INFO.bookingContactEmail}
+                            {CONTACT_INFO.backupBookingEmail.includes('@')
+                              ? ` · Backup: ${CONTACT_INFO.backupBookingEmail}`
+                              : ''}
+                          </p>
                         )}
                       </dd>
                     </div>
                   </div>
+
+                  {isConfiguredUrl(CONTACT_INFO.googleEarthHref) && (
+                    <div className="flex items-start gap-3.5">
+                      <Globe
+                        className="w-5 h-5 text-saffron-600 shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <div>
+                        <dt className="font-semibold text-slate-900">3D Valley Map</dt>
+                        <dd className="text-slate-600 mt-1">
+                          <a
+                            href={CONTACT_INFO.googleEarthHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 font-medium text-pine-900 hover:text-saffron-700 underline-offset-2 hover:underline"
+                          >
+                            <span>Open Google Earth 3D Project</span>
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          </a>
+                        </dd>
+                      </div>
+                    </div>
+                  )}
 
                   <div className="flex items-start gap-3.5">
                     <Clock

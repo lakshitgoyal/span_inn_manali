@@ -48,8 +48,8 @@ export const IMAGES = {
 } as const;
 
 export const CLIENT_BRAND_ASSETS = {
-  // Replace with the supplied hotel logo image path (e.g. '/assets/aistudio/logo.png') once provided by the client.
-  logoFile: '[hotel logo file]',
+  logoFile: '/assets/aistudio/WhatsApp_Image_2026-12-16_at_12.19.27_6920d84c.jpeg',
+  instagramQrFile: '/assets/aistudio/WhatsApp_Image_2026-12-16_at_11.39.52_a3d5b22d.jpeg',
 } as const;
 
 export interface SocialAccount {
@@ -59,7 +59,7 @@ export interface SocialAccount {
 }
 
 export const SOCIAL_ACCOUNTS: SocialAccount[] = [
-  { id: 'instagram', name: 'Instagram', url: '[official Instagram URL]' },
+  { id: 'instagram', name: 'Instagram', url: 'https://www.instagram.com/spaninnmanali/' },
   { id: 'facebook', name: 'Facebook', url: '[official Facebook URL]' },
   { id: 'youtube', name: 'YouTube', url: '[official YouTube URL]' },
 ];

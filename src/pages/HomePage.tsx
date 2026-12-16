@@ -2,16 +2,17 @@ import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   Calendar,
+  CalendarCheck2,
   ChevronLeft,
   ChevronRight,
   Maximize2,
   Phone,
-  PhoneCall,
   Thermometer,
   Users,
   UtensilsCrossed,
 } from 'lucide-react';
 import {
+  buildWhatsAppHref,
   CONTACT_INFO,
   DINING_VENUES,
   HERO_SLIDES,
@@ -20,27 +21,37 @@ import {
   PageId,
   ROOM_CATEGORIES,
 } from '../data/hotelData';
-import { CallToBookAction } from '../components/CallToBookAction';
+import { WhatsAppBrandIcon } from '../components/BrandIcons';
+import { DirectBookingActions } from '../components/DirectBookingActions';
 import { SafeImage } from '../components/SafeImage';
 
 export interface AvailabilityDraft {
-  checkIn: string;
-  checkOut: string;
-  guests: string;
+  checkIn?: string;
+  checkOut?: string;
+  adults?: string;
+  roomRequirement?: 'Deluxe' | 'Premier' | 'Junior Family Suite' | 'Executive Family Suite' | 'Not sure';
+  specialRequests?: string;
 }
 
 interface HomePageProps {
   onNavigate: (page: PageId) => void;
-  onRequestCallback: (draft: AvailabilityDraft) => void;
+  onOpenBookingEnquiry: (draft?: AvailabilityDraft) => void;
+  onOpenWhatsAppPanel: (message?: string) => void;
 }
 
-export function HomePage({ onNavigate, onRequestCallback }: HomePageProps) {
+export function HomePage({
+  onNavigate,
+  onOpenBookingEnquiry,
+  onOpenWhatsAppPanel,
+}: HomePageProps) {
   const [slideIndex, setSlideIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
   const [checkIn, setCheckIn] = useState('');
   const [checkOut, setCheckOut] = useState('');
   const [guests, setGuests] = useState('2');
+
+  const whatsappHref = buildWhatsAppHref();
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -109,7 +120,14 @@ export function HomePage({ onNavigate, onRequestCallback }: HomePageProps) {
                 air-conditioned rooms and suites approximately 11 km from the heart of Manali.
               </p>
               <div className="pt-2">
-                <CallToBookAction variant="saffron" showBothNumbers showPaymentNote />
+                <DirectBookingActions
+                  variant="saffron"
+                  showPaymentNote
+                  onOpenWhatsAppPanel={onOpenWhatsAppPanel}
+                  onCheckAvailability={() =>
+                    onOpenBookingEnquiry({ checkIn, checkOut, adults: guests })
+                  }
+                />
               </div>
             </div>
 
@@ -156,10 +174,10 @@ export function HomePage({ onNavigate, onRequestCallback }: HomePageProps) {
         </div>
       </section>
 
-      {/* Check Availability Bar (Phone-Only Booking + Optional Request a Callback) */}
+      {/* Check Availability Bar */}
       <section aria-labelledby="check-availability-heading" className="bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-5">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1">
               <div>
                 <label
@@ -202,7 +220,7 @@ export function HomePage({ onNavigate, onRequestCallback }: HomePageProps) {
                   className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 mb-1.5"
                 >
                   <Users className="w-3.5 h-3.5 text-saffron-600" aria-hidden="true" />
-                  <span>Number of Guests</span>
+                  <span>Adults</span>
                 </label>
                 <input
                   id="home-guests"
@@ -216,33 +234,65 @@ export function HomePage({ onNavigate, onRequestCallback }: HomePageProps) {
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3 shrink-0">
-              <a
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
                 id="check-availability-heading"
+                type="button"
+                onClick={() => onOpenBookingEnquiry({ checkIn, checkOut, adults: guests })}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-saffron-600 hover:bg-saffron-700 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[44px]"
+              >
+                <CalendarCheck2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Check Availability &amp; Best Direct Rates</span>
+              </button>
+
+              <a
                 href={CONTACT_INFO.phonePrimaryHref}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium text-white bg-pine-900 hover:bg-pine-800 rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-white bg-pine-900 hover:bg-pine-800 rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
               >
                 <Phone className="w-4 h-4 text-saffron-100 shrink-0" aria-hidden="true" />
-                <span>Call to Check Availability</span>
-                <span className="text-saffron-100 tabular-nums border-l border-white/20 pl-2">
-                  {CONTACT_INFO.phonePrimary}
-                </span>
+                <span>Call Now</span>
               </a>
 
-              <button
-                type="button"
-                onClick={() => onRequestCallback({ checkIn, checkOut, guests })}
-                className="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-pine-950 border border-slate-300 bg-white hover:bg-snow-100 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[44px]"
-              >
-                <PhoneCall className="w-4 h-4 text-pine-800 shrink-0" aria-hidden="true" />
-                <span>Request a Callback</span>
-              </button>
+              {whatsappHref ? (
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-white bg-[#1F7A4C] hover:bg-[#18633D] rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
+                >
+                  <WhatsAppBrandIcon className="w-4 h-4 shrink-0" />
+                  <span>WhatsApp</span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onOpenWhatsAppPanel()}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium text-white bg-[#1F7A4C] hover:bg-[#18633D] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[44px]"
+                >
+                  <WhatsAppBrandIcon className="w-4 h-4 shrink-0" />
+                  <span>WhatsApp</span>
+                </button>
+              )}
             </div>
           </div>
-          <p className="text-xs text-slate-500 mt-3 tabular-nums">
-            Standard check-in: {CONTACT_INFO.checkInTime} · Standard check-out:{' '}
-            {CONTACT_INFO.checkOutTime} · Bookings by phone only — {CONTACT_INFO.paymentNote}.
-          </p>
+
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 tabular-nums">
+            <p>
+              Standard check-in: {CONTACT_INFO.checkInTime} · Standard check-out:{' '}
+              {CONTACT_INFO.checkOutTime} · Bookings completed by phone or WhatsApp —{' '}
+              {CONTACT_INFO.paymentNote}.
+            </p>
+            <p className="font-medium text-pine-900">
+              Call:{' '}
+              <a href={CONTACT_INFO.phonePrimaryHref} className="hover:underline">
+                {CONTACT_INFO.phonePrimary}
+              </a>{' '}
+              /{' '}
+              <a href={CONTACT_INFO.phoneSecondaryHref} className="hover:underline">
+                {CONTACT_INFO.phoneSecondary}
+              </a>
+            </p>
+          </div>
         </div>
       </section>
 
@@ -282,7 +332,6 @@ export function HomePage({ onNavigate, onRequestCallback }: HomePageProps) {
                   <SafeImage
                     src={room.image}
                     alt={room.imageAlt}
-                    placeholderLabel={room.isPlaceholderPhoto ? 'Photo placeholder' : undefined}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </button>

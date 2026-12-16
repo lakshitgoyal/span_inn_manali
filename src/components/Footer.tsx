@@ -1,25 +1,29 @@
-import { useState } from 'react';
-import { Facebook, Globe, Instagram, Mail, MapPin, Phone, Youtube } from 'lucide-react';
-import { CONTACT_INFO, NAV_ITEMS, PageId } from '../data/hotelData';
+import { Globe, Mail, MapPin, Phone } from 'lucide-react';
+import {
+  CONTACT_INFO,
+  isConfiguredUrl,
+  NAV_ITEMS,
+  PageId,
+  SOCIAL_ACCOUNTS,
+} from '../data/hotelData';
+import { FacebookBrandIcon, InstagramBrandIcon, YouTubeBrandIcon } from './BrandIcons';
 
 interface FooterProps {
   onNavigate: (page: PageId) => void;
 }
 
+function renderSocialIcon(id: (typeof SOCIAL_ACCOUNTS)[number]['id']) {
+  if (id === 'instagram') return <InstagramBrandIcon className="w-4 h-4 shrink-0" />;
+  if (id === 'facebook') return <FacebookBrandIcon className="w-4 h-4 shrink-0" />;
+  return <YouTubeBrandIcon className="w-4 h-4 shrink-0" />;
+}
+
 export function Footer({ onNavigate }: FooterProps) {
-  const [socialNotice, setSocialNotice] = useState<string | null>(null);
-
-  const handleSocialPlaceholder = (network: string) => {
-    setSocialNotice(
-      `${network} link is a placeholder — official Span Inn & Suites by Alivaa profile URL will be added once confirmed.`
-    );
-  };
-
   return (
     <footer className="bg-pine-950 text-slate-200 border-t border-pine-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16 pb-24 sm:pb-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
-          {/* Hotel Identity */}
+          {/* Hotel Identity & Follow Us */}
           <div className="lg:col-span-4 space-y-4">
             <h2 className="font-serif text-xl font-semibold text-white tracking-wide">
               {CONTACT_INFO.brandFull}
@@ -28,44 +32,40 @@ export function Footer({ onNavigate }: FooterProps) {
               Where comfort meets the charm of the mountains. 34 centrally heated and
               air-conditioned rooms and suites along the National Highway near Manali.
             </p>
-            <p className="text-xs text-slate-400">
-              [Hotel logo — placeholder, to be supplied by client]
-            </p>
-            <div className="pt-2">
-              <p className="text-xs font-medium text-slate-400 mb-3">
-                Follow us (placeholder social links)
-              </p>
-              <div className="flex items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => handleSocialPlaceholder('Instagram')}
-                  aria-label="Instagram (placeholder link)"
-                  className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/15 text-slate-200 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
-                >
-                  <Instagram className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSocialPlaceholder('Facebook')}
-                  aria-label="Facebook (placeholder link)"
-                  className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/15 text-slate-200 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
-                >
-                  <Facebook className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSocialPlaceholder('YouTube')}
-                  aria-label="YouTube (placeholder link)"
-                  className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/15 text-slate-200 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
-                >
-                  <Youtube className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
-              {socialNotice && (
-                <p className="mt-3 text-xs text-saffron-100 bg-white/5 border border-white/10 rounded-lg px-3 py-2 leading-relaxed">
-                  {socialNotice}
-                </p>
-              )}
+
+            <div className="pt-2 space-y-3">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-saffron-100">
+                Follow Us
+              </h3>
+              <ul className="space-y-2 text-xs text-slate-300">
+                {SOCIAL_ACCOUNTS.map((account) => {
+                  const isLive = isConfiguredUrl(account.url);
+                  return (
+                    <li key={account.id}>
+                      <a
+                        href={isLive ? account.url : `#${account.id}`}
+                        target={isLive ? '_blank' : undefined}
+                        rel={isLive ? 'noopener noreferrer' : undefined}
+                        onClick={(e) => {
+                          if (!isLive) {
+                            e.preventDefault();
+                          }
+                        }}
+                        aria-label={`Follow Span Inn & Suites by Alivaa on ${account.name}`}
+                        className="inline-flex items-center gap-2.5 text-slate-200 hover:text-white transition-colors"
+                      >
+                        <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-white/15 bg-white/5 text-white shrink-0">
+                          {renderSocialIcon(account.id)}
+                        </span>
+                        <span className="font-medium text-white">{account.name}</span>
+                        {!isLive && (
+                          <span className="text-slate-400">{account.url}</span>
+                        )}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
           </div>
 
@@ -95,7 +95,7 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* Contact Details */}
           <div className="lg:col-span-5 space-y-4">
             <h3 className="font-serif text-base font-semibold text-white tracking-wide">
-              Contact &amp; Phone Reservations
+              Contact &amp; Direct Reservations
             </h3>
             <ul className="space-y-3.5 text-sm text-slate-300">
               <li className="flex items-start gap-3">
@@ -118,7 +118,9 @@ export function Footer({ onNavigate }: FooterProps) {
                       {CONTACT_INFO.phoneSecondary}
                     </a>
                   </div>
-                  <p className="text-xs text-slate-400 mt-0.5">{CONTACT_INFO.paymentNote}.</p>
+                  <p className="text-xs text-slate-400 mt-0.5">
+                    Phone &amp; WhatsApp bookings · {CONTACT_INFO.paymentNote}.
+                  </p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
@@ -139,7 +141,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <a
                   href={CONTACT_INFO.websiteHref}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="hover:text-white transition-colors"
                 >
                   {CONTACT_INFO.websiteDisplay}

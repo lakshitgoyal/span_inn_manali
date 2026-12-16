@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
-import { CONTACT_INFO, NAV_ITEMS, PageId } from '../data/hotelData';
+import { buildWhatsAppHref, CONTACT_INFO, NAV_ITEMS, PageId } from '../data/hotelData';
+import { WhatsAppBrandIcon } from './BrandIcons';
+import { HotelLogo } from './HotelLogo';
 
 interface NavbarProps {
   currentPage: PageId;
   onNavigate: (page: PageId) => void;
+  onOpenWhatsAppPanel: (message?: string) => void;
 }
 
-export function Navbar({ currentPage, onNavigate }: NavbarProps) {
+export function Navbar({ currentPage, onNavigate, onOpenWhatsAppPanel }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const whatsappHref = buildWhatsAppHref();
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -27,23 +31,23 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        {/* Zone 1: Single-line Brand Wordmark */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        {/* Zone 1: Hotel Logo & Brand */}
         <a
           href="#home"
           onClick={(e) => {
             e.preventDefault();
             handleLinkClick('home');
           }}
-          className="font-serif text-lg font-semibold tracking-tight text-pine-950 whitespace-nowrap shrink-0 hover:text-pine-800 transition-colors"
+          className="shrink-0 hover:opacity-90 transition-opacity"
         >
-          {CONTACT_INFO.brandShort}
+          <HotelLogo placement="header" />
         </a>
 
         {/* Zone 2: Clean single-line 9-link navigation */}
         <nav
           aria-label="Primary navigation"
-          className="hidden xl:flex items-center gap-4 2xl:gap-5 text-[13px] 2xl:text-sm font-medium"
+          className="hidden xl:flex items-center gap-3.5 2xl:gap-5 text-[13px] 2xl:text-sm font-medium"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = currentPage === item.id;
@@ -68,18 +72,41 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           })}
         </nav>
 
-        {/* Zone 3: Call to Book Button Showing Phone Number + Mobile Hamburger */}
+        {/* Zone 3: Call Now & WhatsApp + Mobile Hamburger */}
         <div className="flex items-center gap-2 shrink-0">
           <a
             href={CONTACT_INFO.phonePrimaryHref}
-            className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-[13px] font-medium text-white bg-pine-900 hover:bg-pine-800 rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
+            title={`Call ${CONTACT_INFO.phonePrimary} / ${CONTACT_INFO.phoneSecondary}`}
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-[13px] font-medium text-white bg-pine-900 hover:bg-pine-800 rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
           >
             <Phone className="w-3.5 h-3.5 text-saffron-100 shrink-0" aria-hidden="true" />
-            <span>Call to Book</span>
-            <span className="hidden sm:inline text-saffron-100 tabular-nums border-l border-white/20 pl-2">
+            <span>Call Now</span>
+            <span className="hidden 2xl:inline text-saffron-100 tabular-nums border-l border-white/20 pl-1.5">
               {CONTACT_INFO.phonePrimary}
             </span>
           </a>
+
+          {whatsappHref ? (
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-[13px] font-medium text-white bg-[#1F7A4C] hover:bg-[#18633D] rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
+            >
+              <WhatsAppBrandIcon className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden sm:inline">WhatsApp</span>
+            </a>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onOpenWhatsAppPanel()}
+              aria-label="WhatsApp reservations"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-[13px] font-medium text-white bg-[#1F7A4C] hover:bg-[#18633D] rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[40px] cursor-pointer"
+            >
+              <WhatsAppBrandIcon className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden sm:inline">WhatsApp</span>
+            </button>
+          )}
 
           <button
             type="button"
@@ -131,19 +158,48 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
               );
             })}
           </div>
-          <div className="mt-4 pt-4 border-t border-slate-200 space-y-2 px-3">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm font-semibold text-pine-950 tabular-nums">
-              <a href={CONTACT_INFO.phonePrimaryHref} className="inline-flex items-center gap-2">
-                <Phone className="w-4 h-4 text-saffron-600 shrink-0" aria-hidden="true" />
-                <span>{CONTACT_INFO.phonePrimary}</span>
+          <div className="mt-4 pt-4 border-t border-slate-200 space-y-3 px-3">
+            <div className="flex flex-wrap items-center gap-2.5 text-sm font-semibold text-pine-950 tabular-nums">
+              <a
+                href={CONTACT_INFO.phonePrimaryHref}
+                className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-pine-900 text-white"
+              >
+                <Phone className="w-4 h-4 text-saffron-100 shrink-0" aria-hidden="true" />
+                <span>Call Now: {CONTACT_INFO.phonePrimary}</span>
               </a>
-              <a href={CONTACT_INFO.phoneSecondaryHref} className="inline-flex items-center gap-2">
+              <a
+                href={CONTACT_INFO.phoneSecondaryHref}
+                className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-300 bg-white text-pine-950"
+              >
                 <Phone className="w-4 h-4 text-saffron-600 shrink-0" aria-hidden="true" />
                 <span>{CONTACT_INFO.phoneSecondary}</span>
               </a>
+              {whatsappHref ? (
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#1F7A4C] text-white"
+                >
+                  <WhatsAppBrandIcon className="w-4 h-4 shrink-0" />
+                  <span>WhatsApp</span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenWhatsAppPanel();
+                  }}
+                  className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#1F7A4C] text-white cursor-pointer"
+                >
+                  <WhatsAppBrandIcon className="w-4 h-4 shrink-0" />
+                  <span>WhatsApp</span>
+                </button>
+              )}
             </div>
             <p className="text-xs text-slate-500">
-              Phone bookings only · {CONTACT_INFO.paymentNote}.
+              Completed by phone or WhatsApp · {CONTACT_INFO.paymentNote}.
             </p>
           </div>
         </nav>

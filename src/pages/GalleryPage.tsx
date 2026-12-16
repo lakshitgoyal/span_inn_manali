@@ -17,7 +17,6 @@ const FILTER_OPTIONS: GalleryFilter[] = [
   'Gym & Recreation',
   'Rooms',
   'Facilities',
-  'Activities',
 ];
 
 interface GalleryPageProps {
@@ -90,7 +89,7 @@ export function GalleryPage({ initialCategory = 'All' }: GalleryPageProps) {
             Photo Gallery
           </h1>
           <p className="text-base text-slate-200 mt-4 max-w-2xl leading-relaxed">
-            Browse real property photographs of our hotel exterior, Reception &amp; Lobby, The Gazal
+            Explore real property photographs of our hotel exterior, Reception &amp; Lobby, The Gazal
             Restaurant, all four room and family suite categories, and Gym &amp; Recreation spaces.
           </p>
         </div>
@@ -101,8 +100,7 @@ export function GalleryPage({ initialCategory = 'All' }: GalleryPageProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 pb-8 mb-10 border-b border-slate-200">
             <p className="text-sm text-slate-600 max-w-2xl">
-              Official property photographs are organised under{' '}
-              <strong className="font-semibold text-slate-900">Exterior</strong>,{' '}
+              Browse by category—<strong className="font-semibold text-slate-900">Exterior</strong>,{' '}
               <strong className="font-semibold text-slate-900">Reception &amp; Lobby</strong>,{' '}
               <strong className="font-semibold text-slate-900">Dining</strong>,{' '}
               <strong className="font-semibold text-slate-900">Deluxe Room</strong>,{' '}
@@ -110,7 +108,7 @@ export function GalleryPage({ initialCategory = 'All' }: GalleryPageProps) {
               <strong className="font-semibold text-slate-900">Junior Family Suite</strong>,{' '}
               <strong className="font-semibold text-slate-900">Executive Family Suite</strong>, and{' '}
               <strong className="font-semibold text-slate-900">Gym &amp; Recreation</strong>. Select
-              any image to open the full-size lightbox.
+              any photograph to open the full-size lightbox.
             </p>
 
             <div
@@ -153,7 +151,6 @@ export function GalleryPage({ initialCategory = 'All' }: GalleryPageProps) {
                   <SafeImage
                     src={item.src}
                     alt={item.alt}
-                    placeholderLabel={item.isClientPhoto ? undefined : 'Placeholder'}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                   <span
@@ -165,11 +162,7 @@ export function GalleryPage({ initialCategory = 'All' }: GalleryPageProps) {
                 </button>
                 <figcaption className="p-5 flex-1 flex flex-col justify-between gap-1.5">
                   <div>
-                    <p className="text-xs font-medium text-pine-800">
-                      {item.isClientPhoto
-                        ? `${item.category} · Client photo`
-                        : `${item.category} · Placeholder`}
-                    </p>
+                    <p className="text-xs font-medium text-pine-800">{item.category}</p>
                     <h2 className="font-serif text-lg font-semibold text-pine-950 mt-1">
                       {item.title}
                     </h2>
@@ -201,10 +194,7 @@ export function GalleryPage({ initialCategory = 'All' }: GalleryPageProps) {
                   {activePhoto.title}
                 </p>
                 <p className="text-xs text-slate-300 tabular-nums">
-                  {lightboxIndex + 1} of {visibleItems.length} ·{' '}
-                  {activePhoto.isClientPhoto
-                    ? `${activePhoto.category} · Client photo`
-                    : `${activePhoto.category} · Placeholder`}
+                  {lightboxIndex + 1} of {visibleItems.length} · {activePhoto.category}
                 </p>
               </div>
               <button

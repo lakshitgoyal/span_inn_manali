@@ -19,12 +19,14 @@ import {
   FacilityIconKey,
   IMAGES,
 } from '../data/hotelData';
-import { CallToBookAction } from '../components/CallToBookAction';
+import { DirectBookingActions } from '../components/DirectBookingActions';
 import { SafeImage } from '../components/SafeImage';
 import { GalleryFilter } from './GalleryPage';
 
 interface FacilitiesPageProps {
   onOpenGallery: (category: GalleryFilter) => void;
+  onOpenWhatsAppPanel: (message?: string) => void;
+  onOpenBookingEnquiry: () => void;
 }
 
 const FACILITY_ICONS: Record<FacilityIconKey, typeof Wifi> = {
@@ -44,7 +46,11 @@ const FACILITY_ICONS: Record<FacilityIconKey, typeof Wifi> = {
   travelDesk: Compass,
 };
 
-export function FacilitiesPage({ onOpenGallery }: FacilitiesPageProps) {
+export function FacilitiesPage({
+  onOpenGallery,
+  onOpenWhatsAppPanel,
+  onOpenBookingEnquiry,
+}: FacilitiesPageProps) {
   return (
     <div>
       {/* Page Header */}
@@ -256,11 +262,17 @@ export function FacilitiesPage({ onOpenGallery }: FacilitiesPageProps) {
                 Have a specific requirement for your stay?
               </h3>
               <p className="text-sm text-slate-200">
-                Call our reservations team to check room availability, travel desk services, or
-                express check-in requests.
+                Call or WhatsApp our reservations team to check room availability, travel desk
+                services, or express check-in requests.
               </p>
             </div>
-            <CallToBookAction variant="saffron" compact showBothNumbers showPaymentNote />
+            <DirectBookingActions
+              variant="saffron"
+              compact
+              showPaymentNote
+              onOpenWhatsAppPanel={onOpenWhatsAppPanel}
+              onCheckAvailability={onOpenBookingEnquiry}
+            />
           </div>
         </div>
       </section>

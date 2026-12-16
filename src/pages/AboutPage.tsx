@@ -1,13 +1,20 @@
 import { Building2, ExternalLink, MapPin, Mountain, Thermometer } from 'lucide-react';
 import { ABOUT_US_CONTENT, CONTACT_INFO, IMAGES, PageId } from '../data/hotelData';
-import { CallToBookAction } from '../components/CallToBookAction';
+import { DirectBookingActions } from '../components/DirectBookingActions';
+import { HotelLogo } from '../components/HotelLogo';
 import { SafeImage } from '../components/SafeImage';
 
 interface AboutPageProps {
   onNavigate: (page: PageId) => void;
+  onOpenWhatsAppPanel: (message?: string) => void;
+  onOpenBookingEnquiry: () => void;
 }
 
-export function AboutPage({ onNavigate }: AboutPageProps) {
+export function AboutPage({
+  onNavigate,
+  onOpenWhatsAppPanel,
+  onOpenBookingEnquiry,
+}: AboutPageProps) {
   return (
     <div>
       {/* Page Header */}
@@ -28,6 +35,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Main Verbatim Text Column — Unedited Client Copy */}
             <article className="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-7 sm:p-10 space-y-6">
+              <HotelLogo placement="about" />
+
               <header className="space-y-1.5">
                 <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-pine-950">
                   {ABOUT_US_CONTENT.title}
@@ -64,15 +73,22 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 </p>
               </div>
 
-              <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-                <CallToBookAction variant="pine" showPaymentNote />
-                <button
-                  type="button"
-                  onClick={() => onNavigate('rooms')}
-                  className="px-4 py-2.5 text-sm font-medium text-pine-900 border border-slate-300 hover:bg-snow-100 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-center min-h-[42px]"
-                >
-                  Explore Rooms &amp; Rates
-                </button>
+              <div className="pt-6 border-t border-slate-200 space-y-4">
+                <DirectBookingActions
+                  variant="pine"
+                  showPaymentNote
+                  onOpenWhatsAppPanel={onOpenWhatsAppPanel}
+                  onCheckAvailability={onOpenBookingEnquiry}
+                />
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('rooms')}
+                    className="px-4 py-2.5 text-sm font-medium text-pine-900 border border-slate-300 hover:bg-snow-100 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[42px]"
+                  >
+                    Explore Rooms &amp; Rates
+                  </button>
+                </div>
               </div>
             </article>
 

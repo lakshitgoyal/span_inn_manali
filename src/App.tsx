@@ -4,6 +4,7 @@
  */
 
 import { useCallback, useEffect, useState } from 'react';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { NAV_ITEMS, PAGE_SEO, PageId } from './data/hotelData';
@@ -33,8 +34,11 @@ function setMetaTag(selector: string, attribute: 'content', value: string) {
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageId>(() => getPageFromHash());
-  const [callbackDraft, setCallbackDraft] = useState<AvailabilityDraft | null>(null);
+  const [bookingDraft, setBookingDraft] = useState<AvailabilityDraft | null>(null);
   const [galleryCategory, setGalleryCategory] = useState<GalleryFilter>('All');
+  const [whatsAppPanelOpen, setWhatsAppPanelOpen] = useState(false);
+  const [whatsAppCustomMessage, setWhatsAppCustomMessage] = useState<string | null>(null);
+  const [enquiryFocusTick, setEnquiryFocusTick] = useState(0);
 
   // Sync browser back/forward hash navigation
   useEffect(() => {
@@ -77,13 +81,21 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const handleRequestCallback = useCallback(
-    (draft: AvailabilityDraft) => {
-      setCallbackDraft(draft);
-      navigateTo('contact');
-    },
-    [navigateTo]
-  );
+  const handleOpenBookingEnquiry = useCallback((draft?: AvailabilityDraft) => {
+    if (draft) {
+      setBookingDraft({ ...draft });
+    }
+    setCurrentPage('contact');
+    if (window.location.hash !== '#contact') {
+      window.history.pushState(null, '', '#contact');
+    }
+    setEnquiryFocusTick((prev) => prev + 1);
+  }, []);
+
+  const handleOpenWhatsAppPanel = useCallback((message?: string) => {
+    setWhatsAppCustomMessage(message ?? null);
+    setWhatsAppPanelOpen(true);
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-snow-50 text-slate-800">
@@ -94,25 +106,82 @@ export default function App() {
         Skip to main content
       </a>
 
-      <Navbar currentPage={currentPage} onNavigate={navigateTo} />
+      <Navbar
+        currentPage={currentPage}
+        onNavigate={navigateTo}
+        onOpenWhatsAppPanel={handleOpenWhatsAppPanel}
+      />
 
       <main id="main-content" className="flex-1">
         {currentPage === 'home' && (
-          <HomePage onNavigate={navigateTo} onRequestCallback={handleRequestCallback} />
+          <HomePage
+            onNavigate={navigateTo}
+            onOpenBookingEnquiry={handleOpenBookingEnquiry}
+            onOpenWhatsAppPanel={handleOpenWhatsAppPanel}
+          />
         )}
-        {currentPage === 'about' && <AboutPage onNavigate={navigateTo} />}
+        {currentPage === 'about' && (
+          <AboutPage
+            onNavigate={navigateTo}
+            onOpenWhatsAppPanel={handleOpenWhatsAppPanel}
+            onOpenBookingEnquiry={handleOpenBookingEnquiry}
+          />
+        )}
         {currentPage === 'rooms' && (
-          <RoomsPage onNavigate={navigateTo} onOpenGallery={handleOpenGallery} />
+          <RoomsPage
+            onNavigate={navigateTo}
+            onOpenGallery={handleOpenGallery}
+            onOpenBookingEnquiry={handleOpenBookingEnquiry}
+            onOpenWhatsAppPanel={handleOpenWhatsAppPanel}
+          />
         )}
-        {currentPage === 'packages' && <PackagesPage onNavigate={navigateTo} />}
-        {currentPage === 'dining' && <DiningPage />}
-        {currentPage === 'facilities' && <FacilitiesPage onOpenGallery={handleOpenGallery} />}
+        {currentPage === 'packages' && (
+          <PackagesPage
+            onNavigate={navigateTo}
+            onOpenBookingEnquiry={handleOpenBookingEnquiry}
+            onOpenWhatsAppPanel={handleOpenWhatsAppPanel}
+          />
+        )}
+        {currentPage === 'dining' && (
+          <DiningPage
+            onOpenWhatsAppPanel={handleOpenWhatsAppPanel}
+            onOpenBookingEnquiry={handleOpenBookingEnquiry}
+          />
+        )}
+        {currentPage === 'facilities' && (
+          <FacilitiesPage
+            onOpenGallery={handleOpenGallery}
+            onOpenWhatsAppPanel={handleOpenWhatsAppPanel}
+            onOpenBookingEnquiry={handleOpenBookingEnquiry}
+          />
+        )}
         {currentPage === 'gallery' && <GalleryPage initialCategory={galleryCategory} />}
-        {currentPage === 'policies' && <PoliciesPage />}
-        {currentPage === 'contact' && <ContactPage initialDraft={callbackDraft} />}
+        {currentPage === 'policies' && (
+          <PoliciesPage
+            onOpenWhatsAppPanel={handleOpenWhatsAppPanel}
+            onOpenBookingEnquiry={handleOpenBookingEnquiry}
+          />
+        )}
+        {currentPage === 'contact' && (
+          <ContactPage
+            initialDraft={bookingDraft}
+            onOpenWhatsAppPanel={handleOpenWhatsAppPanel}
+            enquiryFocusTick={enquiryFocusTick}
+          />
+        )}
       </main>
 
       <Footer onNavigate={navigateTo} />
+
+      <FloatingWhatsApp
+        panelOpen={whatsAppPanelOpen}
+        customMessage={whatsAppCustomMessage}
+        onTogglePanel={() => {
+          setWhatsAppCustomMessage(null);
+          setWhatsAppPanelOpen((prev) => !prev);
+        }}
+        onClosePanel={() => setWhatsAppPanelOpen(false)}
+      />
     </div>
   );
 }

@@ -45,21 +45,30 @@ export const IMAGES = {
   clientGymWide: '/assets/aistudio/GYM._30bb1c7a.jpg',
   clientGymCardio: '/assets/aistudio/GYM_0b1a05f1.jpg',
   clientTableTennis: '/assets/aistudio/Table_Tennis_Room_97862505.jpg',
-
-  // Representative placeholder images (clearly marked as placeholders until final client photos arrive)
-  hero: '/src/assets/images/hero_himalayan_manali_1797225264237.jpg',
-  deluxeRoom: '/src/assets/images/room_deluxe_mountain_1797225264864.jpg',
-  familySuite: '/src/assets/images/room_family_suite_1797225266989.jpg',
-  paragliding: '/src/assets/images/activity_paragliding_dobhi_1797225266174.jpg',
-  rafting: '/src/assets/images/activity_rafting_beas_1797225268258.jpg',
-  recreation: '/src/assets/images/facility_recreation_lounge_1797225267481.jpg',
 } as const;
+
+export const CLIENT_BRAND_ASSETS = {
+  // Replace with the supplied hotel logo image path (e.g. '/assets/aistudio/logo.png') once provided by the client.
+  logoFile: '[hotel logo file]',
+} as const;
+
+export interface SocialAccount {
+  id: 'instagram' | 'facebook' | 'youtube';
+  name: string;
+  url: string;
+}
+
+export const SOCIAL_ACCOUNTS: SocialAccount[] = [
+  { id: 'instagram', name: 'Instagram', url: '[official Instagram URL]' },
+  { id: 'facebook', name: 'Facebook', url: '[official Facebook URL]' },
+  { id: 'youtube', name: 'YouTube', url: '[official YouTube URL]' },
+];
 
 export const PAGE_SEO: Record<PageId, PageSeoMeta> = {
   home: {
     title: 'Span Inn & Suites by Alivaa, Manali | Find Your Stay',
     description:
-      'Span Inn & Suites by Alivaa — 34 centrally heated and air-conditioned rooms & suites near Manali on the National Highway. Call +91-78078 81071 to book.',
+      'Span Inn & Suites by Alivaa — 34 centrally heated and air-conditioned rooms & suites near Manali on the National Highway. Call +91 78078 81071 or WhatsApp to book.',
     ogTitle: 'Span Inn & Suites by Alivaa, Manali | Find Your Stay',
     ogDescription:
       'Where comfort meets the charm of the mountains. Explore rooms, seasonal rack rates, couple packages, and dining near Manali.',
@@ -75,15 +84,15 @@ export const PAGE_SEO: Record<PageId, PageSeoMeta> = {
   rooms: {
     title: 'Rooms & Rack Rates | Span Inn & Suites by Alivaa, Manali',
     description:
-      'Explore Deluxe Rooms, Premier Rooms, Junior Family Suites, and Executive Family Suites with Season and Off-Season rack rates. Call to book directly.',
+      'Explore Deluxe Rooms, Premier Rooms, Junior Family Suites, and Executive Family Suites with Season and Off-Season rack rates. Call or WhatsApp to book directly.',
     ogTitle: 'Rooms & Price List – Span Inn & Suites by Alivaa',
     ogDescription:
-      'Spacious 300 to 750 sq ft rooms and family suites in the Kullu Manali Valley. Call +91-78078 81071 or +91-78078 81076 to book.',
+      'Spacious 300 to 750 sq ft rooms and family suites in the Kullu Manali Valley. Call +91 78078 81071 or +91 78078 81076 to book.',
   },
   packages: {
     title: 'Packages & Offers | Span Inn & Suites by Alivaa, Manali',
     description:
-      'View our New Year Special Couple Package and Romantic Volvo Escape to Manali (Off-Season). Call +91-78078 81071 to reserve directly.',
+      'View our New Year Special Couple Package and Romantic Volvo Escape to Manali (Off-Season). Call +91 78078 81071 or WhatsApp to reserve directly.',
     ogTitle: 'Packages & Offers – Span Inn & Suites by Alivaa',
     ogDescription:
       'Welcome 2027 in Style New Year Couple Package (₹20,999) and Romantic Volvo Escape to Manali (₹21,999).',
@@ -121,12 +130,12 @@ export const PAGE_SEO: Record<PageId, PageSeoMeta> = {
       'Clear cancellation schedule, check-in/out timings, child policy, and guest ID requirements.',
   },
   contact: {
-    title: 'Contact & Call to Book | Span Inn & Suites by Alivaa, Manali',
+    title: 'Contact & Direct Reservations | Span Inn & Suites by Alivaa, Manali',
     description:
-      'Call +91-78078 81071 or +91-78078 81076 to book your stay at 15 mile, Badagran Bihal, P.O. Katrain, Manali, Himachal Pradesh.',
+      'Call +91 78078 81071 or +91 78078 81076, message us on WhatsApp, or submit a booking enquiry for Span Inn & Suites by Alivaa, Manali.',
     ogTitle: 'Contact – Span Inn & Suites by Alivaa, Manali',
     ogDescription:
-      'Direct phone bookings only. Payment details are shared on call. Reach us at spaninnmanali@gmail.com or request a callback.',
+      'Direct bookings completed by phone or WhatsApp. Payment details are shared on call. Check availability and best direct rates online.',
   },
 };
 
@@ -147,20 +156,43 @@ export const CONTACT_INFO = {
   brandShort: 'Span Inn & Suites',
   address:
     '15 mile, Badagran Bihal, P.O. Katrain, Manali, opposite Himachal Art & Craft Tourism Village, Himachal Pradesh, India.',
-  phonePrimary: '+91-78078 81071',
+  phonePrimary: '+91 78078 81071',
   phonePrimaryHref: 'tel:+917807881071',
-  phoneSecondary: '+91-78078 81076',
+  phoneSecondary: '+91 78078 81076',
   phoneSecondaryHref: 'tel:+917807881076',
   email: 'spaninnmanali@gmail.com',
+  bookingContactEmail: '[booking contact email]',
+  backupBookingEmail: '[backup email]',
   websiteDisplay: 'www.spaninnmanali.com',
   websiteHref: 'https://www.spaninnmanali.com',
   googleEarthHref:
     'https://earth.google.com/web/data=MicKJQojCiExRHl5c08tYk1IaklfMU9kM2dmbXN5bC1wWFB0Yk9pWU46AwoBMA',
-  whatsappPlaceholder: '[WhatsApp number — placeholder]',
+  whatsappNumber: '[WhatsApp booking number]',
+  whatsappDefaultMessage: "Hello, I'd like to check availability at Span Inn & Suites Manali.",
   checkInTime: '1:00 PM',
   checkOutTime: '11:00 AM',
   paymentNote: 'Payment details are shared on call',
 };
+
+export function hasConfiguredLogo(): boolean {
+  return (
+    CLIENT_BRAND_ASSETS.logoFile.startsWith('/') ||
+    CLIENT_BRAND_ASSETS.logoFile.startsWith('http')
+  );
+}
+
+export function isConfiguredUrl(value: string): boolean {
+  return value.startsWith('http://') || value.startsWith('https://');
+}
+
+export function buildWhatsAppHref(customMessage?: string): string | null {
+  const digits = CONTACT_INFO.whatsappNumber.replace(/[^\d]/g, '');
+  if (digits.length < 8) {
+    return null;
+  }
+  const message = customMessage ?? CONTACT_INFO.whatsappDefaultMessage;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}
 
 export interface HeroSlide {
   id: string;
@@ -547,9 +579,8 @@ export interface DiningVenue {
   subtitle: string;
   description: string;
   highlights: string[];
-  image: string;
-  imageAlt: string;
-  isPlaceholderPhoto: boolean;
+  image?: string;
+  imageAlt?: string;
   photos?: RoomPhoto[];
 }
 
@@ -568,7 +599,6 @@ export const DINING_VENUES: DiningVenue[] = [
     image: IMAGES.clientRestaurantMain,
     imageAlt:
       'The Gazal Restaurant dining hall at Span Inn & Suites by Alivaa with laid timber tables, wooden chairs, warm wood flooring, and framed artwork',
-    isPlaceholderPhoto: false,
     photos: [
       {
         src: IMAGES.clientRestaurantMain,
@@ -598,9 +628,6 @@ export const DINING_VENUES: DiningVenue[] = [
       'Curated cocktails and classic aperitifs',
       'Cosy year-round heated indoor setting',
     ],
-    image: IMAGES.familySuite,
-    imageAlt: 'Placeholder photo representing warm timber interior ambiance for The Bar',
-    isPlaceholderPhoto: true,
   },
   {
     id: 'rooftop-cafe',
@@ -613,9 +640,6 @@ export const DINING_VENUES: DiningVenue[] = [
       'Ideal for quick daytime snacks or evening cocktails',
       'Setting for exclusive rooftop candlelight dinners',
     ],
-    image: IMAGES.hero,
-    imageAlt: 'Placeholder photo representing Himalayan snow-capped views from the Roof Top Cafe',
-    isPlaceholderPhoto: true,
   },
 ];
 
@@ -671,8 +695,7 @@ export interface GalleryItem {
     | 'Executive Family Suite'
     | 'Rooms'
     | 'Gym & Recreation'
-    | 'Facilities'
-    | 'Activities';
+    | 'Facilities';
   isClientPhoto: boolean;
   caption: string;
   src: string;
@@ -949,26 +972,6 @@ export const GALLERY_ITEMS: GalleryItem[] = [
       'Set dining tables overlooking the buffet spread, ready for daily breakfasts, multi-cuisine buffets, and afternoon high tea.',
     src: IMAGES.clientRestaurantDining,
     alt: 'The Gazal Restaurant dining tables set with crockery and placemats looking towards the buffet counter',
-  },
-  {
-    id: 'gal-activity-valley',
-    title: 'Kullu–Manali Valley Adventures (placeholder)',
-    category: 'Activities',
-    isClientPhoto: false,
-    caption:
-      '[Activity photo placeholder — regional Kullu Manali Valley outdoor experiences; final activity details to be confirmed by client.]',
-    src: IMAGES.paragliding,
-    alt: 'Placeholder photo of paragliding above the green Kullu Manali Valley',
-  },
-  {
-    id: 'gal-activity-river',
-    title: 'Beas River Scenery (placeholder)',
-    category: 'Activities',
-    isClientPhoto: false,
-    caption:
-      '[Activity photo placeholder — river views in the Kullu Manali Valley; final activity details to be confirmed by client.]',
-    src: IMAGES.rafting,
-    alt: 'Placeholder photo of white-water rafting along the turquoise Beas River in Himachal Pradesh',
   },
 ];
 

@@ -1,8 +1,16 @@
 import { Baby, Ban, Clock, FileCheck2, ShieldAlert } from 'lucide-react';
 import { CONTACT_INFO, POLICIES_DATA } from '../data/hotelData';
-import { CallToBookAction } from '../components/CallToBookAction';
+import { DirectBookingActions } from '../components/DirectBookingActions';
 
-export function PoliciesPage() {
+interface PoliciesPageProps {
+  onOpenWhatsAppPanel: (message?: string) => void;
+  onOpenBookingEnquiry: () => void;
+}
+
+export function PoliciesPage({
+  onOpenWhatsAppPanel,
+  onOpenBookingEnquiry,
+}: PoliciesPageProps) {
   return (
     <div>
       {/* Page Header */}
@@ -128,10 +136,16 @@ export function PoliciesPage() {
                 Questions about early check-in or booking terms?
               </h2>
               <p className="text-sm text-slate-200">
-                Speak directly with our reservations desk. {CONTACT_INFO.paymentNote}.
+                Speak directly with our reservations desk by phone or WhatsApp.{' '}
+                {CONTACT_INFO.paymentNote}.
               </p>
             </div>
-            <CallToBookAction variant="saffron" compact showBothNumbers />
+            <DirectBookingActions
+              variant="saffron"
+              compact
+              onOpenWhatsAppPanel={onOpenWhatsAppPanel}
+              onCheckAvailability={onOpenBookingEnquiry}
+            />
           </div>
         </div>
       </section>

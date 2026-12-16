@@ -17,7 +17,7 @@ const LANDMARKS: LandmarkInfo[] = [
     label: 'Span Inn & Suites by Alivaa',
     subtitle: '15 mile, Badagran Bihal, P.O. Katrain',
     description:
-      'Situated at an elevation of approximately 4,800 feet along the National Highway. [Exact GPS map coordinates — placeholder, to be embedded once confirmed]',
+      'Situated at an elevation of approximately 4,800 feet along the National Highway with direct road access and on-site parking.',
   },
   {
     id: 'artVillage',
@@ -35,11 +35,11 @@ const LANDMARKS: LandmarkInfo[] = [
   },
 ];
 
-interface MapPlaceholderProps {
+interface LocationMapProps {
   compact?: boolean;
 }
 
-export function MapPlaceholder({ compact = false }: MapPlaceholderProps) {
+export function LocationMap({ compact = false }: LocationMapProps) {
   const [selected, setSelected] = useState<LandmarkId>('hotel');
   const activeLandmark = LANDMARKS.find((item) => item.id === selected) ?? LANDMARKS[0];
 
@@ -51,8 +51,8 @@ export function MapPlaceholder({ compact = false }: MapPlaceholderProps) {
             Location Map — Badagran Bihal, P.O. Katrain, Manali
           </p>
           <p className="text-xs text-slate-600">
-            Elevation ~4,800 ft · Schematic overview below — launch the client’s 3D Google Earth
-            project to explore the surrounding valley.
+            Elevation ~4,800 ft · Highway overview below — launch Google Earth in 3D to explore the
+            surrounding valley.
           </p>
         </div>
         <a
@@ -73,7 +73,7 @@ export function MapPlaceholder({ compact = false }: MapPlaceholderProps) {
           compact ? 'h-72 sm:h-80' : 'h-80 sm:h-96'
         }`}
         role="region"
-        aria-label="Location map placeholder showing Span Inn & Suites by Alivaa at 15 mile, Badagran Bihal, P.O. Katrain, Manali"
+        aria-label="Location map showing Span Inn & Suites by Alivaa at 15 mile, Badagran Bihal, P.O. Katrain, Manali"
       >
         <svg
           viewBox="0 0 900 440"

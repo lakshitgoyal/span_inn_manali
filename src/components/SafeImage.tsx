@@ -6,7 +6,6 @@ interface SafeImageProps {
   alt: string;
   className?: string;
   priority?: boolean;
-  placeholderLabel?: string;
 }
 
 export function SafeImage({
@@ -14,7 +13,6 @@ export function SafeImage({
   alt,
   className = 'w-full h-full object-cover',
   priority = false,
-  placeholderLabel,
 }: SafeImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -43,11 +41,6 @@ export function SafeImage({
         onError={() => setHasError(true)}
         className={className}
       />
-      {placeholderLabel && (
-        <span className="pointer-events-none absolute bottom-2.5 right-3 text-[11px] font-medium tracking-wide text-white/90 bg-slate-950/60 backdrop-blur-[2px] px-2 py-0.5 rounded">
-          {placeholderLabel}
-        </span>
-      )}
     </div>
   );
 }

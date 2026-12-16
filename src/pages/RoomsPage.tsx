@@ -1,53 +1,87 @@
 import { useState } from 'react';
-import { ArrowRight, Check, Maximize2 } from 'lucide-react';
+import { ArrowRight, CalendarCheck2, Check, Maximize2 } from 'lucide-react';
 import {
   CONTACT_INFO,
   PageId,
   RACK_RATE_PERIODS,
   ROOM_CATEGORIES,
 } from '../data/hotelData';
-import { CallToBookAction } from '../components/CallToBookAction';
+import { DirectBookingActions } from '../components/DirectBookingActions';
 import { SafeImage } from '../components/SafeImage';
 import { GalleryFilter } from './GalleryPage';
+import { AvailabilityDraft } from './HomePage';
 
 interface RoomsPageProps {
   onNavigate: (page: PageId) => void;
   onOpenGallery: (category: GalleryFilter) => void;
+  onOpenBookingEnquiry: (draft?: AvailabilityDraft) => void;
+  onOpenWhatsAppPanel: (message?: string) => void;
 }
 
-export function RoomsPage({ onNavigate, onOpenGallery }: RoomsPageProps) {
+function mapRoomIdToRequirement(
+  roomId: string
+): AvailabilityDraft['roomRequirement'] {
+  if (roomId === 'deluxe-room') return 'Deluxe';
+  if (roomId === 'premier-room') return 'Premier';
+  if (roomId === 'junior-family-suite') return 'Junior Family Suite';
+  if (roomId === 'executive-family-suite') return 'Executive Family Suite';
+  return 'Not sure';
+}
+
+export function RoomsPage({
+  onNavigate,
+  onOpenGallery,
+  onOpenBookingEnquiry,
+  onOpenWhatsAppPanel,
+}: RoomsPageProps) {
   const [activePhotoIndexByRoom, setActivePhotoIndexByRoom] = useState<Record<string, number>>({});
 
   return (
     <div>
       {/* Page Header */}
       <section className="bg-pine-950 text-white py-14 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-sm font-medium text-saffron-100 mb-3">
-            34 Centrally Heated &amp; Air-Conditioned Accommodations
-          </p>
-          <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-white max-w-2xl leading-tight">
-            Rooms &amp; Suites
-          </h1>
-          <p className="text-base text-slate-200 mt-4 max-w-2xl leading-relaxed">
-            Comprising 30 Deluxe &amp; Premier Rooms and 4 spacious Family Suites in the Kullu
-            Manali Valley. All bookings are confirmed by phone—{CONTACT_INFO.paymentNote.toLowerCase()}.
-          </p>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div>
+            <p className="text-sm font-medium text-saffron-100 mb-3">
+              34 Centrally Heated &amp; Air-Conditioned Accommodations
+            </p>
+            <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-white max-w-2xl leading-tight">
+              Rooms &amp; Suites
+            </h1>
+            <p className="text-base text-slate-200 mt-4 max-w-2xl leading-relaxed">
+              Comprising 30 Deluxe &amp; Premier Rooms and 4 spacious Family Suites in the Kullu
+              Manali Valley. All bookings are completed by phone or WhatsApp—
+              {CONTACT_INFO.paymentNote.toLowerCase()}.
+            </p>
+          </div>
+
+          <div className="pt-1">
+            <DirectBookingActions
+              variant="saffron"
+              onOpenWhatsAppPanel={onOpenWhatsAppPanel}
+              onCheckAvailability={() => onOpenBookingEnquiry()}
+            />
+          </div>
         </div>
       </section>
 
       {/* Four Room Category Cards */}
       <section className="py-12 sm:py-16 bg-snow-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-          <div className="pb-6 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div className="pb-6 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <p className="text-sm text-slate-600 max-w-2xl">
               All four room and suite categories feature official property photographs. Select any
               thumbnail beneath a room to preview additional angles, lounge areas, and en-suite
               washrooms.
             </p>
-            <p className="text-xs font-medium text-pine-900 shrink-0">
-              {CONTACT_INFO.paymentNote}
-            </p>
+            <button
+              type="button"
+              onClick={() => onOpenBookingEnquiry()}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-saffron-600 hover:bg-saffron-700 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start lg:self-auto min-h-[44px]"
+            >
+              <CalendarCheck2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Check Availability &amp; Best Direct Rates</span>
+            </button>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -58,6 +92,7 @@ export function RoomsPage({ onNavigate, onOpenGallery }: RoomsPageProps) {
               const displaySrc = activePhoto ? activePhoto.src : room.image;
               const displayAlt = activePhoto ? activePhoto.alt : room.imageAlt;
               const isContainFit = activePhoto?.fit === 'contain';
+              const mappedRequirement = mapRoomIdToRequirement(room.id);
 
               return (
                 <article
@@ -73,7 +108,6 @@ export function RoomsPage({ onNavigate, onOpenGallery }: RoomsPageProps) {
                     <SafeImage
                       src={displaySrc}
                       alt={displayAlt}
-                      placeholderLabel={room.isPlaceholderPhoto ? 'Room photo placeholder' : undefined}
                       className={`w-full h-full ${
                         isContainFit ? 'object-contain' : 'object-cover'
                       }`}
@@ -171,18 +205,38 @@ export function RoomsPage({ onNavigate, onOpenGallery }: RoomsPageProps) {
                       </div>
                     </div>
 
-                    <div className="pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-                      <CallToBookAction variant="pine" compact showPaymentNote />
-                      {room.galleryCategory && (
+                    <div className="pt-5 border-t border-slate-100 space-y-4">
+                      <DirectBookingActions
+                        variant="pine"
+                        compact
+                        showPaymentNote
+                        whatsappMessage={`Hello, I'd like to check availability for the ${room.name} at Span Inn & Suites Manali.`}
+                        onOpenWhatsAppPanel={onOpenWhatsAppPanel}
+                      />
+
+                      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                         <button
                           type="button"
-                          onClick={() => onOpenGallery(room.galleryCategory!)}
-                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-pine-900 hover:text-saffron-700 transition-colors cursor-pointer self-start sm:self-center whitespace-nowrap shrink-0"
+                          onClick={() =>
+                            onOpenBookingEnquiry({ roomRequirement: mappedRequirement })
+                          }
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-saffron-700 hover:text-saffron-800 transition-colors cursor-pointer"
                         >
-                          <span>View {room.name} Photos</span>
-                          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                          <CalendarCheck2 className="w-4 h-4" aria-hidden="true" />
+                          <span>Enquire for {room.name}</span>
                         </button>
-                      )}
+
+                        {room.galleryCategory && (
+                          <button
+                            type="button"
+                            onClick={() => onOpenGallery(room.galleryCategory!)}
+                            className="inline-flex items-center gap-1.5 text-sm font-semibold text-pine-900 hover:text-saffron-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                          >
+                            <span>View {room.name} Photos</span>
+                            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </article>
@@ -195,7 +249,7 @@ export function RoomsPage({ onNavigate, onOpenGallery }: RoomsPageProps) {
             aria-labelledby="rack-rate-heading"
             className="bg-white rounded-xl border border-slate-200 overflow-hidden"
           >
-            <div className="p-6 sm:p-8 border-b border-slate-200 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div className="p-6 sm:p-8 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
               <div>
                 <p className="text-xs font-medium text-saffron-700 mb-1">
                   Official Tariff · Span Inn &amp; Suites by Alivaa
@@ -207,7 +261,14 @@ export function RoomsPage({ onNavigate, onOpenGallery }: RoomsPageProps) {
                   Price List (Rack Rate)
                 </h2>
               </div>
-              <p className="text-xs font-medium text-slate-600">{CONTACT_INFO.paymentNote}</p>
+              <button
+                type="button"
+                onClick={() => onOpenBookingEnquiry()}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-saffron-600 hover:bg-saffron-700 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start lg:self-auto min-h-[42px]"
+              >
+                <CalendarCheck2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Check Availability &amp; Best Direct Rates</span>
+              </button>
             </div>
 
             <div className="overflow-x-auto">

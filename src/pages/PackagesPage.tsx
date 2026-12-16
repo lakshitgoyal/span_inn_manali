@@ -1,12 +1,19 @@
-import { Calendar, Check, Info } from 'lucide-react';
+import { Calendar, CalendarCheck2, Check, Info } from 'lucide-react';
 import { CONTACT_INFO, OFFERS_PACKAGES, PageId } from '../data/hotelData';
-import { CallToBookAction } from '../components/CallToBookAction';
+import { DirectBookingActions } from '../components/DirectBookingActions';
+import { AvailabilityDraft } from './HomePage';
 
 interface PackagesPageProps {
   onNavigate: (page: PageId) => void;
+  onOpenBookingEnquiry: (draft?: AvailabilityDraft) => void;
+  onOpenWhatsAppPanel: (message?: string) => void;
 }
 
-export function PackagesPage({ onNavigate }: PackagesPageProps) {
+export function PackagesPage({
+  onNavigate,
+  onOpenBookingEnquiry,
+  onOpenWhatsAppPanel,
+}: PackagesPageProps) {
   return (
     <div>
       {/* Page Header */}
@@ -20,7 +27,7 @@ export function PackagesPage({ onNavigate }: PackagesPageProps) {
           </h1>
           <p className="text-base text-slate-200 mt-4 max-w-2xl leading-relaxed">
             Curated couple getaways for New Year celebrations and off-season mountain escapes.
-            Reserve directly by phone—{CONTACT_INFO.paymentNote.toLowerCase()}.
+            Reserve directly by phone or WhatsApp—{CONTACT_INFO.paymentNote.toLowerCase()}.
           </p>
         </div>
       </section>
@@ -69,7 +76,7 @@ export function PackagesPage({ onNavigate }: PackagesPageProps) {
                     </ul>
                   </div>
 
-                  {/* Optional Day-by-Day Itinerary */}
+                  {/* Day-by-Day Itinerary */}
                   {pkg.itinerary && (
                     <div className="pt-4 border-t border-slate-100 space-y-3">
                       <h3 className="text-sm font-semibold text-slate-900">Itinerary</h3>
@@ -86,7 +93,7 @@ export function PackagesPage({ onNavigate }: PackagesPageProps) {
                     </div>
                   )}
 
-                  {/* Optional Package Terms */}
+                  {/* Package Terms */}
                   {pkg.terms && (
                     <div className="pt-4 border-t border-slate-100 space-y-2">
                       <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-800">
@@ -100,9 +107,29 @@ export function PackagesPage({ onNavigate }: PackagesPageProps) {
                   )}
                 </div>
 
-                {/* Call to Book Footer */}
-                <div className="pt-5 border-t border-slate-200">
-                  <CallToBookAction variant="pine" showBothNumbers showPaymentNote />
+                {/* Call Now + WhatsApp + Enquire Footer */}
+                <div className="pt-5 border-t border-slate-200 space-y-3">
+                  <DirectBookingActions
+                    variant="pine"
+                    showPaymentNote
+                    whatsappMessage={`Hello, I'd like to check availability for the ${pkg.title} (${pkg.price}) at Span Inn & Suites Manali.`}
+                    onOpenWhatsAppPanel={onOpenWhatsAppPanel}
+                  />
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onOpenBookingEnquiry({
+                          roomRequirement: 'Deluxe',
+                          specialRequests: `Interested in package: ${pkg.title} (${pkg.price})`,
+                        })
+                      }
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-saffron-700 hover:text-saffron-800 transition-colors cursor-pointer"
+                    >
+                      <CalendarCheck2 className="w-4 h-4" aria-hidden="true" />
+                      <span>Check Availability &amp; Best Direct Rates</span>
+                    </button>
+                  </div>
                 </div>
               </article>
             ))}
@@ -112,11 +139,12 @@ export function PackagesPage({ onNavigate }: PackagesPageProps) {
           <div className="rounded-xl bg-pine-900 text-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
             <div className="space-y-1.5 max-w-2xl">
               <h2 className="font-serif text-2xl font-semibold text-white">
-                Direct Phone Reservations
+                Direct Reservations by Phone or WhatsApp
               </h2>
               <p className="text-sm text-slate-200 leading-relaxed">
-                This website does not take online payments. Call us directly to confirm availability
-                for your chosen dates—<strong className="text-saffron-100">{CONTACT_INFO.paymentNote}.</strong>
+                This website does not take online payments. Reach us directly by call or WhatsApp, or
+                send an enquiry for your dates—
+                <strong className="text-saffron-100">{CONTACT_INFO.paymentNote}.</strong>
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -129,10 +157,11 @@ export function PackagesPage({ onNavigate }: PackagesPageProps) {
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate('contact')}
-                className="px-4 py-2.5 text-sm font-medium text-pine-950 bg-white hover:bg-snow-100 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[44px]"
+                onClick={() => onOpenBookingEnquiry()}
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-pine-950 bg-white hover:bg-snow-100 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[44px]"
               >
-                Request a Callback
+                <CalendarCheck2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Check Availability &amp; Best Direct Rates</span>
               </button>
             </div>
           </div>

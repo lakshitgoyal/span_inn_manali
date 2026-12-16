@@ -167,7 +167,7 @@ export const CONTACT_INFO = {
   websiteHref: 'https://www.spaninnmanali.com',
   googleEarthHref:
     'https://earth.google.com/web/data=MicKJQojCiExRHl5c08tYk1IaklfMU9kM2dmbXN5bC1wWFB0Yk9pWU46AwoBMA',
-  whatsappNumber: '[WhatsApp booking number]',
+  whatsappNumber: '+91 78078 81071',
   whatsappDefaultMessage: "Hello, I'd like to check availability at Span Inn & Suites Manali.",
   checkInTime: '1:00 PM',
   checkOutTime: '11:00 AM',

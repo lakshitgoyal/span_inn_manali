@@ -1,12 +1,18 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import {
+  buildWhatsAppHref,
   CONTACT_INFO,
   isConfiguredUrl,
   NAV_ITEMS,
   PageId,
   SOCIAL_ACCOUNTS,
 } from '../data/hotelData';
-import { FacebookBrandIcon, InstagramBrandIcon, YouTubeBrandIcon } from './BrandIcons';
+import {
+  FacebookBrandIcon,
+  InstagramBrandIcon,
+  WhatsAppBrandIcon,
+  YouTubeBrandIcon,
+} from './BrandIcons';
 import { HotelLogo } from './HotelLogo';
 import { InstagramQrCode } from './InstagramQrCode';
 
@@ -124,6 +130,22 @@ export function Footer({ onNavigate }: FooterProps) {
                   </p>
                 </div>
               </li>
+              {(() => {
+                const whatsappHref = buildWhatsAppHref();
+                return whatsappHref ? (
+                  <li className="flex items-start gap-3">
+                    <WhatsAppBrandIcon className="w-4 h-4 text-[#4ADE80] shrink-0 mt-0.5" />
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-white hover:text-[#4ADE80] transition-colors tabular-nums"
+                    >
+                      WhatsApp: {CONTACT_INFO.whatsappNumber}
+                    </a>
+                  </li>
+                ) : null;
+              })()}
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-[#D4AF5A] shrink-0 mt-0.5" aria-hidden="true" />
                 <span className="leading-relaxed">{CONTACT_INFO.address}</span>

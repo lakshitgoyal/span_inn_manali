@@ -17,7 +17,7 @@ export function PoliciesPage({
       <section className="bg-pine-950 text-white py-14 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-sm font-medium text-saffron-100 mb-3">
-            Guest Guidelines · Span Inn &amp; Suites by Alivaa
+            Guest Guidelines · Span Inn &amp; Suites
           </p>
           <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-white max-w-2xl leading-tight">
             Hotel Policies

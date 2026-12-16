@@ -66,7 +66,7 @@ export function FacilitiesPage({
           </h1>
           <p className="text-base text-slate-200 mt-4 max-w-2xl leading-relaxed">
             Every modern convenience thoughtfully arranged for relaxing family holidays, group
-            getaways, and romantic mountain stays at Span Inn &amp; Suites by Alivaa.
+            getaways, and romantic mountain stays at Span Inn &amp; Suites.
           </p>
         </div>
       </section>
@@ -128,7 +128,7 @@ export function FacilitiesPage({
               <div className="aspect-[3/2] overflow-hidden bg-slate-100">
                 <SafeImage
                   src={IMAGES.clientReception}
-                  alt="Span Inn & Suites by Alivaa reception desk with backlit onyx-effect counter, warm timber panelling, and elevator access"
+                  alt="Span Inn & Suites reception desk with backlit onyx-effect counter, warm timber panelling, and elevator access"
                   className="w-full h-full object-contain"
                 />
               </div>
@@ -146,7 +146,7 @@ export function FacilitiesPage({
               <div className="aspect-[3/2] overflow-hidden bg-slate-100">
                 <SafeImage
                   src={IMAGES.clientLobbyLounge}
-                  alt="Span Inn & Suites by Alivaa main lobby lounge with green armchairs and sofas, coffee tables, and framed artwork"
+                  alt="Span Inn & Suites main lobby lounge with green armchairs and sofas, coffee tables, and framed artwork"
                   className="w-full h-full object-contain"
                 />
               </div>
@@ -164,7 +164,7 @@ export function FacilitiesPage({
               <div className="aspect-[3/2] overflow-hidden bg-slate-100">
                 <SafeImage
                   src={IMAGES.clientLobbyEntrance}
-                  alt="Span Inn & Suites by Alivaa entrance lobby looking towards the glass main doors and lounge seating areas"
+                  alt="Span Inn & Suites entrance lobby looking towards the glass main doors and lounge seating areas"
                   className="w-full h-full object-contain"
                 />
               </div>
@@ -207,7 +207,7 @@ export function FacilitiesPage({
               <div className="aspect-[3/2] overflow-hidden bg-slate-100">
                 <SafeImage
                   src={IMAGES.clientGymWide}
-                  alt="Span Inn & Suites by Alivaa on-site gym with barbell bench press, weight racks, and treadmill"
+                  alt="Span Inn & Suites on-site gym with barbell bench press, weight racks, and treadmill"
                   className="w-full h-full object-contain"
                 />
               </div>
@@ -225,7 +225,7 @@ export function FacilitiesPage({
               <div className="aspect-[3/2] overflow-hidden bg-slate-100">
                 <SafeImage
                   src={IMAGES.clientGymCardio}
-                  alt="Span Inn & Suites by Alivaa gym cardio zone with treadmill and multi-station strength machine"
+                  alt="Span Inn & Suites gym cardio zone with treadmill and multi-station strength machine"
                   className="w-full h-full object-contain"
                 />
               </div>
@@ -243,7 +243,7 @@ export function FacilitiesPage({
               <div className="aspect-[3/2] overflow-hidden bg-slate-100">
                 <SafeImage
                   src={IMAGES.clientTableTennis}
-                  alt="Span Inn & Suites by Alivaa dedicated indoor Table Tennis Room with full-size blue table"
+                  alt="Span Inn & Suites dedicated indoor Table Tennis Room with full-size blue table"
                   className="w-full h-full object-contain"
                 />
               </div>

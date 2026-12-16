@@ -250,7 +250,7 @@ export function RoomsPage({
             <div className="p-6 sm:p-8 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
               <div>
                 <p className="text-xs font-medium text-saffron-700 mb-1">
-                  Official Tariff · Span Inn &amp; Suites by Alivaa
+                  Official Tariff · Span Inn &amp; Suites
                 </p>
                 <h2
                   id="rack-rate-heading"

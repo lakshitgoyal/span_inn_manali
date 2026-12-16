@@ -47,7 +47,7 @@ function formatSummaryText(referenceId: string, submittedAt: string, data: Enqui
   return [
     `Enquiry Reference: ${referenceId}`,
     `Submitted At: ${submittedAt}`,
-    `Hotel: Span Inn & Suites by Alivaa, Manali`,
+    `Hotel: Span Inn & Suites, Manali`,
     '',
     `Guest Name: ${data.fullName}`,
     `Phone: ${data.phone}`,
@@ -192,7 +192,7 @@ async function startServer() {
     const smtpPass = process.env.SMTP_PASS?.trim();
     const smtpFrom =
       process.env.SMTP_FROM?.trim() ||
-      (smtpUser ? `Span Inn & Suites by Alivaa <${smtpUser}>` : 'noreply@spaninnmanali.com');
+      (smtpUser ? `Span Inn & Suites <${smtpUser}>` : 'noreply@spaninnmanali.com');
 
     if (smtpHost && smtpUser && smtpPass && hasValidBookingEmail) {
       try {
@@ -214,24 +214,24 @@ async function startServer() {
           cc: hasValidBackupEmail ? backupContact : undefined,
           replyTo: payload.email,
           subject: `Booking Enquiry (${referenceId}) — ${payload.fullName} (${payload.checkIn} to ${payload.checkOut})`,
-          text: `New booking enquiry received via Span Inn & Suites by Alivaa website:\n\n${summaryText}`,
+          text: `New booking enquiry received via Span Inn & Suites website:\n\n${summaryText}`,
         });
         hotelEmailSent = true;
 
         await transporter.sendMail({
           from: smtpFrom,
           to: payload.email,
-          subject: `Your Booking Enquiry Summary (${referenceId}) — Span Inn & Suites by Alivaa, Manali`,
+          subject: `Your Booking Enquiry Summary (${referenceId}) — Span Inn & Suites, Manali`,
           text: [
             `Dear ${payload.fullName},`,
             '',
-            'Thank you for enquiring with Span Inn & Suites by Alivaa, Manali.',
+            'Thank you for enquiring with Span Inn & Suites, Manali.',
             'We have received your stay details and our reservations team will reach out shortly via phone or WhatsApp with the best direct rates and payment details.',
             '',
             summaryText,
             '',
             'Warm regards,',
-            'Reservations Desk — Span Inn & Suites by Alivaa',
+            'Reservations Desk — Span Inn & Suites',
             'Phone: +91 78078 81071 / +91 78078 81076',
           ].join('\n'),
         });

@@ -66,74 +66,74 @@ export const SOCIAL_ACCOUNTS: SocialAccount[] = [
 
 export const PAGE_SEO: Record<PageId, PageSeoMeta> = {
   home: {
-    title: 'Span Inn & Suites by Alivaa, Manali | Find Your Stay',
+    title: 'Span Inn & Suites, Manali | Find Your Stay',
     description:
-      'Span Inn & Suites by Alivaa — 34 centrally heated and air-conditioned rooms & suites near Manali on the National Highway. Call +91 78078 81071 or WhatsApp to book.',
-    ogTitle: 'Span Inn & Suites by Alivaa, Manali | Find Your Stay',
+      'Span Inn & Suites — 34 centrally heated and air-conditioned rooms & suites near Manali on the National Highway. Call +91 78078 81071 or WhatsApp to book.',
+    ogTitle: 'Span Inn & Suites, Manali | Find Your Stay',
     ogDescription:
       'Where comfort meets the charm of the mountains. Explore rooms, seasonal rack rates, couple packages, and dining near Manali.',
   },
   about: {
-    title: 'About Span Inn & Suites by Alivaa | Hotel Near Manali',
+    title: 'About Span Inn & Suites | Hotel Near Manali',
     description:
-      'Discover Span Inn & Suites by Alivaa — situated at approximately 4,800 feet along the National Highway, offering 34 rooms and suites with year-round central heating and AC.',
-    ogTitle: 'About Span Inn & Suites by Alivaa',
+      'Discover Span Inn & Suites — situated at approximately 4,800 feet along the National Highway, offering 34 rooms and suites with year-round central heating and AC.',
+    ogTitle: 'About Span Inn & Suites',
     ogDescription:
       'Where comfort meets the charm of the mountains: 30 Deluxe & Premier Rooms and 4 Suites approximately 11 km from the heart of Manali.',
   },
   rooms: {
-    title: 'Rooms & Rack Rates | Span Inn & Suites by Alivaa, Manali',
+    title: 'Rooms & Rack Rates | Span Inn & Suites, Manali',
     description:
       'Explore Deluxe Rooms, Premier Rooms, Junior Family Suites, and Executive Family Suites with Season and Off-Season rack rates. Call or WhatsApp to book directly.',
-    ogTitle: 'Rooms & Price List – Span Inn & Suites by Alivaa',
+    ogTitle: 'Rooms & Price List – Span Inn & Suites',
     ogDescription:
       'Spacious 300 to 750 sq ft rooms and family suites in the Kullu Manali Valley. Call +91 78078 81071 or +91 78078 81076 to book.',
   },
   packages: {
-    title: 'Packages & Offers | Span Inn & Suites by Alivaa, Manali',
+    title: 'Packages & Offers | Span Inn & Suites, Manali',
     description:
       'View our New Year Special Couple Package and Romantic Volvo Escape to Manali (Off-Season). Call +91 78078 81071 or WhatsApp to reserve directly.',
-    ogTitle: 'Packages & Offers – Span Inn & Suites by Alivaa',
+    ogTitle: 'Packages & Offers – Span Inn & Suites',
     ogDescription:
       'Welcome 2027 in Style New Year Couple Package (₹20,999) and Romantic Volvo Escape to Manali (₹21,999).',
   },
   dining: {
     title: 'Dining | The Gazal Restaurant, The Bar & Roof Top Cafe – Span Inn Manali',
     description:
-      'Dine at The Gazal Restaurant, unwind at The Bar, or take in snow-capped views at our Roof Top Cafe at Span Inn & Suites by Alivaa, Manali.',
-    ogTitle: 'Dining – Span Inn & Suites by Alivaa, Manali',
+      'Dine at The Gazal Restaurant, unwind at The Bar, or take in snow-capped views at our Roof Top Cafe at Span Inn & Suites, Manali.',
+    ogTitle: 'Dining – Span Inn & Suites, Manali',
     ogDescription:
       'Multi-cuisine buffets, afternoon high tea, cocktails, and rooftop mountain views overlooking lush forest and apple orchards.',
   },
   facilities: {
-    title: 'Facilities & Amenities | Span Inn & Suites by Alivaa, Manali',
+    title: 'Facilities & Amenities | Span Inn & Suites, Manali',
     description:
       'Free Wi-Fi, car parking, Adani EV charging station, multi-cuisine restaurant, bar, rooftop cafe, elevator, travel desk, gym, and indoor table tennis at Span Inn & Suites, Manali.',
-    ogTitle: 'Facilities – Span Inn & Suites by Alivaa, Manali',
+    ogTitle: 'Facilities – Span Inn & Suites, Manali',
     ogDescription:
       'Modern year-round mountain amenities including central heating & AC, elevator, express check-in, gym, and rooftop cafe.',
   },
   gallery: {
-    title: 'Photo Gallery | Span Inn & Suites by Alivaa, Manali',
+    title: 'Photo Gallery | Span Inn & Suites, Manali',
     description:
       'Browse real property photos of our hotel exterior, Reception & Lobby, The Gazal Restaurant, all four room & suite categories, and Gym & Recreation at Span Inn & Suites, Manali.',
-    ogTitle: 'Photo Gallery – Span Inn & Suites by Alivaa, Manali',
+    ogTitle: 'Photo Gallery – Span Inn & Suites, Manali',
     ogDescription:
-      'View real exterior, lobby, dining, room, family suite, and recreation photographs of Span Inn & Suites by Alivaa near Manali.',
+      'View real exterior, lobby, dining, room, family suite, and recreation photographs of Span Inn & Suites near Manali.',
   },
   policies: {
-    title: 'Hotel Policies | Span Inn & Suites by Alivaa, Manali',
+    title: 'Hotel Policies | Span Inn & Suites, Manali',
     description:
       'Read cancellation terms, child policy, pet policy, 1:00 PM check-in / 11:00 AM check-out timings, and government ID requirements at Span Inn & Suites, Manali.',
-    ogTitle: 'Hotel Policies – Span Inn & Suites by Alivaa, Manali',
+    ogTitle: 'Hotel Policies – Span Inn & Suites, Manali',
     ogDescription:
       'Clear cancellation schedule, check-in/out timings, child policy, and guest ID requirements.',
   },
   contact: {
-    title: 'Contact & Direct Reservations | Span Inn & Suites by Alivaa, Manali',
+    title: 'Contact & Direct Reservations | Span Inn & Suites, Manali',
     description:
-      'Call +91 78078 81071 or +91 78078 81076, message us on WhatsApp, or submit a booking enquiry for Span Inn & Suites by Alivaa, Manali.',
-    ogTitle: 'Contact – Span Inn & Suites by Alivaa, Manali',
+      'Call +91 78078 81071 or +91 78078 81076, message us on WhatsApp, or submit a booking enquiry for Span Inn & Suites, Manali.',
+    ogTitle: 'Contact – Span Inn & Suites, Manali',
     ogDescription:
       'Direct bookings completed by phone or WhatsApp. Payment details are shared on call. Check availability and best direct rates online.',
   },
@@ -152,7 +152,7 @@ export const NAV_ITEMS: { id: PageId; label: string }[] = [
 ];
 
 export const CONTACT_INFO = {
-  brandFull: 'Span Inn & Suites by Alivaa',
+  brandFull: 'Span Inn & Suites',
   brandShort: 'Span Inn & Suites',
   address:
     '15 mile, Badagran Bihal, P.O. Katrain, Manali, opposite Himachal Art & Craft Tourism Village, Himachal Pradesh, India.',
@@ -206,42 +206,42 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-1',
     src: IMAGES.clientExteriorDay,
-    alt: 'Span Inn & Suites by Alivaa stone-clad facade, paved parking courtyard, and lawn framed by pine-forested and snow-dusted Himalayan mountains',
-    caption: 'Span Inn & Suites by Alivaa — Himalayan Mountain Elevation (Property Photograph)',
+    alt: 'Span Inn & Suites stone-clad facade, paved parking courtyard, and lawn framed by pine-forested and snow-dusted Himalayan mountains',
+    caption: 'Span Inn & Suites — Himalayan Mountain Elevation (Property Photograph)',
     isClientPhoto: true,
   },
   {
     id: 'slide-2',
     src: IMAGES.clientExteriorNight,
-    alt: 'Illuminated twilight front view of Span Inn & Suites by Alivaa with warm facade lighting and glowing entrance lobby',
+    alt: 'Illuminated twilight front view of Span Inn & Suites with warm facade lighting and glowing entrance lobby',
     caption: 'Illuminated Evening Facade & Courtyard (Property Photograph)',
     isClientPhoto: true,
   },
   {
     id: 'slide-3',
     src: IMAGES.clientPremierView,
-    alt: 'Premier Room at Span Inn & Suites by Alivaa with king-size bed and large double-glazed bay window overlooking Manali hills',
+    alt: 'Premier Room at Span Inn & Suites with king-size bed and large double-glazed bay window overlooking Manali hills',
     caption: 'Premier Room — Large Double-Glazed Bay Window (Property Photograph)',
     isClientPhoto: true,
   },
   {
     id: 'slide-4',
     src: IMAGES.clientDeluxeMain,
-    alt: 'Deluxe Room at Span Inn & Suites by Alivaa featuring king-size bed, crimson velvet armchairs, LED TV, and wooden console',
+    alt: 'Deluxe Room at Span Inn & Suites featuring king-size bed, crimson velvet armchairs, LED TV, and wooden console',
     caption: 'Deluxe Room — Spacious 300 sq ft Interior (Property Photograph)',
     isClientPhoto: true,
   },
   {
     id: 'slide-5',
     src: IMAGES.clientGymWide,
-    alt: 'Span Inn & Suites by Alivaa on-site gym with barbell bench press, weight racks, and treadmill',
+    alt: 'Span Inn & Suites on-site gym with barbell bench press, weight racks, and treadmill',
     caption: 'Gym & Recreation — On-Site Gym (Property Photograph)',
     isClientPhoto: true,
   },
   {
     id: 'slide-6',
     src: IMAGES.clientTableTennis,
-    alt: 'Span Inn & Suites by Alivaa indoor Table Tennis Room with full-size table and wooden floor',
+    alt: 'Span Inn & Suites indoor Table Tennis Room with full-size table and wooden floor',
     caption: 'Gym & Recreation — Indoor Table Tennis Room (Property Photograph)',
     isClientPhoto: true,
   },
@@ -251,7 +251,7 @@ export const HERO_SLIDES: HeroSlide[] = [
  * Exact client About Us text — verbatim, unmodified as instructed.
  */
 export const ABOUT_US_CONTENT = {
-  title: 'About Span Inn & Suites by Alivaa',
+  title: 'About Span Inn & Suites',
   subtitle: 'Where Comfort Meets the Charm of the Mountains',
   introParagraphs: [
     'Welcome to Span Inn & Suites, the latest addition to the Span family, bringing together contemporary comfort, warm hospitality and the timeless beauty of the mountains.',
@@ -325,13 +325,13 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
     ],
     image: IMAGES.clientDeluxeMain,
     imageAlt:
-      'Deluxe Room at Span Inn & Suites by Alivaa featuring a king-size bed, crimson armchairs, LED TV, and warm wood furnishings',
+      'Deluxe Room at Span Inn & Suites featuring a king-size bed, crimson armchairs, LED TV, and warm wood furnishings',
     isPlaceholderPhoto: false,
     galleryCategory: 'Deluxe Room',
     photos: [
       {
         src: IMAGES.clientDeluxeMain,
-        alt: 'Deluxe Room at Span Inn & Suites by Alivaa featuring a king-size bed, crimson armchairs, LED TV, and wooden console',
+        alt: 'Deluxe Room at Span Inn & Suites featuring a king-size bed, crimson armchairs, LED TV, and wooden console',
         label: 'Bedroom & Seating',
       },
       {
@@ -366,7 +366,7 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
     ],
     image: IMAGES.clientPremierView,
     imageAlt:
-      'Premier Room at Span Inn & Suites by Alivaa featuring a king-size bed, seating area, and large double-glazed bay window looking onto the Manali hills',
+      'Premier Room at Span Inn & Suites featuring a king-size bed, seating area, and large double-glazed bay window looking onto the Manali hills',
     isPlaceholderPhoto: false,
     galleryCategory: 'Premier Room',
     photos: [
@@ -415,7 +415,7 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
     ],
     image: IMAGES.clientJuniorSuiteLiving,
     imageAlt:
-      'Junior Family Suite at Span Inn & Suites by Alivaa featuring a spacious living room with sofa, 50-inch LED TV, study desk, and large double-glazed bay windows overlooking the mountains',
+      'Junior Family Suite at Span Inn & Suites featuring a spacious living room with sofa, 50-inch LED TV, study desk, and large double-glazed bay windows overlooking the mountains',
     isPlaceholderPhoto: false,
     galleryCategory: 'Junior Family Suite',
     photos: [
@@ -458,7 +458,7 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
     ],
     image: IMAGES.clientExecMaster,
     imageAlt:
-      'Executive Family Suite at Span Inn & Suites by Alivaa featuring a king-size bed, burgundy velvet armchair, and large double-glazed bay window looking onto snow-capped Himalayan peaks',
+      'Executive Family Suite at Span Inn & Suites featuring a king-size bed, burgundy velvet armchair, and large double-glazed bay window looking onto snow-capped Himalayan peaks',
     isPlaceholderPhoto: false,
     galleryCategory: 'Executive Family Suite',
     photos: [
@@ -561,7 +561,7 @@ export const OFFERS_PACKAGES: OfferPackage[] = [
     inclusions: [
       'Volvo bus tickets from Delhi to Manali and back for 2 adults',
       'Pickup and drop between Manali Volvo bus stand and the hotel',
-      '3 nights at Hotel Span Inn & Suites by Alivaa',
+      '3 nights at Hotel Span Inn & Suites',
       'Daily breakfast and dinner for the couple',
       'Traditional welcome on arrival',
       'A special fruit basket in the room',
@@ -598,7 +598,7 @@ export const DINING_VENUES: DiningVenue[] = [
     ],
     image: IMAGES.clientRestaurantMain,
     imageAlt:
-      'The Gazal Restaurant dining hall at Span Inn & Suites by Alivaa with laid timber tables, wooden chairs, warm wood flooring, and framed artwork',
+      'The Gazal Restaurant dining hall at Span Inn & Suites with laid timber tables, wooden chairs, warm wood flooring, and framed artwork',
     photos: [
       {
         src: IMAGES.clientRestaurantMain,
@@ -711,9 +711,9 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     category: 'Exterior',
     isClientPhoto: true,
     caption:
-      'Daytime view of Span Inn & Suites by Alivaa showcasing the stone-clad facade, large bay windows, spacious paved car park, garden lawn, and forested mountain slopes behind.',
+      'Daytime view of Span Inn & Suites showcasing the stone-clad facade, large bay windows, spacious paved car park, garden lawn, and forested mountain slopes behind.',
     src: IMAGES.clientExteriorDay,
-    alt: 'Span Inn & Suites by Alivaa daytime front facade with paved parking courtyard, front lawn, and pine-forested Himalayan mountains behind',
+    alt: 'Span Inn & Suites daytime front facade with paved parking courtyard, front lawn, and pine-forested Himalayan mountains behind',
   },
   {
     id: 'client-exterior-night',
@@ -723,7 +723,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption:
       'Dusk view of the hotel with warm architectural wall lighting, glowing Span Inn & Suites signage, and timber-framed lobby entrance against the twilight mountain sky.',
     src: IMAGES.clientExteriorNight,
-    alt: 'Span Inn & Suites by Alivaa twilight exterior view with illuminated stone facade, warm entrance lobby, and paved forecourt',
+    alt: 'Span Inn & Suites twilight exterior view with illuminated stone facade, warm entrance lobby, and paved forecourt',
   },
   {
     id: 'client-exterior-lawn',
@@ -763,7 +763,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption:
       'Welcoming reception desk with backlit onyx-effect front, warm pine-wood panelling, elevator access, and express check-in assistance.',
     src: IMAGES.clientReception,
-    alt: 'Span Inn & Suites by Alivaa reception desk with backlit marble counter, warm timber panelling, crystal ceiling light, and elevator access',
+    alt: 'Span Inn & Suites reception desk with backlit marble counter, warm timber panelling, crystal ceiling light, and elevator access',
   },
   {
     id: 'client-lobby-lounge',
@@ -773,7 +773,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption:
       'Bright, centrally heated guest lounge featuring contemporary seating clusters, framed artwork, potted greenery, and polished marble floors.',
     src: IMAGES.clientLobbyLounge,
-    alt: 'Span Inn & Suites by Alivaa main lobby lounge with green armchairs and sofas, coffee tables, framed abstract artwork, and marble flooring',
+    alt: 'Span Inn & Suites main lobby lounge with green armchairs and sofas, coffee tables, framed abstract artwork, and marble flooring',
   },
   {
     id: 'client-lobby-entrance',
@@ -783,7 +783,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption:
       'Spacious arrival foyer leading from the main glass entrance doors into the lounge seating areas and ground-floor facilities.',
     src: IMAGES.clientLobbyEntrance,
-    alt: 'Span Inn & Suites by Alivaa entrance lobby looking towards the glass main doors, lounge seating clusters, artwork, and planters',
+    alt: 'Span Inn & Suites entrance lobby looking towards the glass main doors, lounge seating clusters, artwork, and planters',
   },
   {
     id: 'client-deluxe-1',
@@ -793,7 +793,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption:
       'Spacious 300 sq ft Deluxe Room with king-size bed, two crimson velvet armchairs, LED TV, split air conditioning, tea/coffee station, and dressing mirror.',
     src: IMAGES.clientDeluxeMain,
-    alt: 'Deluxe Room at Span Inn & Suites by Alivaa featuring king-size bed, crimson velvet armchairs, LED TV, and wooden console',
+    alt: 'Deluxe Room at Span Inn & Suites featuring king-size bed, crimson velvet armchairs, LED TV, and wooden console',
   },
   {
     id: 'client-deluxe-2',
@@ -813,7 +813,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption:
       'Premier Room with king-size bed, accent lounge armchairs, study desk, LED TV, and large double-glazed bay windows opening onto views of the Manali hills.',
     src: IMAGES.clientPremierView,
-    alt: 'Premier Room at Span Inn & Suites by Alivaa with king-size bed, seating area, and large double-glazed bay window looking out onto the mountains',
+    alt: 'Premier Room at Span Inn & Suites with king-size bed, seating area, and large double-glazed bay window looking out onto the mountains',
   },
   {
     id: 'client-premier-2',
@@ -923,7 +923,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption:
       'Dedicated indoor gym equipped with a barbell bench press, free weight racks, treadmill, and full mirrored wall.',
     src: IMAGES.clientGymWide,
-    alt: 'Span Inn & Suites by Alivaa on-site gym with barbell bench press, weight racks, and treadmill',
+    alt: 'Span Inn & Suites on-site gym with barbell bench press, weight racks, and treadmill',
   },
   {
     id: 'client-facility-gym-2',
@@ -933,7 +933,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption:
       'Bright fitness zone featuring a motorised treadmill, cross-trainer, and multi-station cable strength machine.',
     src: IMAGES.clientGymCardio,
-    alt: 'Span Inn & Suites by Alivaa on-site gym cardio area with treadmill and multi-station strength equipment',
+    alt: 'Span Inn & Suites on-site gym cardio area with treadmill and multi-station strength equipment',
   },
   {
     id: 'client-facility-tt',
@@ -943,7 +943,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     caption:
       'Dedicated indoor recreation room with a full-size Stag table tennis table, bats, and warm timber flooring.',
     src: IMAGES.clientTableTennis,
-    alt: 'Span Inn & Suites by Alivaa indoor Table Tennis Room with full-size blue Stag table and paddles',
+    alt: 'Span Inn & Suites indoor Table Tennis Room with full-size blue Stag table and paddles',
   },
   {
     id: 'client-dining-hall',

@@ -355,7 +355,7 @@ export function ContactPage({
         ? CONTACT_INFO.bookingContactEmail
         : CONTACT_INFO.email;
     const subject = encodeURIComponent(
-      `Booking Enquiry ${confirmed.referenceId} – Span Inn & Suites by Alivaa (${d.fullName})`
+      `Booking Enquiry ${confirmed.referenceId} – Span Inn & Suites (${d.fullName})`
     );
     const childLine =
       d.childrenCount > 0

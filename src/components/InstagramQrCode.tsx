@@ -22,7 +22,7 @@ export function InstagramQrCode({ theme = 'dark' }: InstagramQrCodeProps) {
       <div className="w-[128px] h-[128px] rounded-xl overflow-hidden border border-white/20 bg-white shadow-md transition-transform group-hover:scale-[1.03]">
         <img
           src={CLIENT_BRAND_ASSETS.instagramQrFile}
-          alt="Instagram QR code for @spaninnmanali — Span Inn & Suites by Alivaa"
+          alt="Instagram QR code for @spaninnmanali — Span Inn & Suites"
           width={128}
           height={128}
           loading="lazy"

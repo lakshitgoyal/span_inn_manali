@@ -98,7 +98,7 @@ export function AboutPage({
                 <div className="aspect-[3/2] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
                   <SafeImage
                     src={IMAGES.clientExteriorDay}
-                    alt="Span Inn & Suites by Alivaa front elevation with paved courtyard, garden lawn, and pine-forested Himalayan mountains behind"
+                    alt="Span Inn & Suites front elevation with paved courtyard, garden lawn, and pine-forested Himalayan mountains behind"
                     className="w-full h-full object-contain"
                   />
                 </div>
@@ -106,14 +106,14 @@ export function AboutPage({
                   <div className="aspect-[3/2] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
                     <SafeImage
                       src={IMAGES.clientExteriorNight}
-                      alt="Illuminated twilight view of Span Inn & Suites by Alivaa stone facade and entrance lobby"
+                      alt="Illuminated twilight view of Span Inn & Suites stone facade and entrance lobby"
                       className="w-full h-full object-contain"
                     />
                   </div>
                   <div className="aspect-[3/2] rounded-xl overflow-hidden border border-slate-200 bg-pine-950">
                     <SafeImage
                       src={IMAGES.clientExteriorDrone}
-                      alt="Aerial drone view of Span Inn & Suites by Alivaa along the National Highway surrounded by Himalayan mountains"
+                      alt="Aerial drone view of Span Inn & Suites along the National Highway surrounded by Himalayan mountains"
                       className="w-full h-full object-contain"
                     />
                   </div>

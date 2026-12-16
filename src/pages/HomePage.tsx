@@ -120,7 +120,7 @@ export function HomePage({
               <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
                 <div className="max-w-2xl space-y-3.5">
                   <p className="text-sm font-medium text-[#E5C272] tracking-wide drop-shadow-xs">
-                    Span Inn &amp; Suites by Alivaa · National Highway, Manali
+                    Span Inn &amp; Suites · National Highway, Manali
                   </p>
                   <h1 className="font-serif text-[clamp(2.5rem,5vw,4rem)] font-semibold leading-[1.08] tracking-tight text-white drop-shadow-sm">
                     Find Your Stay.
@@ -232,7 +232,7 @@ export function HomePage({
 
           <div className="space-y-2.5">
             <p className="text-xs font-medium text-[#E5C272] tracking-wide">
-              Span Inn &amp; Suites by Alivaa · National Highway, Manali
+              Span Inn &amp; Suites · National Highway, Manali
             </p>
             <h1 className="font-serif text-4xl font-semibold leading-tight text-white">
               Find Your Stay.
@@ -448,14 +448,14 @@ export function HomePage({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center space-y-5">
               <p className="text-sm font-medium text-saffron-700">
-                About Span Inn &amp; Suites by Alivaa
+                About Span Inn &amp; Suites
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-pine-950 leading-tight">
                 Where Comfort Meets the Charm of the Mountains
               </h2>
               <p className="text-base text-slate-700 leading-relaxed">
                 Situated at an elevation of approximately 4,800 feet along the National Highway,
-                Span Inn &amp; Suites by Alivaa offers a peaceful mountain retreat approximately
+                Span Inn &amp; Suites offers a peaceful mountain retreat approximately
                 11 km from the heart of Manali—a comfortable 15–20-minute drive.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-sm">
@@ -496,14 +496,14 @@ export function HomePage({
               <div className="aspect-[3/2] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
                 <SafeImage
                   src={IMAGES.clientReception}
-                  alt="Span Inn & Suites by Alivaa reception desk with warm timber panelling, backlit counter, and elevator access"
+                  alt="Span Inn & Suites reception desk with warm timber panelling, backlit counter, and elevator access"
                   className="w-full h-full object-contain"
                 />
               </div>
               <div className="aspect-[3/2] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
                 <SafeImage
                   src={IMAGES.clientLobbyLounge}
-                  alt="Span Inn & Suites by Alivaa bright lobby lounge with contemporary seating, framed artwork, and marble flooring"
+                  alt="Span Inn & Suites bright lobby lounge with contemporary seating, framed artwork, and marble flooring"
                   className="w-full h-full object-contain"
                 />
               </div>

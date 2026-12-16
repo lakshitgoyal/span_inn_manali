@@ -14,7 +14,7 @@ interface LandmarkInfo {
 const LANDMARKS: LandmarkInfo[] = [
   {
     id: 'hotel',
-    label: 'Span Inn & Suites by Alivaa',
+    label: 'Span Inn & Suites',
     subtitle: '15 mile, Badagran Bihal, P.O. Katrain',
     description:
       'Situated at an elevation of approximately 4,800 feet along the National Highway with direct road access and on-site parking.',
@@ -24,7 +24,7 @@ const LANDMARKS: LandmarkInfo[] = [
     label: 'Himachal Art & Craft Tourism Village',
     subtitle: 'Directly opposite the property',
     description:
-      'Located opposite Span Inn & Suites by Alivaa along the National Highway at Badagran Bihal, P.O. Katrain.',
+      'Located opposite Span Inn & Suites along the National Highway at Badagran Bihal, P.O. Katrain.',
   },
   {
     id: 'manali',
@@ -73,7 +73,7 @@ export function LocationMap({ compact = false }: LocationMapProps) {
           compact ? 'h-72 sm:h-80' : 'h-80 sm:h-96'
         }`}
         role="region"
-        aria-label="Location map showing Span Inn & Suites by Alivaa at 15 mile, Badagran Bihal, P.O. Katrain, Manali"
+        aria-label="Location map showing Span Inn & Suites at 15 mile, Badagran Bihal, P.O. Katrain, Manali"
       >
         <svg
           viewBox="0 0 900 440"
@@ -174,7 +174,7 @@ export function LocationMap({ compact = false }: LocationMapProps) {
           }`}
         >
           <MapPin className="w-4 h-4 text-saffron-500 shrink-0" aria-hidden="true" />
-          <span>Span Inn &amp; Suites by Alivaa</span>
+          <span>Span Inn &amp; Suites</span>
         </button>
 
         <button

@@ -58,7 +58,7 @@ export function Footer({ onNavigate }: FooterProps) {
                               e.preventDefault();
                             }
                           }}
-                          aria-label={`Follow Span Inn & Suites by Alivaa on ${account.name}`}
+                          aria-label={`Follow Span Inn & Suites on ${account.name}`}
                           className="inline-flex items-center gap-2.5 text-stone-200 hover:text-[#E5C272] transition-colors"
                         >
                           <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#C8A152]/30 bg-white/5 text-[#E5C272] shrink-0">
@@ -169,7 +169,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
         {/* Bottom Copyright Line */}
         <div className="mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-stone-400">
-          <p>&copy; 2026 Span Inn &amp; Suites by Alivaa. All rights reserved.</p>
+          <p>&copy; 2026 Span Inn &amp; Suites. All rights reserved.</p>
           <p>15 mile, Badagran Bihal, P.O. Katrain, Manali, Himachal Pradesh</p>
         </div>
       </div>

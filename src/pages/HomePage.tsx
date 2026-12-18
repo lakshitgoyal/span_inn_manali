@@ -156,7 +156,7 @@ export function HomePage({
                       <ChevronLeft className="w-5 h-5" aria-hidden="true" />
                     </button>
                     <div
-                      className="flex items-center gap-1.5 px-2"
+                      className="flex flex-wrap items-center justify-center gap-1.5 px-2 max-w-[260px]"
                       role="tablist"
                       aria-label="Choose slide"
                     >
@@ -211,9 +211,9 @@ export function HomePage({
 
         {/* Mobile Hero Copy & Controls Below Uncropped Banner */}
         <div className="md:hidden px-4 py-6 space-y-4 bg-pine-950 text-white">
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-xs text-slate-300 truncate">{activeSlide.caption}</p>
-            <div className="flex items-center gap-1.5 shrink-0" role="tablist" aria-label="Choose slide">
+          <div className="flex flex-col gap-2.5">
+            <p className="text-xs text-slate-300 leading-snug">{activeSlide.caption}</p>
+            <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Choose slide">
               {HERO_SLIDES.map((slide, idx) => (
                 <button
                   key={`mobile-${slide.id}`}

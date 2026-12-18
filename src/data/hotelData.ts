@@ -18,6 +18,20 @@ export interface PageSeoMeta {
 
 export const IMAGES = {
   // Real client photographs supplied by Span Inn & Suites, Manali
+  clientExteriorGarden: '/assets/aistudio/20190613_121354_375cc7f1.jpg',
+  clientRooftopClear: '/assets/aistudio/IMG_20181215_122657_849c74e1.jpg',
+  clientSnowLawnSun: '/assets/aistudio/IMG_20190123_091028_52dcfeb3.jpg',
+  clientSnowLawnCenter: '/assets/aistudio/IMG_20190123_091206_ce57e534.jpg',
+  clientSnowLawnWide: '/assets/aistudio/IMG_20190123_091022_c941df0d.jpg',
+  clientRooftopSnowValley1: '/assets/aistudio/IMG_20190208_091139_828efa4c.jpg',
+  clientRooftopSnowValley2: '/assets/aistudio/IMG_20190208_091313_7572f569.jpg',
+  clientSnowCourtyardMisty: '/assets/aistudio/IMG_20190123_091000_b50679f8.jpg',
+  clientRooftopSnowPeaks1: '/assets/aistudio/IMG_20190208_090939_a0f4df72.jpg',
+  clientRooftopSnowPeaks2: '/assets/aistudio/IMG_20190208_091048_a9a1cc8d.jpg',
+  clientRestaurantWideJun: '/assets/aistudio/20190613_124619_cdb8f11c.jpg',
+  clientRestaurantCounterJun: '/assets/aistudio/20190613_125521_c8add645.jpg',
+  clientLobbyLoungeJun: '/assets/aistudio/20190613_130005_01ed79f3.jpg',
+  clientReceptionJun: '/assets/aistudio/20190613_130030_540b2ec5.jpg',
   clientExteriorDay: '/assets/aistudio/Front_View_Hotel_bed60faf.JPG',
   clientExteriorNight: '/assets/aistudio/Hotel_Night_View_190cb9ca.jpg',
   clientExteriorLawn: '/assets/aistudio/Hotel_Fornt_View.._cd7c41ee.jpg',
@@ -204,17 +218,108 @@ export interface HeroSlide {
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
+    id: 'slide-0',
+    src: IMAGES.clientExteriorGarden,
+    alt: 'Span Inn & Suites stone-clad facade, lush front garden lawn with umbrella seating, Span Inn & Suites signboard, and covered parking in Manali',
+    caption: 'Span Inn & Suites — Garden Lawn & Hotel Frontage (Property Photograph)',
+    isClientPhoto: true,
+  },
+  {
+    id: 'slide-rooftop-clear',
+    src: IMAGES.clientRooftopClear,
+    alt: 'Sunny Roof Top Cafe seating overlooking the Kullu Manali valley, forested hillside, and snow-capped Himalayan mountains',
+    caption: 'Roof Top Cafe — Valley & Himalayan Peaks View (Property Photograph)',
+    isClientPhoto: true,
+  },
+  {
+    id: 'slide-snow-lawn-sun',
+    src: IMAGES.clientSnowLawnSun,
+    alt: 'Snow-covered front garden lawn, Span Inn & Suites signboard, patio seating, and sunlit stone-clad hotel facade in winter',
+    caption: 'Winter Morning — Snow-Blanketed Garden Lawn & Hotel Facade (Property Photograph)',
+    isClientPhoto: true,
+  },
+  {
+    id: 'slide-snow-lawn-center',
+    src: IMAGES.clientSnowLawnCenter,
+    alt: 'Fresh snowfall across the front garden lawn of Span Inn & Suites with blue-and-gold signage and stone exterior',
+    caption: 'Winter Snowfall — Front Lawn & Covered Parking (Property Photograph)',
+    isClientPhoto: true,
+  },
+  {
+    id: 'slide-snow-lawn-wide',
+    src: IMAGES.clientSnowLawnWide,
+    alt: 'Wide winter view of Span Inn & Suites snow-covered lawn, bamboo fencing, signboard, and sunlit facade',
+    caption: 'Winter Exterior — Courtyard & Snow-Covered Grounds (Property Photograph)',
+    isClientPhoto: true,
+  },
+  {
+    id: 'slide-rooftop-snow-valley-1',
+    src: IMAGES.clientRooftopSnowValley1,
+    alt: 'Fresh snow covering the Roof Top Cafe terrace at Span Inn & Suites overlooking the sunlit snow-dusted Manali valley',
+    caption: 'Roof Top Cafe — Fresh Snow & Valley Panorama (Property Photograph)',
+    isClientPhoto: true,
+  },
+  {
+    id: 'slide-rooftop-snow-valley-2',
+    src: IMAGES.clientRooftopSnowValley2,
+    alt: 'Winter morning at the Roof Top Cafe terrace looking towards snow-covered Himalayan mountain ridges',
+    caption: 'Roof Top Cafe — Snow-Covered Mountain Ridges (Property Photograph)',
+    isClientPhoto: true,
+  },
+  {
+    id: 'slide-snow-courtyard-misty',
+    src: IMAGES.clientSnowCourtyardMisty,
+    alt: 'Snow-covered garden walkway, bamboo fence, Span Inn & Suites signboard, and misty mountain slopes in Manali',
+    caption: 'Winter Courtyard — Misty Pine Slopes & Garden Lawn (Property Photograph)',
+    isClientPhoto: true,
+  },
+  {
+    id: 'slide-rooftop-snow-peaks-1',
+    src: IMAGES.clientRooftopSnowPeaks1,
+    alt: 'Snow-laden Roof Top Cafe terrace facing steep snow-dusted mountain cliffs and tall deodar pines',
+    caption: 'Roof Top Cafe — Steep Himalayan Cliffs in Snow (Property Photograph)',
+    isClientPhoto: true,
+  },
+  {
+    id: 'slide-rooftop-snow-peaks-2',
+    src: IMAGES.clientRooftopSnowPeaks2,
+    alt: 'Wide winter view across the Roof Top Cafe terrace tables toward snow-blanketed pine forests and peaks',
+    caption: 'Roof Top Cafe — Winter Mountain Slope Panorama (Property Photograph)',
+    isClientPhoto: true,
+  },
+  {
+    id: 'slide-restaurant-wide-jun',
+    src: IMAGES.clientRestaurantWideJun,
+    alt: 'The Gazal Restaurant spacious dining hall with laid timber tables, wooden flooring, illuminated carved jaali wall panel, buffet counter, and garden windows',
+    caption: 'The Gazal Restaurant — Multi-Cuisine Dining Hall (Property Photograph)',
+    isClientPhoto: true,
+  },
+  {
+    id: 'slide-restaurant-counter-jun',
+    src: IMAGES.clientRestaurantCounterJun,
+    alt: 'The Gazal Restaurant dining hall featuring warm backlit jaali wall art, onyx-effect service counter, and multi-cuisine buffet spread',
+    caption: 'The Gazal Restaurant — Dining Tables & Buffet Spread (Property Photograph)',
+    isClientPhoto: true,
+  },
+  {
+    id: 'slide-lobby-lounge-jun',
+    src: IMAGES.clientLobbyLoungeJun,
+    alt: 'Main lobby and guest lounge at Span Inn & Suites with burgundy leather armchairs, marble flooring, framed artwork, and backlit reception desk',
+    caption: 'Main Lobby & Lounge — Arrival Seating & Reception View (Property Photograph)',
+    isClientPhoto: true,
+  },
+  {
+    id: 'slide-reception-jun',
+    src: IMAGES.clientReceptionJun,
+    alt: 'Front reception desk at Span Inn & Suites featuring marbled onyx-effect counter, pine timber panelling, chandelier lighting, and Ganesha sculpture',
+    caption: 'Front Desk & Reception — Warm Arrival Welcome (Property Photograph)',
+    isClientPhoto: true,
+  },
+  {
     id: 'slide-1',
     src: IMAGES.clientExteriorDay,
     alt: 'Span Inn & Suites stone-clad facade, paved parking courtyard, and lawn framed by pine-forested and snow-dusted Himalayan mountains',
     caption: 'Span Inn & Suites — Himalayan Mountain Elevation (Property Photograph)',
-    isClientPhoto: true,
-  },
-  {
-    id: 'slide-2',
-    src: IMAGES.clientExteriorNight,
-    alt: 'Illuminated twilight front view of Span Inn & Suites with warm facade lighting and glowing entrance lobby',
-    caption: 'Illuminated Evening Facade & Courtyard (Property Photograph)',
     isClientPhoto: true,
   },
   {
@@ -706,6 +811,16 @@ export interface GalleryItem {
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
+    id: 'client-exterior-garden',
+    title: 'Garden Lawn & Hotel Frontage',
+    category: 'Exterior',
+    isClientPhoto: true,
+    caption:
+      'Sunlit view of Span Inn & Suites featuring the stone-clad building, lush front garden lawn with outdoor umbrella seating, Span Inn & Suites signboard, and covered parking.',
+    src: IMAGES.clientExteriorGarden,
+    alt: 'Span Inn & Suites stone-clad facade, lush front garden lawn with outdoor seating, signboard, and covered parking',
+  },
+  {
     id: 'client-exterior-day',
     title: 'Hotel Front Elevation & Himalayan Backdrop',
     category: 'Exterior',
@@ -756,6 +871,46 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     alt: 'Wide aerial photograph of Span Inn & Suites showing rooftop terrace, front courtyard, garden play area, National Highway, and mountain slopes',
   },
   {
+    id: 'client-snow-lawn-sun',
+    title: 'Winter Morning — Snow-Blanketed Front Lawn',
+    category: 'Exterior',
+    isClientPhoto: true,
+    caption:
+      'Fresh winter snowfall across the front garden lawn with the Span Inn & Suites signboard, patio table, and morning sunlight on the stone facade.',
+    src: IMAGES.clientSnowLawnSun,
+    alt: 'Snow-covered front garden lawn, Span Inn & Suites signboard, patio table, and stone-clad hotel facade in winter sunlight',
+  },
+  {
+    id: 'client-snow-lawn-center',
+    title: 'Winter Snowfall — Garden & Covered Parking',
+    category: 'Exterior',
+    isClientPhoto: true,
+    caption:
+      'Snow-blanketed front garden lawn and covered parking bays seen beside the Span Inn & Suites stone exterior.',
+    src: IMAGES.clientSnowLawnCenter,
+    alt: 'Fresh snowfall on the front garden lawn and stone retaining wall of Span Inn & Suites in Manali',
+  },
+  {
+    id: 'client-snow-lawn-wide',
+    title: 'Winter Grounds & Bamboo Courtyard Fence',
+    category: 'Exterior',
+    isClientPhoto: true,
+    caption:
+      'Wider winter perspective of the snow-covered lawn, bamboo boundary fence, outdoor seating, and stone facade.',
+    src: IMAGES.clientSnowLawnWide,
+    alt: 'Wide winter view of Span Inn & Suites snow-covered lawn, bamboo fence, signboard, and hotel facade',
+  },
+  {
+    id: 'client-snow-courtyard-misty',
+    title: 'Misty Winter Morning — Front Courtyard',
+    category: 'Exterior',
+    isClientPhoto: true,
+    caption:
+      'Snow-dusted front courtyard looking along the bamboo fence and boulders toward misty Manali pine slopes.',
+    src: IMAGES.clientSnowCourtyardMisty,
+    alt: 'Snow-covered front garden courtyard looking toward misty mountain slopes and Span Inn & Suites signboard',
+  },
+  {
     id: 'client-reception-desk',
     title: 'Front Desk & Reception',
     category: 'Reception & Lobby',
@@ -784,6 +939,26 @@ export const GALLERY_ITEMS: GalleryItem[] = [
       'Spacious arrival foyer leading from the main glass entrance doors into the lounge seating areas and ground-floor facilities.',
     src: IMAGES.clientLobbyEntrance,
     alt: 'Span Inn & Suites entrance lobby looking towards the glass main doors, lounge seating clusters, artwork, and planters',
+  },
+  {
+    id: 'client-lobby-lounge-jun',
+    title: 'Lobby Lounge & Reception Vista',
+    category: 'Reception & Lobby',
+    isClientPhoto: true,
+    caption:
+      'Wide arrival view combining the burgundy leather lobby lounge seating, polished marble floors, and the illuminated onyx-effect reception counter.',
+    src: IMAGES.clientLobbyLoungeJun,
+    alt: 'Span Inn & Suites lobby lounge with burgundy leather armchairs looking towards the marbled reception desk',
+  },
+  {
+    id: 'client-reception-jun',
+    title: 'Front Desk & Chandelier Welcome',
+    category: 'Reception & Lobby',
+    isClientPhoto: true,
+    caption:
+      'Warm pine-framed reception desk featuring a marbled onyx-effect front counter, crystal chandelier, and welcoming arrival lobby.',
+    src: IMAGES.clientReceptionJun,
+    alt: 'Span Inn & Suites front reception desk with marbled onyx-effect counter, pine timber panelling, and crystal ceiling light',
   },
   {
     id: 'client-deluxe-1',
@@ -974,6 +1149,76 @@ export const GALLERY_ITEMS: GalleryItem[] = [
       'Set dining tables overlooking the buffet spread, ready for daily breakfasts, multi-cuisine buffets, and afternoon high tea.',
     src: IMAGES.clientRestaurantDining,
     alt: 'The Gazal Restaurant dining tables set with crockery and placemats looking towards the buffet counter',
+  },
+  {
+    id: 'client-rooftop-clear',
+    title: 'Roof Top Cafe — Clear Valley & Peaks Panorama',
+    category: 'Dining',
+    isClientPhoto: true,
+    caption:
+      'Open-air seating at the Roof Top Cafe overlooking village rooftops, lush forested hillsides, and snow-capped Himalayan peaks.',
+    src: IMAGES.clientRooftopClear,
+    alt: 'Roof Top Cafe table overlooking the Kullu Manali valley and snow-capped Himalayan peaks under a clear blue sky',
+  },
+  {
+    id: 'client-rooftop-snow-valley-1',
+    title: 'Roof Top Cafe — Fresh Snow & Valley View',
+    category: 'Dining',
+    isClientPhoto: true,
+    caption:
+      'Sunlit winter morning at the snow-covered Roof Top Cafe terrace looking down the Manali valley.',
+    src: IMAGES.clientRooftopSnowValley1,
+    alt: 'Snow-covered Roof Top Cafe terrace tables overlooking the snow-dusted Manali valley',
+  },
+  {
+    id: 'client-rooftop-snow-valley-2',
+    title: 'Roof Top Cafe — Himalayan Ridges in Winter',
+    category: 'Dining',
+    isClientPhoto: true,
+    caption:
+      'Fresh winter powder across the rooftop terrace overlooking sweeping snow-clad Himalayan mountain ridges.',
+    src: IMAGES.clientRooftopSnowValley2,
+    alt: 'Snow-covered Roof Top Cafe terrace facing Himalayan mountain ridges across the valley',
+  },
+  {
+    id: 'client-rooftop-snow-peaks-1',
+    title: 'Roof Top Cafe — Steep Himalayan Cliffs in Snow',
+    category: 'Dining',
+    isClientPhoto: true,
+    caption:
+      'Winter view from the Roof Top Cafe terrace looking directly up at snow-dusted mountain cliffs and tall deodar pines.',
+    src: IMAGES.clientRooftopSnowPeaks1,
+    alt: 'Snow-covered Roof Top Cafe terrace facing steep snow-dusted mountain cliffs and tall pines',
+  },
+  {
+    id: 'client-rooftop-snow-peaks-2',
+    title: 'Roof Top Cafe — Mountain Forest Slope Panorama',
+    category: 'Dining',
+    isClientPhoto: true,
+    caption:
+      'Wide view across the snow-covered rooftop tables framed by snow-laden pines and steep mountain slopes.',
+    src: IMAGES.clientRooftopSnowPeaks2,
+    alt: 'Wide winter view of Roof Top Cafe tables framed by snow-laden pines and mountain cliffs',
+  },
+  {
+    id: 'client-restaurant-wide-jun',
+    title: 'The Gazal Restaurant — Wide Dining Hall View',
+    category: 'Dining',
+    isClientPhoto: true,
+    caption:
+      'Expansive dining room at The Gazal Restaurant with timber flooring, garden-facing windows, illuminated carved jaali artwork, and buffet counter.',
+    src: IMAGES.clientRestaurantWideJun,
+    alt: 'The Gazal Restaurant wide dining hall interior with laid tables, wooden floor, carved wall panel, and buffet counter',
+  },
+  {
+    id: 'client-restaurant-counter-jun',
+    title: 'The Gazal Restaurant — Jaali Feature & Buffet Counter',
+    category: 'Dining',
+    isClientPhoto: true,
+    caption:
+      'Laid multi-cuisine dining tables alongside the backlit carved jaali wall feature and onyx-lit service counter.',
+    src: IMAGES.clientRestaurantCounterJun,
+    alt: 'The Gazal Restaurant tables looking towards the multi-cuisine buffet spread, backlit jaali panel, and service counter',
   },
 ];
 

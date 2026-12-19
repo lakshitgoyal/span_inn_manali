@@ -85,7 +85,7 @@ export const PAGE_SEO: Record<PageId, PageSeoMeta> = {
       'Span Inn & Suites — 34 centrally heated and air-conditioned rooms & suites near Manali on the National Highway. Call +91 78078 81071 or WhatsApp to book.',
     ogTitle: 'Span Inn & Suites, Manali | Find Your Stay',
     ogDescription:
-      'Where comfort meets the charm of the mountains. Explore rooms, seasonal rack rates, couple packages, and dining near Manali.',
+      'Where comfort meets the charm of the mountains. Explore rooms, couple packages, and dining near Manali.',
   },
   about: {
     title: 'About Span Inn & Suites | Hotel Near Manali',
@@ -96,12 +96,12 @@ export const PAGE_SEO: Record<PageId, PageSeoMeta> = {
       'Where comfort meets the charm of the mountains: 30 Deluxe & Premier Rooms and 4 Suites approximately 11 km from the heart of Manali.',
   },
   rooms: {
-    title: 'Rooms & Rack Rates | Span Inn & Suites, Manali',
+    title: 'Rooms & Suites | Span Inn & Suites, Manali',
     description:
-      'Explore Deluxe Rooms, Premier Rooms, Junior Family Suites, and Executive Family Suites with Season and Off-Season rack rates. Call or WhatsApp to book directly.',
-    ogTitle: 'Rooms & Price List – Span Inn & Suites',
+      'Explore Deluxe Rooms, Premier Rooms, Junior Family Suites, and Executive Family Suites at Span Inn & Suites, Manali. Call or WhatsApp to book directly.',
+    ogTitle: 'Rooms & Suites – Span Inn & Suites',
     ogDescription:
-      'Spacious 300 to 750 sq ft rooms and family suites in the Kullu Manali Valley. Call +91 78078 81071 or +91 78078 81076 to book.',
+      'Spacious 300 to 750 sq ft rooms and family suites in the Kullu Manali Valley. Call +91 78078 81071 to book.',
   },
   packages: {
     title: 'Packages & Offers | Span Inn & Suites, Manali',
@@ -109,7 +109,7 @@ export const PAGE_SEO: Record<PageId, PageSeoMeta> = {
       'View our New Year Special Couple Package and Romantic Volvo Escape to Manali (Off-Season). Call +91 78078 81071 or WhatsApp to reserve directly.',
     ogTitle: 'Packages & Offers – Span Inn & Suites',
     ogDescription:
-      'Welcome 2027 in Style New Year Couple Package (₹20,999) and Romantic Volvo Escape to Manali (₹21,999).',
+      'Welcome 2027 in Style New Year Couple Package and Romantic Volvo Escape to Manali.',
   },
   dining: {
     title: 'Dining | The Gazal Restaurant, The Bar & Roof Top Cafe – Span Inn Manali',
@@ -146,10 +146,10 @@ export const PAGE_SEO: Record<PageId, PageSeoMeta> = {
   contact: {
     title: 'Contact & Direct Reservations | Span Inn & Suites, Manali',
     description:
-      'Call +91 78078 81071 or +91 78078 81076, message us on WhatsApp, or submit a booking enquiry for Span Inn & Suites, Manali.',
+      'Call +91 78078 81071, message us on WhatsApp, or submit a booking enquiry for Span Inn & Suites, Manali.',
     ogTitle: 'Contact – Span Inn & Suites, Manali',
     ogDescription:
-      'Direct bookings completed by phone or WhatsApp. Payment details are shared on call. Check availability and best direct rates online.',
+      'Direct bookings completed by phone or WhatsApp. Payment details are shared on call. Check availability online.',
   },
 };
 
@@ -172,8 +172,6 @@ export const CONTACT_INFO = {
     '15 mile, Badagran Bihal, P.O. Katrain, Manali, opposite Himachal Art & Craft Tourism Village, Himachal Pradesh, India.',
   phonePrimary: '+91 78078 81071',
   phonePrimaryHref: 'tel:+917807881071',
-  phoneSecondary: '+91 78078 81076',
-  phoneSecondaryHref: 'tel:+917807881076',
   email: 'spaninnmanali@gmail.com',
   bookingContactEmail: '[booking contact email]',
   backupBookingEmail: '[backup email]',
@@ -239,20 +237,6 @@ export const HERO_SLIDES: HeroSlide[] = [
     isClientPhoto: true,
   },
   {
-    id: 'slide-snow-lawn-center',
-    src: IMAGES.clientSnowLawnCenter,
-    alt: 'Fresh snowfall across the front garden lawn of Span Inn & Suites with blue-and-gold signage and stone exterior',
-    caption: 'Winter Snowfall — Front Lawn & Covered Parking (Property Photograph)',
-    isClientPhoto: true,
-  },
-  {
-    id: 'slide-snow-lawn-wide',
-    src: IMAGES.clientSnowLawnWide,
-    alt: 'Wide winter view of Span Inn & Suites snow-covered lawn, bamboo fencing, signboard, and sunlit facade',
-    caption: 'Winter Exterior — Courtyard & Snow-Covered Grounds (Property Photograph)',
-    isClientPhoto: true,
-  },
-  {
     id: 'slide-rooftop-snow-valley-1',
     src: IMAGES.clientRooftopSnowValley1,
     alt: 'Fresh snow covering the Roof Top Cafe terrace at Span Inn & Suites overlooking the sunlit snow-dusted Manali valley',
@@ -260,94 +244,10 @@ export const HERO_SLIDES: HeroSlide[] = [
     isClientPhoto: true,
   },
   {
-    id: 'slide-rooftop-snow-valley-2',
-    src: IMAGES.clientRooftopSnowValley2,
-    alt: 'Winter morning at the Roof Top Cafe terrace looking towards snow-covered Himalayan mountain ridges',
-    caption: 'Roof Top Cafe — Snow-Covered Mountain Ridges (Property Photograph)',
-    isClientPhoto: true,
-  },
-  {
-    id: 'slide-snow-courtyard-misty',
-    src: IMAGES.clientSnowCourtyardMisty,
-    alt: 'Snow-covered garden walkway, bamboo fence, Span Inn & Suites signboard, and misty mountain slopes in Manali',
-    caption: 'Winter Courtyard — Misty Pine Slopes & Garden Lawn (Property Photograph)',
-    isClientPhoto: true,
-  },
-  {
-    id: 'slide-rooftop-snow-peaks-1',
-    src: IMAGES.clientRooftopSnowPeaks1,
-    alt: 'Snow-laden Roof Top Cafe terrace facing steep snow-dusted mountain cliffs and tall deodar pines',
-    caption: 'Roof Top Cafe — Steep Himalayan Cliffs in Snow (Property Photograph)',
-    isClientPhoto: true,
-  },
-  {
-    id: 'slide-rooftop-snow-peaks-2',
-    src: IMAGES.clientRooftopSnowPeaks2,
-    alt: 'Wide winter view across the Roof Top Cafe terrace tables toward snow-blanketed pine forests and peaks',
-    caption: 'Roof Top Cafe — Winter Mountain Slope Panorama (Property Photograph)',
-    isClientPhoto: true,
-  },
-  {
     id: 'slide-restaurant-wide-jun',
     src: IMAGES.clientRestaurantWideJun,
     alt: 'The Gazal Restaurant spacious dining hall with laid timber tables, wooden flooring, illuminated carved jaali wall panel, buffet counter, and garden windows',
     caption: 'The Gazal Restaurant — Multi-Cuisine Dining Hall (Property Photograph)',
-    isClientPhoto: true,
-  },
-  {
-    id: 'slide-restaurant-counter-jun',
-    src: IMAGES.clientRestaurantCounterJun,
-    alt: 'The Gazal Restaurant dining hall featuring warm backlit jaali wall art, onyx-effect service counter, and multi-cuisine buffet spread',
-    caption: 'The Gazal Restaurant — Dining Tables & Buffet Spread (Property Photograph)',
-    isClientPhoto: true,
-  },
-  {
-    id: 'slide-lobby-lounge-jun',
-    src: IMAGES.clientLobbyLoungeJun,
-    alt: 'Main lobby and guest lounge at Span Inn & Suites with burgundy leather armchairs, marble flooring, framed artwork, and backlit reception desk',
-    caption: 'Main Lobby & Lounge — Arrival Seating & Reception View (Property Photograph)',
-    isClientPhoto: true,
-  },
-  {
-    id: 'slide-reception-jun',
-    src: IMAGES.clientReceptionJun,
-    alt: 'Front reception desk at Span Inn & Suites featuring marbled onyx-effect counter, pine timber panelling, chandelier lighting, and Ganesha sculpture',
-    caption: 'Front Desk & Reception — Warm Arrival Welcome (Property Photograph)',
-    isClientPhoto: true,
-  },
-  {
-    id: 'slide-1',
-    src: IMAGES.clientExteriorDay,
-    alt: 'Span Inn & Suites stone-clad facade, paved parking courtyard, and lawn framed by pine-forested and snow-dusted Himalayan mountains',
-    caption: 'Span Inn & Suites — Himalayan Mountain Elevation (Property Photograph)',
-    isClientPhoto: true,
-  },
-  {
-    id: 'slide-3',
-    src: IMAGES.clientPremierView,
-    alt: 'Premier Room at Span Inn & Suites with king-size bed and large double-glazed bay window overlooking Manali hills',
-    caption: 'Premier Room — Large Double-Glazed Bay Window (Property Photograph)',
-    isClientPhoto: true,
-  },
-  {
-    id: 'slide-4',
-    src: IMAGES.clientDeluxeMain,
-    alt: 'Deluxe Room at Span Inn & Suites featuring king-size bed, crimson velvet armchairs, LED TV, and wooden console',
-    caption: 'Deluxe Room — Spacious 300 sq ft Interior (Property Photograph)',
-    isClientPhoto: true,
-  },
-  {
-    id: 'slide-5',
-    src: IMAGES.clientGymWide,
-    alt: 'Span Inn & Suites on-site gym with barbell bench press, weight racks, and treadmill',
-    caption: 'Gym & Recreation — On-Site Gym (Property Photograph)',
-    isClientPhoto: true,
-  },
-  {
-    id: 'slide-6',
-    src: IMAGES.clientTableTennis,
-    alt: 'Span Inn & Suites indoor Table Tennis Room with full-size table and wooden floor',
-    caption: 'Gym & Recreation — Indoor Table Tennis Room (Property Photograph)',
     isClientPhoto: true,
   },
 ];
@@ -390,8 +290,6 @@ export interface RoomCategory {
   name: string;
   inventoryNote?: string;
   size: string;
-  seasonRate: string;
-  offSeasonRate: string;
   summary: string;
   windowNote?: string;
   features: string[];
@@ -412,8 +310,6 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
     name: 'Deluxe Room',
     inventoryNote: '30 Deluxe & Premier rooms in total across these two categories',
     size: 'Approximately 300 sq ft',
-    seasonRate: '₹7,999',
-    offSeasonRate: '₹5,999',
     summary:
       'Approximately 300 sq ft — one of the largest rooms in its category in the Kullu Manali Valley. Modern rooms with a classical touch, thoughtfully designed for restful mountain stays.',
     features: [
@@ -451,8 +347,6 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
     name: 'Premier Room',
     inventoryNote: 'Part of 30 Deluxe & Premier rooms in total',
     size: 'Approximately 300 sq ft',
-    seasonRate: '₹8,999',
-    offSeasonRate: '₹6,999',
     summary:
       'Approximately 300 sq ft in the same generous size class as the Deluxe Room, enhanced with large bay windows that are double glazed for sound proofing.',
     windowNote: 'Large bay windows, double glazed for sound proofing',
@@ -498,8 +392,6 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
     name: 'Junior Family Suite',
     inventoryNote: 'Part of 4 Suites on the property',
     size: 'Approximately 500 sq ft',
-    seasonRate: '₹9,999',
-    offSeasonRate: '₹7,999',
     summary:
       'Approximately 500 sq ft — the largest Junior Suite in its category in the Kullu Manali Valley. Features a spacious living room and large double-glazed bay windows for sound proofing.',
     windowNote: 'Large bay windows, double glazed for sound proofing',
@@ -541,8 +433,6 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
     name: 'Executive Family Suite',
     inventoryNote: 'Part of 4 Suites on the property',
     size: 'Approximately 750 sq ft',
-    seasonRate: '₹12,999',
-    offSeasonRate: '₹9,999',
     summary:
       'Approximately 750 sq ft — one of the largest family suites in its category in the Kullu Manali Valley, offering a dedicated TV lounge, dining area, bathtub and shower cubicle, and double-glazed bay windows.',
     windowNote: 'Large bay windows, double glazed for sound proofing',
@@ -601,17 +491,10 @@ export const ROOM_CATEGORIES: RoomCategory[] = [
   },
 ];
 
-export const RACK_RATE_PERIODS = {
-  seasonLabel: 'Season (15 Apr – 15 Jul & 20 Dec – 4 Jan)',
-  offSeasonLabel: 'Off-Season (15 Jul – 19 Dec & 6 Jan – 14 Apr)',
-  taxNote: 'GST extra on above prices.',
-};
-
 export interface OfferPackage {
   id: string;
   categoryLabel: string;
   title: string;
-  price: string;
   duration: string;
   inclusions: string[];
   itinerary?: { day: string; detail: string }[];
@@ -623,7 +506,6 @@ export const OFFERS_PACKAGES: OfferPackage[] = [
     id: 'new-year-2027',
     categoryLabel: 'New Year Special Couple Package',
     title: 'Welcome 2027 in Style!',
-    price: '₹20,999 per couple',
     duration: '30 December 2026 to 1 January 2027 (2 nights / 3 days)',
     inclusions: [
       '2 nights in a Deluxe Room',
@@ -661,7 +543,6 @@ export const OFFERS_PACKAGES: OfferPackage[] = [
     id: 'romantic-volvo-escape',
     categoryLabel: 'Off-Season Couple Package',
     title: 'Romantic Volvo Escape to Manali (Off-Season)',
-    price: '₹21,999 per couple',
     duration: '3 nights / 4 days, for 2 adults',
     inclusions: [
       'Volvo bus tickets from Delhi to Manali and back for 2 adults',

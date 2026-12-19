@@ -115,15 +115,6 @@ export function Footer({ onNavigate }: FooterProps) {
                     >
                       {CONTACT_INFO.phonePrimary}
                     </a>
-                    <span className="text-stone-500" aria-hidden="true">
-                      /
-                    </span>
-                    <a
-                      href={CONTACT_INFO.phoneSecondaryHref}
-                      className="hover:text-[#E5C272] transition-colors"
-                    >
-                      {CONTACT_INFO.phoneSecondary}
-                    </a>
                   </div>
                   <p className="text-xs text-stone-400 mt-0.5">
                     Phone &amp; WhatsApp bookings · {CONTACT_INFO.paymentNote}.

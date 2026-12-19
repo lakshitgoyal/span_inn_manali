@@ -3,7 +3,6 @@ import { ArrowRight, CalendarCheck2, Check, Maximize2 } from 'lucide-react';
 import {
   CONTACT_INFO,
   PageId,
-  RACK_RATE_PERIODS,
   ROOM_CATEGORIES,
 } from '../data/hotelData';
 import { DirectBookingActions } from '../components/DirectBookingActions';
@@ -80,7 +79,7 @@ export function RoomsPage({
               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-saffron-600 hover:bg-saffron-700 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start lg:self-auto min-h-[44px]"
             >
               <CalendarCheck2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Check Availability &amp; Best Direct Rates</span>
+              <span>Check Availability</span>
             </button>
           </div>
 
@@ -169,15 +168,6 @@ export function RoomsPage({
                         <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-pine-950 mt-1.5">
                           {room.name}
                         </h2>
-                        <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm tabular-nums">
-                          <span className="font-semibold text-saffron-700">
-                            Season: {room.seasonRate}
-                          </span>
-                          <span className="text-slate-600">
-                            Off-Season: <strong className="text-slate-900">{room.offSeasonRate}</strong>
-                          </span>
-                          <span className="text-xs text-slate-500">GST extra</span>
-                        </div>
                       </div>
 
                       <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
@@ -242,80 +232,22 @@ export function RoomsPage({
             })}
           </div>
 
-          {/* Price List (Rack Rate) Table */}
-          <section
-            aria-labelledby="rack-rate-heading"
-            className="bg-white rounded-xl border border-slate-200 overflow-hidden"
-          >
-            <div className="p-6 sm:p-8 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-              <div>
-                <p className="text-xs font-medium text-saffron-700 mb-1">
-                  Official Tariff · Span Inn &amp; Suites
-                </p>
-                <h2
-                  id="rack-rate-heading"
-                  className="font-serif text-2xl sm:text-3xl font-semibold text-pine-950"
-                >
-                  Price List (Rack Rate)
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => onOpenBookingEnquiry()}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-saffron-600 hover:bg-saffron-700 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start lg:self-auto min-h-[42px]"
-              >
-                <CalendarCheck2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Check Availability &amp; Best Direct Rates</span>
-              </button>
-            </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-snow-50 border-b border-slate-200 text-xs sm:text-sm font-semibold text-slate-800">
-                    <th className="py-4 px-6 sm:px-8">Room Type</th>
-                    <th className="py-4 px-6 sm:px-8">{RACK_RATE_PERIODS.seasonLabel}</th>
-                    <th className="py-4 px-6 sm:px-8">{RACK_RATE_PERIODS.offSeasonLabel}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200 text-sm sm:text-base">
-                  {ROOM_CATEGORIES.map((room) => (
-                    <tr key={room.id} className="hover:bg-snow-50/70 transition-colors">
-                      <td className="py-4 px-6 sm:px-8 font-serif font-semibold text-pine-950">
-                        {room.name}
-                      </td>
-                      <td className="py-4 px-6 sm:px-8 font-semibold text-slate-900 tabular-nums">
-                        {room.seasonRate}
-                      </td>
-                      <td className="py-4 px-6 sm:px-8 font-semibold text-slate-900 tabular-nums">
-                        {room.offSeasonRate}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <div className="px-6 sm:px-8 py-4 bg-snow-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs sm:text-sm">
-              <p className="font-semibold text-slate-800">{RACK_RATE_PERIODS.taxNote}</p>
-              <div className="flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('policies')}
-                  className="font-medium text-pine-900 hover:text-saffron-700 underline-offset-4 hover:underline cursor-pointer"
-                >
-                  View Cancellation &amp; Stay Policies
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('packages')}
-                  className="font-medium text-pine-900 hover:text-saffron-700 underline-offset-4 hover:underline cursor-pointer"
-                >
-                  Explore Couple Packages
-                </button>
-              </div>
-            </div>
-          </section>
+          <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-center gap-6 text-sm">
+            <button
+              type="button"
+              onClick={() => onNavigate('policies')}
+              className="font-medium text-pine-900 hover:text-saffron-700 underline-offset-4 hover:underline cursor-pointer"
+            >
+              View Cancellation &amp; Stay Policies
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('packages')}
+              className="font-medium text-pine-900 hover:text-saffron-700 underline-offset-4 hover:underline cursor-pointer"
+            >
+              Explore Couple Packages
+            </button>
+          </div>
         </div>
       </section>
     </div>

@@ -19,7 +19,7 @@ export function DirectBookingActions({
   whatsappMessage,
   onOpenWhatsAppPanel,
   onCheckAvailability,
-  checkAvailabilityLabel = 'Check Availability & Best Direct Rates',
+  checkAvailabilityLabel = 'Check Availability',
 }: DirectBookingActionsProps) {
   const message = whatsappMessage ?? CONTACT_INFO.whatsappDefaultMessage;
   const whatsappHref = buildWhatsAppHref(message);
@@ -100,15 +100,6 @@ export function DirectBookingActions({
           className={`underline-offset-2 hover:underline transition-colors ${secondaryLinkStyles}`}
         >
           {CONTACT_INFO.phonePrimary}
-        </a>
-        <span aria-hidden="true" className={noteTextStyles}>
-          ·
-        </span>
-        <a
-          href={CONTACT_INFO.phoneSecondaryHref}
-          className={`underline-offset-2 hover:underline transition-colors ${secondaryLinkStyles}`}
-        >
-          {CONTACT_INFO.phoneSecondary}
         </a>
       </div>
 

@@ -61,7 +61,7 @@ function formatSummaryText(referenceId: string, submittedAt: string, data: Enqui
     `Number of Rooms: ${data.roomsCount}`,
     `Special Requests: ${data.specialRequests.trim() || 'None'}`,
     '',
-    'Direct Reservations: +91 78078 81071 / +91 78078 81076',
+    'Direct Reservations: +91 78078 81071',
     'Booking Policy: Completed by phone or WhatsApp (no online payments).',
   ].join('\n');
 }
@@ -174,7 +174,7 @@ async function startServer() {
       res.status(500).json({
         ok: false,
         message:
-          'We could not record your enquiry right now. Please call +91 78078 81071 or +91 78078 81076 directly.',
+          'We could not record your enquiry right now. Please call +91 78078 81071 directly.',
       });
       return;
     }
@@ -226,13 +226,13 @@ async function startServer() {
             `Dear ${payload.fullName},`,
             '',
             'Thank you for enquiring with Span Inn & Suites, Manali.',
-            'We have received your stay details and our reservations team will reach out shortly via phone or WhatsApp with the best direct rates and payment details.',
+            'We have received your stay details and our reservations team will reach out shortly via phone or WhatsApp with availability and payment details.',
             '',
             summaryText,
             '',
             'Warm regards,',
             'Reservations Desk — Span Inn & Suites',
-            'Phone: +91 78078 81071 / +91 78078 81076',
+            'Phone: +91 78078 81071',
           ].join('\n'),
         });
         guestConfirmationSent = true;

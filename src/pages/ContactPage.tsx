@@ -450,19 +450,6 @@ export function ContactPage({
                       </span>
                     </a>
 
-                    <a
-                      href={CONTACT_INFO.phoneSecondaryHref}
-                      className="w-full inline-flex items-center justify-between gap-2.5 px-4 py-3 text-sm font-medium text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-lg transition-colors min-h-[46px]"
-                    >
-                      <span className="inline-flex items-center gap-2 shrink-0">
-                        <Phone className="w-4 h-4 text-saffron-100 shrink-0" aria-hidden="true" />
-                        <span>Call Now</span>
-                      </span>
-                      <span className="font-semibold tabular-nums whitespace-nowrap">
-                        {CONTACT_INFO.phoneSecondary}
-                      </span>
-                    </a>
-
                     {liveWhatsAppHref ? (
                       <a
                         href={liveWhatsAppHref}
@@ -554,14 +541,6 @@ export function ContactPage({
                             {CONTACT_INFO.phonePrimary}
                           </a>
                         </div>
-                        <div>
-                          <a
-                            href={CONTACT_INFO.phoneSecondaryHref}
-                            className="hover:text-pine-900 underline-offset-2 hover:underline"
-                          >
-                            {CONTACT_INFO.phoneSecondary}
-                          </a>
-                        </div>
                       </dd>
                     </div>
                   </div>
@@ -643,14 +622,14 @@ export function ContactPage({
               <div className="mb-6 pb-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
                   <p className="text-xs font-medium text-pine-800 mb-1">
-                    Direct Rates &amp; Room Availability
+                    Room Availability
                   </p>
                   <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-pine-950">
                     Booking Enquiry
                   </h2>
                   <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
-                    Share your stay dates, party size, and preferred room category for our best
-                    direct rates. {CONTACT_INFO.paymentNote}.
+                    Share your stay dates, party size, and preferred room category and our
+                    reservations team will get in touch. {CONTACT_INFO.paymentNote}.
                   </p>
                 </div>
 
@@ -660,7 +639,7 @@ export function ContactPage({
                   className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-saffron-600 hover:bg-saffron-700 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[44px]"
                 >
                   <CalendarCheck2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>Check Availability &amp; Best Direct Rates</span>
+                  <span>Check Availability</span>
                 </button>
               </div>
 

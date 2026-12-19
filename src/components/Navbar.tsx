@@ -77,7 +77,7 @@ export function Navbar({ currentPage, onNavigate, onOpenWhatsAppPanel }: NavbarP
         <div className="flex items-center gap-2 shrink-0">
           <a
             href={CONTACT_INFO.phonePrimaryHref}
-            title={`Call ${CONTACT_INFO.phonePrimary} / ${CONTACT_INFO.phoneSecondary}`}
+            title={`Call ${CONTACT_INFO.phonePrimary}`}
             className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-[13px] font-semibold text-black bg-[#D4AF5A] hover:bg-[#C39C45] rounded-lg transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
           >
             <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -167,13 +167,6 @@ export function Navbar({ currentPage, onNavigate, onOpenWhatsAppPanel }: NavbarP
               >
                 <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Call Now: {CONTACT_INFO.phonePrimary}</span>
-              </a>
-              <a
-                href={CONTACT_INFO.phoneSecondaryHref}
-                className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-[#C8A152]/40 bg-white/5 text-stone-100"
-              >
-                <Phone className="w-4 h-4 text-[#E5C272] shrink-0" aria-hidden="true" />
-                <span>{CONTACT_INFO.phoneSecondary}</span>
               </a>
               {whatsappHref ? (
                 <a

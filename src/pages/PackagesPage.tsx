@@ -42,16 +42,13 @@ export function PackagesPage({
                 className="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 flex flex-col justify-between gap-7"
               >
                 <div className="space-y-6">
-                  {/* Header & Price */}
+                  {/* Header */}
                   <div className="space-y-2 pb-5 border-b border-slate-200">
                     <p className="text-xs font-medium text-pine-800">{pkg.categoryLabel}</p>
                     <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-pine-950">
                       {pkg.title}
                     </h2>
-                    <p className="text-2xl font-semibold text-saffron-700 tabular-nums pt-1">
-                      {pkg.price}
-                    </p>
-                    <p className="inline-flex items-center gap-2 text-sm text-slate-600 pt-0.5">
+                    <p className="inline-flex items-center gap-2 text-sm text-slate-600 pt-1">
                       <Calendar className="w-4 h-4 text-pine-700 shrink-0" aria-hidden="true" />
                       <span>{pkg.duration}</span>
                     </p>
@@ -112,7 +109,7 @@ export function PackagesPage({
                   <DirectBookingActions
                     variant="pine"
                     showPaymentNote
-                    whatsappMessage={`Hello, I'd like to check availability for the ${pkg.title} (${pkg.price}) at Span Inn & Suites Manali.`}
+                    whatsappMessage={`Hello, I'd like to check availability for the ${pkg.title} at Span Inn & Suites Manali.`}
                     onOpenWhatsAppPanel={onOpenWhatsAppPanel}
                   />
                   <div>
@@ -121,13 +118,13 @@ export function PackagesPage({
                       onClick={() =>
                         onOpenBookingEnquiry({
                           roomRequirement: 'Deluxe',
-                          specialRequests: `Interested in package: ${pkg.title} (${pkg.price})`,
+                          specialRequests: `Interested in package: ${pkg.title}`,
                         })
                       }
                       className="inline-flex items-center gap-1.5 text-sm font-semibold text-saffron-700 hover:text-saffron-800 transition-colors cursor-pointer"
                     >
                       <CalendarCheck2 className="w-4 h-4" aria-hidden="true" />
-                      <span>Check Availability &amp; Best Direct Rates</span>
+                      <span>Check Availability</span>
                     </button>
                   </div>
                 </div>
@@ -161,7 +158,7 @@ export function PackagesPage({
                 className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-pine-950 bg-white hover:bg-snow-100 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[44px]"
               >
                 <CalendarCheck2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Check Availability &amp; Best Direct Rates</span>
+                <span>Check Availability</span>
               </button>
             </div>
           </div>

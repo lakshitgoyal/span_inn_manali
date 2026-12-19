@@ -63,13 +63,6 @@ export function FloatingWhatsApp({
                 <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>{CONTACT_INFO.phonePrimary}</span>
               </a>
-              <a
-                href={CONTACT_INFO.phoneSecondaryHref}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white text-pine-950 hover:bg-snow-100 transition-colors min-h-[38px]"
-              >
-                <Phone className="w-3.5 h-3.5 shrink-0 text-saffron-600" aria-hidden="true" />
-                <span>{CONTACT_INFO.phoneSecondary}</span>
-              </a>
             </div>
           </div>
         </div>

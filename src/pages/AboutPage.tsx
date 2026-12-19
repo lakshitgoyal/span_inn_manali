@@ -86,7 +86,7 @@ export function AboutPage({
                     onClick={() => onNavigate('rooms')}
                     className="px-4 py-2.5 text-sm font-medium text-pine-900 border border-slate-300 hover:bg-snow-100 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[42px]"
                   >
-                    Explore Rooms &amp; Rates
+                    Explore Rooms &amp; Suites
                   </button>
                 </div>
               </div>

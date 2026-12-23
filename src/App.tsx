@@ -4,6 +4,7 @@
  */
 
 import { useCallback, useEffect, useState } from 'react';
+import { FestiveOfferBar } from './components/FestiveOfferBar';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
@@ -105,6 +106,8 @@ export default function App() {
       >
         Skip to main content
       </a>
+
+      <FestiveOfferBar />
 
       <Navbar
         currentPage={currentPage}

@@ -18,7 +18,7 @@ export interface PageSeoMeta {
 
 export const IMAGES = {
   // Real client photographs supplied by Span Inn & Suites, Manali
-  clientExteriorGarden: '/assets/aistudio/20190613_121354_375cc7f1.jpg',
+  clientExteriorGarden: '/assets/aistudio/20190613_121354__1__8de434ac.jpg',
   clientRooftopClear: '/assets/aistudio/IMG_20181215_122657_849c74e1.jpg',
   clientSnowLawnSun: '/assets/aistudio/IMG_20190123_091028_52dcfeb3.jpg',
   clientSnowLawnCenter: '/assets/aistudio/IMG_20190123_091206_ce57e534.jpg',
